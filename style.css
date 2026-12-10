@@ -501,8 +501,15 @@ ul {
 
 .card-title {
     font-size: 1.4rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
     color: var(--accent-blue);
+}
+
+.card-role {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
 }
 
 .card-date {
@@ -577,8 +584,15 @@ ul {
 }
 
 .cert-details h4 {
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.35rem;
     font-size: 1.05rem;
+}
+
+.cert-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
 }
 
 .status {
@@ -594,6 +608,12 @@ ul {
 .status.complete {
     background: rgba(0, 180, 216, 0.1);
     color: var(--accent-blue);
+}
+
+.status.highlight {
+    background: rgba(31, 58, 102, 0.55);
+    color: var(--text-primary);
+    border: 1px solid rgba(0, 180, 216, 0.35);
 }
 
 .status.pending {
@@ -619,6 +639,16 @@ ul {
     font-size: 0.95rem;
 }
 
+.edu-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.7rem;
+    font-size: 0.85rem;
+    color: var(--accent-blue);
+    opacity: 0.9;
+}
+
 /* Projects Section */
 .projects-intro {
     text-align: center;
@@ -633,7 +663,7 @@ ul {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
     gap: 2.5rem;
 }
 
@@ -663,7 +693,8 @@ ul {
 
 .project-links {
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.65rem;
     margin-bottom: 1.5rem;
     flex-wrap: wrap;
 }
@@ -796,6 +827,10 @@ ul {
 
 /* Responsiveness */
 @media (max-width: 900px) {
+    .intro-section {
+        padding-bottom: 9.5rem;
+    }
+
     .intro-content {
         flex-direction: column;
         text-align: center;
@@ -823,6 +858,10 @@ ul {
 }
 
 @media (max-width: 768px) {
+
+    .resume-text p {
+        text-align: left;
+    }
 
     .nav-links,
     .social-icons {

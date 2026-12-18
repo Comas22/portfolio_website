@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (bastionShieldWrap) bastionShieldWrap.classList.toggle('bastion-locked', isLocked);
         if (bastionStatus) {
             bastionStatus.classList.toggle('locked', isLocked);
-            bastionStatus.textContent = isLocked ? 'DEFENSE PERIMETER LOCKED' : 'ASSEMBLING DEFENSE SHIELD';
+            bastionStatus.textContent = isLocked ? 'Defense perimeter locked' : 'Assembling defense shield';
         }
     }
 

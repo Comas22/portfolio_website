@@ -2105,3 +2105,91 @@ body.site-entered .hero-part-4 { transition-delay: 1.04s; }
 body.site-entered .hero-part-5 { transition-delay: 1.16s; }
 body.site-entered .hero-part-6 { transition-delay: 1.28s; }
 body.site-entered .hero-part-7 { transition-delay: 1.42s; }
+
+
+/* ==========================================================================
+   v4 Aegis Refined — frontend-design Studio Discipline Layer
+   ========================================================================== */
+
+:root {
+    --bg-unified: #050B14;
+    --glass-card: rgba(11, 22, 40, 0.52);
+    --glass-card-hover: rgba(16, 32, 58, 0.72);
+    --glass-border: rgba(148, 179, 214, 0.14);
+}
+
+/* Restraint: crisp typography without neon text-shadow, ideal <70ch measure */
+.accent {
+    text-shadow: none;
+}
+
+.headline {
+    letter-spacing: -0.025em;
+    font-weight: 800;
+}
+
+.subheadline {
+    letter-spacing: -0.01em;
+    font-weight: 600;
+}
+
+.resume-text {
+    max-width: 64ch;
+}
+
+.resume-text p {
+    text-align: left;
+    line-height: 1.72;
+    font-size: 1.02rem;
+    color: #9EB4CF;
+}
+
+/* Sentence-case, restrained buttons & controls */
+.btn {
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 8px 20px rgba(0, 180, 216, 0.22);
+}
+
+.gate-hint,
+.bastion-status {
+    text-transform: none;
+    letter-spacing: 0.04em;
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+.bastion-pct {
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+}
+
+/* Open architectural surfaces: lighter border, stronger typographic focus */
+.skill-category,
+.card,
+.cert-item,
+.edu-item {
+    box-shadow: none;
+}
+
+.skill-category {
+    border-radius: 10px;
+    padding: 1.9rem;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+/* Visible accessible keyboard focus */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 3px;
+}

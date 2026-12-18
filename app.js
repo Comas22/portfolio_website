@@ -1,5 +1,168 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Assign staggered cascade delays to tags & credential items
+    // =========================================================================
+    // 0. Interactive Aegis Shield Entry Gate + Particle Explosion Engine
+    // =========================================================================
+    const aegisGate = document.getElementById('aegisGate');
+    const shieldTrigger = document.getElementById('shieldTrigger');
+    const skipGateBtn = document.getElementById('skipGateBtn');
+    const replayShieldBtn = document.getElementById('replayShieldBtn');
+    const entryShieldStage = document.getElementById('entryShieldStage');
+    const burstCanvas = document.getElementById('aegisBurstCanvas');
+    let gateDismissed = false;
+
+    // 3D subtle mouse tilt on entry shield
+    if (aegisGate && entryShieldStage) {
+        aegisGate.addEventListener('mousemove', (e) => {
+            if (gateDismissed) return;
+            const rect = entryShieldStage.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const dx = (e.clientX - cx) / (window.innerWidth * 0.4);
+            const dy = (e.clientY - cy) / (window.innerHeight * 0.4);
+            const svg = entryShieldStage.querySelector('.entry-shield-svg');
+            if (svg) {
+                svg.style.transform = `rotateY(${dx * 16}deg) rotateX(${-dy * 16}deg)`;
+            }
+        });
+    }
+
+    // Canvas particle + shockwave explosion when the shield is clicked
+    function triggerShieldExplosion(originX, originY) {
+        if (!burstCanvas) return;
+        const ctx = burstCanvas.getContext('2d');
+        const w = (burstCanvas.width = window.innerWidth);
+        const h = (burstCanvas.height = window.innerHeight);
+
+        const particles = Array.from({ length: 115 }, () => {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 2.5 + Math.random() * 11;
+            const isShard = Math.random() > 0.45;
+            return {
+                x: originX,
+                y: originY,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                size: isShard ? 4 + Math.random() * 7 : 1.5 + Math.random() * 2.5,
+                rot: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.25,
+                alpha: 1,
+                decay: 0.014 + Math.random() * 0.016,
+                isShard,
+                color: Math.random() > 0.25 ? '#00B4D8' : '#38BDF8',
+            };
+        });
+
+        const rings = [
+            { r: 24, maxR: Math.max(w, h) * 0.55, alpha: 0.85, speed: 16, width: 3 },
+            { r: 10, maxR: Math.max(w, h) * 0.42, alpha: 0.55, speed: 11, width: 1.5 },
+        ];
+
+        function animateBurst() {
+            ctx.clearRect(0, 0, w, h);
+            let alive = false;
+
+            for (const ring of rings) {
+                if (ring.alpha > 0.01) {
+                    alive = true;
+                    ring.r += ring.speed;
+                    ring.speed *= 0.96;
+                    ring.alpha *= 0.92;
+                    ctx.beginPath();
+                    ctx.arc(originX, originY, ring.r, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(0, 180, 216, ${ring.alpha.toFixed(3)})`;
+                    ctx.lineWidth = ring.width;
+                    ctx.stroke();
+                }
+            }
+
+            for (const p of particles) {
+                if (p.alpha <= 0.01) continue;
+                alive = true;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.965;
+                p.vy *= 0.965;
+                p.rot += p.vRot;
+                p.alpha -= p.decay;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.fillStyle = p.color;
+                ctx.shadowColor = '#00B4D8';
+                ctx.shadowBlur = 10;
+
+                if (p.isShard) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, -p.size);
+                    ctx.lineTo(p.size * 0.75, p.size * 0.7);
+                    ctx.lineTo(-p.size * 0.75, p.size * 0.5);
+                    ctx.closePath();
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            if (alive) {
+                window.requestAnimationFrame(animateBurst);
+            } else {
+                ctx.clearRect(0, 0, w, h);
+            }
+        }
+
+        animateBurst();
+    }
+
+    function openPortfolio(withExplosion = true) {
+        if (gateDismissed || !aegisGate) return;
+        gateDismissed = true;
+
+        if (withExplosion && entryShieldStage) {
+            const rect = entryShieldStage.getBoundingClientRect();
+            triggerShieldExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        }
+
+        aegisGate.classList.add('is-shattering');
+        document.body.classList.remove('gate-locked');
+        document.body.classList.add('site-entered');
+    }
+
+    function replayGate() {
+        if (!aegisGate) return;
+        gateDismissed = false;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        document.body.classList.remove('site-entered');
+        document.body.classList.add('gate-locked');
+        aegisGate.classList.remove('is-shattering');
+    }
+
+    if (shieldTrigger) {
+        shieldTrigger.addEventListener('click', () => openPortfolio(true));
+    }
+
+    if (skipGateBtn) {
+        skipGateBtn.addEventListener('click', () => openPortfolio(false));
+    }
+
+    if (replayShieldBtn) {
+        replayShieldBtn.addEventListener('click', replayGate);
+    }
+
+    window.addEventListener('keydown', (e) => {
+        if (!gateDismissed && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            openPortfolio(true);
+        }
+    });
+
+    // =========================================================================
+    // 1. Staggered Cascade Delays for Tags & Credential Items
+    // =========================================================================
     document.querySelectorAll('.skill-category, .project-card').forEach((card) => {
         card.querySelectorAll('.tag').forEach((tag, idx) => {
             tag.style.setProperty('--tag-delay', `${idx * 32}ms`);
@@ -14,7 +177,9 @@ document.addEventListener('DOMContentLoaded', () => {
         item.style.setProperty('--item-delay', `${idx * 110}ms`);
     });
 
+    // =========================================================================
     // 2. Scroll Reveal Observer
+    // =========================================================================
     const revealObserver = new IntersectionObserver(
         (entries, observer) => {
             entries.forEach((entry) => {
@@ -29,7 +194,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-    // 3. Cursor-Tracking Spotlight on Cards
+    // =========================================================================
+    // 3. Cursor Spotlight + Skill Card <-> Shield Quadrant Hover Link
+    // =========================================================================
     document.querySelectorAll('.skill-category, .project-card, .timeline-content.card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
@@ -38,13 +205,69 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 4. Scroll Progress Bar, Active Nav Link & Experience Timeline Fill
+    const bastionPieces = {
+        tl: document.getElementById('pieceTL'),
+        tr: document.getElementById('pieceTR'),
+        bl: document.getElementById('pieceBL'),
+        br: document.getElementById('pieceBR'),
+    };
+
+    document.querySelectorAll('.skill-category[data-quadrant]').forEach((card) => {
+        const q = card.dataset.quadrant;
+        const piece = bastionPieces[q];
+        if (!piece) return;
+        card.addEventListener('mouseenter', () => piece.classList.add('piece-highlight'));
+        card.addEventListener('mouseleave', () => piece.classList.remove('piece-highlight'));
+    });
+
+    // =========================================================================
+    // 4. Scroll-Driven Bastion Shield Assembly + Nav Progress + Timeline Spine
+    // =========================================================================
     const navProgressFill = document.getElementById('navProgressFill');
     const expTimeline = document.getElementById('experienceTimeline');
     const timelineLineFill = document.getElementById('timelineLineFill');
     const timelineDots = document.querySelectorAll('.timeline-dot');
     const navLinks = document.querySelectorAll('.nav-links a');
     const sections = Array.from(document.querySelectorAll('section[id], footer[id]'));
+
+    const bastionLayout = document.getElementById('bastionLayout');
+    const bastionShieldWrap = document.getElementById('bastionShieldWrap');
+    const bastionStatus = document.getElementById('bastionStatus');
+    const bastionPct = document.getElementById('bastionPct');
+    const pieceCore = document.getElementById('pieceCore');
+
+    function updateBastionShield() {
+        if (!bastionLayout || !bastionPieces.tl) return;
+        const rect = bastionLayout.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // 0 when top enters lower viewport, 1 when comfortably in center/bottom
+        const raw = (vh * 0.85 - rect.top) / (rect.height * 0.72 + vh * 0.25);
+        const t = Math.max(0, Math.min(1, raw));
+        // Smooth ease-out cubic
+        const ease = 1 - Math.pow(1 - t, 3);
+        const spread = 1 - ease;
+
+        bastionPieces.tl.style.transform = `translate(${-56 * spread}px, ${-48 * spread}px) rotate(${-18 * spread}deg)`;
+        bastionPieces.tr.style.transform = `translate(${56 * spread}px, ${-48 * spread}px) rotate(${18 * spread}deg)`;
+        bastionPieces.bl.style.transform = `translate(${-52 * spread}px, ${54 * spread}px) rotate(${15 * spread}deg)`;
+        bastionPieces.br.style.transform = `translate(${52 * spread}px, ${54 * spread}px) rotate(${-15 * spread}deg)`;
+
+        if (pieceCore) {
+            const coreScale = 0.55 + 0.45 * ease;
+            pieceCore.style.transform = `scale(${coreScale.toFixed(3)}) rotate(${(1 - ease) * 60}deg)`;
+            pieceCore.style.opacity = `${(0.35 + 0.65 * ease).toFixed(3)}`;
+        }
+
+        const pct = Math.round(ease * 100);
+        if (bastionPct) bastionPct.textContent = `${pct}%`;
+
+        const isLocked = pct >= 96;
+        if (bastionShieldWrap) bastionShieldWrap.classList.toggle('bastion-locked', isLocked);
+        if (bastionStatus) {
+            bastionStatus.classList.toggle('locked', isLocked);
+            bastionStatus.textContent = isLocked ? 'DEFENSE PERIMETER LOCKED' : 'ASSEMBLING DEFENSE SHIELD';
+        }
+    }
 
     let scrollTicking = false;
     function updateScrollEffects() {
@@ -67,6 +290,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const target = link.getAttribute('href')?.replace('#', '');
             link.classList.toggle('active', target === currentId);
         });
+
+        // Update scroll-assembled Defense Shield
+        updateBastionShield();
 
         // Experience timeline progressive cyan line
         if (expTimeline && timelineLineFill) {
@@ -97,7 +323,9 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', updateScrollEffects, { passive: true });
     updateScrollEffects();
 
+    // =========================================================================
     // 5. Subtle Interactive Cloud Topology Canvas
+    // =========================================================================
     const canvas = document.getElementById('cloudCanvas');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -151,7 +379,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const renderY = (n.y - scrollOffset + height) % height;
 
-                // Connect nearby nodes
                 for (let j = i + 1; j < nodes.length; j++) {
                     const m = nodes[j];
                     const mRenderY = (m.y - scrollOffset + height) % height;
@@ -170,7 +397,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
 
-                // Subtle connection to cursor
                 const mdx = n.x - mouse.x;
                 const mdy = renderY - mouse.y;
                 const mDist = Math.hypot(mdx, mdy);
@@ -196,7 +422,9 @@ document.addEventListener('DOMContentLoaded', () => {
         drawCloud();
     }
 
+    // =========================================================================
     // 6. Clean Mobile Menu Toggle
+    // =========================================================================
     const mobileMenuBtn = document.querySelector('.mobile-menu');
     const navLinksList = document.querySelector('.nav-links');
 
@@ -218,7 +446,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // =========================================================================
     // 7. Email Contact Modal Logic
+    // =========================================================================
     const openModalBtn = document.getElementById('openEmailModalBtn');
     const emailModal = document.getElementById('emailModal');
     const closeModalBtn = document.querySelector('.close-modal');

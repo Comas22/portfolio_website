@@ -5,702 +5,305 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Carles Comas Pérez — Cybersecurity Analyst | SOC / Blue Team & AI Automation. Interactive Aegis Defense Portfolio.">
-    <title>Carles Comas Pérez | Cybersecurity Analyst</title>
-    <!-- Google Fonts -->
+        content="Carles Comas Pérez — Cybersecurity Analyst | SOC / Blue Team & AI Automation. Editorial Signal Dossier.">
+    <title>Carles Comas Pérez — Cybersecurity Analyst</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
 
-<body class="gate-locked">
-    <!-- Interactive Shield Explosion Canvas (above gate, fades cleanly after burst) -->
-    <canvas id="aegisBurstCanvas" class="aegis-burst-canvas" aria-hidden="true"></canvas>
-
-    <!-- 00. Interactive Aegis Shield Entry Gate (Pure Black -> Slow-Mo Supernova -> Page Assembly) -->
-    <div id="aegisGate" class="aegis-gate" role="dialog" aria-modal="true"
-        aria-label="Interactive security shield entrance">
-        <div id="supernovaFlash" class="supernova-flash" aria-hidden="true"></div>
-        <div class="gate-inner">
-            <button id="shieldTrigger" class="shield-trigger" type="button"
-                aria-label="Click the security shield to trigger supernova and enter">
-                <div class="shield-stage" id="entryShieldStage">
-                    <svg class="entry-shield-svg" viewBox="0 0 300 320" fill="none" xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true">
-                        <defs>
-                            <linearGradient id="shieldRim" x1="30" y1="20" x2="270" y2="295"
-                                gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#E0F7FF" />
-                                <stop offset="35%" stop-color="#38BDF8" />
-                                <stop offset="75%" stop-color="#00B4D8" />
-                                <stop offset="100%" stop-color="#0284C7" />
-                            </linearGradient>
-                            <linearGradient id="armorPlate" x1="150" y1="28" x2="150" y2="288"
-                                gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#16325C" stop-opacity="0.94" />
-                                <stop offset="45%" stop-color="#0C1E3A" stop-opacity="0.97" />
-                                <stop offset="100%" stop-color="#050D1A" stop-opacity="0.98" />
-                            </linearGradient>
-                            <linearGradient id="armorBevel" x1="40" y1="50" x2="260" y2="260"
-                                gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="rgba(125, 211, 252, 0.32)" />
-                                <stop offset="50%" stop-color="rgba(0, 180, 216, 0.08)" />
-                                <stop offset="100%" stop-color="rgba(56, 189, 248, 0.24)" />
-                            </linearGradient>
-                            <radialGradient id="coreEnergy" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="#FFFFFF" />
-                                <stop offset="35%" stop-color="#38BDF8" />
-                                <stop offset="100%" stop-color="#00B4D8" stop-opacity="0" />
-                            </radialGradient>
-                            <filter id="aegisGlow" x="-35%" y="-35%" width="170%" height="170%">
-                                <feGaussianBlur stdDeviation="5" result="blur" />
-                                <feMerge>
-                                    <feMergeNode in="blur" />
-                                    <feMergeNode in="SourceGraphic" />
-                                </feMerge>
-                            </filter>
-                        </defs>
-
-                        <!-- Tactical HUD Rings & Degree Ticks -->
-                        <circle class="shield-orbit" cx="150" cy="158" r="138" stroke="rgba(0, 180, 216, 0.22)"
-                            stroke-width="1" stroke-dasharray="3 9" />
-                        <circle class="shield-orbit-reverse" cx="150" cy="158" r="126"
-                            stroke="rgba(56, 189, 248, 0.16)" stroke-width="1.2" stroke-dasharray="24 14 6 14" />
-                        <g stroke="rgba(0, 180, 216, 0.42)" stroke-width="1.4">
-                            <line x1="150" y1="12" x2="150" y2="22" />
-                            <line x1="150" y1="294" x2="150" y2="304" />
-                            <line x1="4" y1="158" x2="14" y2="158" />
-                            <line x1="286" y1="158" x2="296" y2="158" />
-                        </g>
-
-                        <!-- 4 Sculpted Armored Shield Quadrants -->
-                        <g class="entry-shard shard-tl">
-                            <path d="M146 30 L50 66 L50 153 L146 153 Z" fill="url(#armorPlate)"
-                                stroke="url(#shieldRim)" stroke-width="2.2" stroke-linejoin="round" />
-                            <path d="M140 40 L60 72 L60 146 L140 146 Z" fill="url(#armorBevel)"
-                                stroke="rgba(125,211,252,0.28)" stroke-width="1" />
-                            <path d="M72 86 L104 74 L120 90 L120 124" stroke="rgba(56,189,248,0.58)"
-                                stroke-width="1.2" stroke-linecap="round" />
-                            <circle cx="72" cy="86" r="2.5" fill="#7DD3FC" />
-                            <circle cx="120" cy="124" r="2.5" fill="#38BDF8" />
-                            <circle cx="62" cy="76" r="1.8" fill="#00B4D8" />
-                        </g>
-                        <g class="entry-shard shard-tr">
-                            <path d="M154 30 L250 66 L250 153 L154 153 Z" fill="url(#armorPlate)"
-                                stroke="url(#shieldRim)" stroke-width="2.2" stroke-linejoin="round" />
-                            <path d="M160 40 L240 72 L240 146 L160 146 Z" fill="url(#armorBevel)"
-                                stroke="rgba(125,211,252,0.28)" stroke-width="1" />
-                            <path d="M228 86 L196 74 L180 90 L180 124" stroke="rgba(56,189,248,0.58)"
-                                stroke-width="1.2" stroke-linecap="round" />
-                            <circle cx="228" cy="86" r="2.5" fill="#7DD3FC" />
-                            <circle cx="180" cy="124" r="2.5" fill="#38BDF8" />
-                            <circle cx="238" cy="76" r="1.8" fill="#00B4D8" />
-                        </g>
-                        <g class="entry-shard shard-bl">
-                            <path d="M50 161 L146 161 L146 286 C96 266 58 220 50 161 Z" fill="url(#armorPlate)"
-                                stroke="url(#shieldRim)" stroke-width="2.2" stroke-linejoin="round" />
-                            <path d="M60 169 L139 169 L139 273 C98 255 67 216 60 169 Z" fill="url(#armorBevel)"
-                                stroke="rgba(125,211,252,0.24)" stroke-width="1" />
-                            <path d="M74 184 C84 218 106 240 130 254" stroke="rgba(56,189,248,0.45)"
-                                stroke-width="1.2" stroke-linecap="round" />
-                            <path d="M98 184 L120 206 L120 232" stroke="rgba(0,180,216,0.52)" stroke-width="1.2" />
-                            <circle cx="98" cy="184" r="2.3" fill="#38BDF8" />
-                            <circle cx="120" cy="232" r="2.3" fill="#7DD3FC" />
-                        </g>
-                        <g class="entry-shard shard-br">
-                            <path d="M154 161 L250 161 C242 220 204 266 154 286 Z" fill="url(#armorPlate)"
-                                stroke="url(#shieldRim)" stroke-width="2.2" stroke-linejoin="round" />
-                            <path d="M161 169 L240 169 C233 216 202 255 161 273 Z" fill="url(#armorBevel)"
-                                stroke="rgba(125,211,252,0.24)" stroke-width="1" />
-                            <path d="M226 184 C216 218 194 240 170 254" stroke="rgba(56,189,248,0.45)"
-                                stroke-width="1.2" stroke-linecap="round" />
-                            <path d="M202 184 L180 206 L180 232" stroke="rgba(0,180,216,0.52)" stroke-width="1.2" />
-                            <circle cx="202" cy="184" r="2.3" fill="#38BDF8" />
-                            <circle cx="180" cy="232" r="2.3" fill="#7DD3FC" />
-                        </g>
-
-                        <!-- Multi-Layer Supernova Core -->
-                        <g class="entry-shard shard-core" filter="url(#aegisGlow)">
-                            <circle cx="150" cy="157" r="44" fill="url(#coreEnergy)" opacity="0.48" />
-                            <polygon points="150,120 182,138 182,176 150,194 118,176 118,138"
-                                fill="rgba(4, 11, 22, 0.96)" stroke="url(#shieldRim)" stroke-width="2.4" />
-                            <polygon points="150,131 172,144 172,170 150,183 128,170 128,144"
-                                fill="rgba(0, 180, 216, 0.2)" stroke="#38BDF8" stroke-width="1.3" />
-                            <path d="M150 142 L162 148 L162 160 C162 167 156 172 150 174 C144 172 138 167 138 160 L138 148 Z"
-                                fill="rgba(56, 189, 248, 0.35)" stroke="#E0F7FF" stroke-width="1.4" />
-                            <circle cx="150" cy="157" r="3.5" fill="#FFFFFF" />
-                        </g>
-                    </svg>
-                </div>
-                <span class="gate-hint">CLICK SHIELD</span>
+<body class="shutter-locked">
+    <!-- Horizontal Shutter Entry Gate -->
+    <div id="signalGate" class="signal-gate" role="dialog" aria-modal="true" aria-label="Signal entrance">
+        <div class="shutter-half shutter-top" aria-hidden="true"></div>
+        <div class="shutter-half shutter-bottom" aria-hidden="true"></div>
+        <div class="gate-center">
+            <button id="signalTrigger" class="signal-trigger" type="button" aria-label="Click signal pulse to open portfolio">
+                <canvas id="entryWaveCanvas" class="entry-wave-canvas" width="320" height="140" aria-hidden="true"></canvas>
+                <span class="signal-prompt">Click to open dossier</span>
             </button>
         </div>
-        <button id="skipGateBtn" class="gate-skip-corner" type="button">Skip &rarr;</button>
+        <button id="skipSignalBtn" class="gate-skip" type="button">Skip</button>
     </div>
 
-    <!-- Subtle Interactive Cloud Topology Canvas -->
-    <canvas id="cloudCanvas" class="cloud-canvas" aria-hidden="true"></canvas>
-
-    <!-- Navigation -->
-    <nav class="navbar hero-nav-enter">
-        <div class="container nav-container">
-            <div class="logo">
-                <a href="#">Carles Comas Pérez</a>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#education">Education &amp; Certs</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="social-icons">
-                <button id="replayShieldBtn" class="replay-shield-btn" type="button" title="Replay Shield Intro"
-                    aria-label="Replay Shield Intro">
-                    <i class="fas fa-shield-alt"></i>
-                </button>
-                <a href="https://www.linkedin.com/in/carles-comas" target="_blank" rel="noopener noreferrer"
-                    aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/Comas22" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
-                        class="fab fa-github"></i></a>
-                <a href="https://tryhackme.com/p/C.Comas" target="_blank" rel="noopener noreferrer"
-                    aria-label="TryHackMe"><i class="fas fa-cloud"></i></a>
-            </div>
-            <button class="mobile-menu" aria-label="Toggle navigation menu" aria-expanded="false">
+    <!-- Mobile Top Header -->
+    <header class="mobile-header">
+        <a href="#about" class="mobile-brand">Carles Comas Pérez</a>
+        <div class="mobile-header-actions">
+            <a href="media/Carles_Comas_Perez_CV.pdf" target="_blank" rel="noopener noreferrer" class="mobile-cv-pill">CV</a>
+            <button id="mobileNavBtn" class="mobile-nav-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
-        <div class="nav-progress-bar" aria-hidden="true">
-            <div class="nav-progress-fill" id="navProgressFill"></div>
-        </div>
-    </nav>
+        <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true">
+            <a href="#about">Overview</a>
+            <a href="#skills">Technical Skills</a>
+            <a href="#experience">Work Experience</a>
+            <a href="#projects">Personal Projects</a>
+            <a href="#education">Education &amp; Certifications</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <!-- Single Intro Section combining Hero and About -->
-    <section id="about" class="section intro-section">
-        <div class="network-bg"></div>
-        <div class="container">
-            <div class="intro-content">
-                <div class="intro-image hero-part hero-part-1">
-                    <img src="media/profile_image.png" alt="Carles Comas Pérez" class="profile-img">
-                </div>
-                <div class="intro-text">
-                    <h1 class="headline hero-part hero-part-2">Carles Comas Pérez</h1>
-                    <h2 class="subheadline accent hero-part hero-part-3">Cybersecurity Analyst | SOC / Blue Team &amp; AI
-                        Automation</h2>
-                    <p class="hero-tagline hero-part hero-part-3">Defending Systems, Automating Detection &amp; Scaling
-                        Cloud Security</p>
-                    <div class="resume-text">
-                        <p class="hero-part hero-part-4">Cybersecurity Analyst focused on defensive operations
-                            (<strong>SOC / Blue Team</strong>), threat analysis, and security workflow automation.
-                            Certified in <strong>TryHackMe SOC Level 1 (SAL1 — Top 1% globally)</strong> and
-                            <strong>Cisco CCST Cybersecurity</strong>, with a strong foundation in Systems &amp; Network
-                            Administration (<strong>ASIR</strong>).</p>
-                        <p class="hero-part hero-part-5">Experienced in <strong>MDR</strong> and <strong>R&amp;D</strong>
-                            environments building internal threat analysis tools and automating security workflows with
-                            AI agent harnesses (<strong>Hermes</strong>) under <strong>SDD</strong> and
-                            <strong>TDD</strong> methodologies. Hands-on proficiency in SIEM (<strong>Splunk</strong>,
-                            <strong>Kibana</strong>), traffic analysis (<strong>Wireshark</strong>,
-                            <strong>Zeek</strong>, <strong>Snort</strong>), <strong>Python</strong>, and
-                            <strong>Bash</strong>.</p>
-                        <p class="hero-part hero-part-6">Completed <strong>Wiz Partner Technical Foundations</strong>
-                            and currently completing the <strong>Wiz Partner Delivery Professional</strong> track
-                            (Cloud, Defend &amp; Code — expected completion Dec 2026). Open to Junior SOC / Blue Team
-                            Analyst or hybrid defensive operations &amp; security automation roles.</p>
-                    </div>
-                    <div class="intro-buttons hero-part hero-part-7">
-                        <a href="#experience" class="btn btn-primary">View My Experience</a>
-                        <a href="https://tryhackme.com/p/C.Comas" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-primary"><i class="fas fa-cloud"></i> TryHackMe Profile</a>
-                        <a href="https://www.credly.com/users/carles-comas" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-primary"><i class="fas fa-certificate"></i> Certifications</a>
-                        <a href="media/Carles_Comas_Perez_CV.pdf" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-secondary"><i class="fas fa-download"></i> Download CV</a>
-                    </div>
+    <!-- Asymmetric 2-Column Editorial Dossier -->
+    <div class="dossier-shell">
+        <!-- Fixed Left Index Rail -->
+        <aside class="dossier-rail">
+            <div class="rail-identity">
+                <img src="media/profile_image.png" alt="Carles Comas Pérez" class="rail-avatar">
+                <div class="rail-name-block">
+                    <span class="rail-name">Carles Comas Pérez</span>
+                    <span class="rail-role">SOC / Blue Team &amp; AI Automation</span>
                 </div>
             </div>
-        </div>
 
-        <div class="scroll-indicator hero-part hero-part-7">
-            <a href="#skills" aria-label="Scroll down to Skills">
-                <i class="fas fa-chevron-down arrow-1"></i>
-                <i class="fas fa-chevron-down arrow-2"></i>
-                <i class="fas fa-chevron-down arrow-3"></i>
-            </a>
-        </div>
-    </section>
-
-    <!-- Technical Skills + Scroll-Assembled Defense Shield Bastion -->
-    <section id="skills" class="section section-darker bastion-section">
-        <div class="container">
-            <h2 class="section-title text-center reveal">Technical Skills</h2>
-            <p class="bastion-subtitle reveal">Scroll to assemble the four pillars of my defensive security architecture
-            </p>
-
-            <div class="bastion-layout" id="bastionLayout">
-                <!-- Left Column Cards (Q1 + Q3) -->
-                <div class="bastion-col bastion-col-left">
-                    <div class="skill-category reveal delay-100" data-quadrant="tl">
-                        <div class="skill-head-row">
-                            <h3><i class="fas fa-shield-alt"></i> Cybersecurity &amp; Blue Team</h3>
-                            <span class="pillar-code">PILLAR 01</span>
-                        </div>
-                        <div class="tag-cloud">
-                            <span class="tag">SIEM (Splunk, Kibana)</span>
-                            <span class="tag">Zeek</span>
-                            <span class="tag">Snort</span>
-                            <span class="tag">Wireshark</span>
-                            <span class="tag">Tshark</span>
-                            <span class="tag">Brim</span>
-                            <span class="tag">Sysmon</span>
-                            <span class="tag">Volatility</span>
-                            <span class="tag">Nmap</span>
-                            <span class="tag">Nessus</span>
-                            <span class="tag">MITRE ATT&amp;CK</span>
-                            <span class="tag">OWASP</span>
-                            <span class="tag">Metasploit</span>
-                            <span class="tag">Hydra</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-category reveal delay-300" data-quadrant="bl">
-                        <div class="skill-head-row">
-                            <h3><i class="fas fa-robot"></i> AI &amp; Automation</h3>
-                            <span class="pillar-code">PILLAR 03</span>
-                        </div>
-                        <div class="tag-cloud">
-                            <span class="tag">AI Agent Harnesses (Hermes)</span>
-                            <span class="tag">Agent Orchestration</span>
-                            <span class="tag">Prompt Engineering</span>
-                            <span class="tag">AI Workflow Automation</span>
-                            <span class="tag">LangChain</span>
-                            <span class="tag">SDD</span>
-                            <span class="tag">TDD</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Center Scroll-Assembled Defense Shield -->
-                <div class="bastion-center" aria-label="Interactive defense shield assembling on scroll">
-                    <div class="bastion-sticky">
-                        <div class="bastion-shield-wrap" id="bastionShieldWrap">
-                            <svg class="bastion-shield-svg" viewBox="0 0 300 320" fill="none"
-                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <defs>
-                                    <linearGradient id="bastionStroke" x1="30" y1="20" x2="270" y2="295"
-                                        gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#E0F7FF" />
-                                        <stop offset="40%" stop-color="#38BDF8" />
-                                        <stop offset="100%" stop-color="#00B4D8" />
-                                    </linearGradient>
-                                    <linearGradient id="bastionBody" x1="150" y1="28" x2="150" y2="288"
-                                        gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#16325C" stop-opacity="0.92" />
-                                        <stop offset="50%" stop-color="#0B1D38" stop-opacity="0.95" />
-                                        <stop offset="100%" stop-color="#050D1A" stop-opacity="0.98" />
-                                    </linearGradient>
-                                    <linearGradient id="bastionBevel" x1="40" y1="50" x2="260" y2="260"
-                                        gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="rgba(125, 211, 252, 0.28)" />
-                                        <stop offset="100%" stop-color="rgba(0, 180, 216, 0.14)" />
-                                    </linearGradient>
-                                </defs>
-
-                                <!-- Outer Lock Ring & Tactical Ticks -->
-                                <circle class="bastion-lock-ring" id="bastionLockRing" cx="150" cy="158" r="134"
-                                    stroke="rgba(0, 180, 216, 0.25)" stroke-width="1.4" stroke-dasharray="10 8" />
-                                <circle cx="150" cy="158" r="122" stroke="rgba(56, 189, 248, 0.12)"
-                                    stroke-width="1" stroke-dasharray="4 10" />
-
-                                <!-- 4 Scroll-Driven Sculpted Pieces -->
-                                <g class="bastion-piece" id="pieceTL" data-quadrant="tl">
-                                    <path d="M146 30 L50 66 L50 153 L146 153 Z" fill="url(#bastionBody)"
-                                        stroke="url(#bastionStroke)" stroke-width="2.1" stroke-linejoin="round" />
-                                    <path d="M140 40 L60 72 L60 146 L140 146 Z" fill="url(#bastionBevel)"
-                                        stroke="rgba(125,211,252,0.25)" stroke-width="1" />
-                                    <path d="M70 84 L104 72 L118 86" stroke="rgba(56,189,248,0.55)" stroke-width="1.2" />
-                                    <circle cx="70" cy="84" r="2.2" fill="#7DD3FC" />
-                                    <text x="98" y="118" fill="#E0F7FF" font-family="JetBrains Mono, monospace"
-                                        font-size="11" font-weight="600" text-anchor="middle">01 SOC</text>
-                                </g>
-                                <g class="bastion-piece" id="pieceTR" data-quadrant="tr">
-                                    <path d="M154 30 L250 66 L250 153 L154 153 Z" fill="url(#bastionBody)"
-                                        stroke="url(#bastionStroke)" stroke-width="2.1" stroke-linejoin="round" />
-                                    <path d="M160 40 L240 72 L240 146 L160 146 Z" fill="url(#bastionBevel)"
-                                        stroke="rgba(125,211,252,0.25)" stroke-width="1" />
-                                    <path d="M230 84 L196 72 L182 86" stroke="rgba(56,189,248,0.55)" stroke-width="1.2" />
-                                    <circle cx="230" cy="84" r="2.2" fill="#7DD3FC" />
-                                    <text x="202" y="118" fill="#E0F7FF" font-family="JetBrains Mono, monospace"
-                                        font-size="11" font-weight="600" text-anchor="middle">02 NET</text>
-                                </g>
-                                <g class="bastion-piece" id="pieceBL" data-quadrant="bl">
-                                    <path d="M50 161 L146 161 L146 286 C96 266 58 220 50 161 Z" fill="url(#bastionBody)"
-                                        stroke="url(#bastionStroke)" stroke-width="2.1" stroke-linejoin="round" />
-                                    <path d="M60 169 L139 169 L139 273 C98 255 67 216 60 169 Z" fill="url(#bastionBevel)"
-                                        stroke="rgba(125,211,252,0.22)" stroke-width="1" />
-                                    <path d="M76 218 C90 236 108 248 128 256" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
-                                    <text x="102" y="206" fill="#E0F7FF" font-family="JetBrains Mono, monospace"
-                                        font-size="11" font-weight="600" text-anchor="middle">03 AI</text>
-                                </g>
-                                <g class="bastion-piece" id="pieceBR" data-quadrant="br">
-                                    <path d="M154 161 L250 161 C242 220 204 266 154 286 Z" fill="url(#bastionBody)"
-                                        stroke="url(#bastionStroke)" stroke-width="2.1" stroke-linejoin="round" />
-                                    <path d="M161 169 L240 169 C233 216 202 255 161 273 Z" fill="url(#bastionBevel)"
-                                        stroke="rgba(125,211,252,0.22)" stroke-width="1" />
-                                    <path d="M224 218 C210 236 192 248 172 256" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
-                                    <text x="198" y="206" fill="#E0F7FF" font-family="JetBrains Mono, monospace"
-                                        font-size="11" font-weight="600" text-anchor="middle">04 DEV</text>
-                                </g>
-
-                                <!-- Central Locking Core -->
-                                <g class="bastion-core" id="pieceCore">
-                                    <polygon points="150,124 178,140 178,174 150,190 122,174 122,140"
-                                        fill="rgba(4, 11, 22, 0.96)" stroke="url(#bastionStroke)" stroke-width="2.3" />
-                                    <polygon points="150,135 169,146 169,168 150,179 131,168 131,146"
-                                        fill="rgba(0, 180, 216, 0.2)" stroke="#38BDF8" stroke-width="1.2" />
-                                    <circle cx="150" cy="157" r="4.5" fill="#E0F7FF" />
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="bastion-telemetry">
-                            <span class="bastion-status" id="bastionStatus">ASSEMBLING DEFENSE SHIELD</span>
-                            <span class="bastion-pct" id="bastionPct">0%</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column Cards (Q2 + Q4) -->
-                <div class="bastion-col bastion-col-right">
-                    <div class="skill-category reveal delay-200" data-quadrant="tr">
-                        <div class="skill-head-row">
-                            <h3><i class="fas fa-network-wired"></i> Networking &amp; Systems</h3>
-                            <span class="pillar-code">PILLAR 02</span>
-                        </div>
-                        <div class="tag-cloud">
-                            <span class="tag">Linux</span>
-                            <span class="tag">Windows</span>
-                            <span class="tag">Active Directory</span>
-                            <span class="tag">GPO</span>
-                            <span class="tag">TCP/IP</span>
-                            <span class="tag">DNS</span>
-                            <span class="tag">DHCP</span>
-                            <span class="tag">VLAN</span>
-                            <span class="tag">VPN</span>
-                            <span class="tag">pfSense</span>
-                            <span class="tag">Firewalls</span>
-                            <span class="tag">SSH</span>
-                            <span class="tag">ACL</span>
-                            <span class="tag">Subnetting</span>
-                            <span class="tag">VirtualBox</span>
-                            <span class="tag">Docker</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-category reveal delay-400" data-quadrant="br">
-                        <div class="skill-head-row">
-                            <h3><i class="fas fa-code"></i> Scripting &amp; Management</h3>
-                            <span class="pillar-code">PILLAR 04</span>
-                        </div>
-                        <div class="tag-cloud">
-                            <span class="tag">Python</span>
-                            <span class="tag">Bash</span>
-                            <span class="tag">SQL (MySQL)</span>
-                            <span class="tag">C#</span>
-                            <span class="tag">Git</span>
-                            <span class="tag">Notion</span>
-                            <span class="tag">Jira</span>
-                            <span class="tag">Agile / Scrum</span>
-                        </div>
-                    </div>
+            <!-- Live Scroll-Reactive Signal Oscilloscope -->
+            <div class="rail-scope" aria-hidden="true">
+                <canvas id="scrollWaveCanvas" width="240" height="58"></canvas>
+                <div class="scope-meta">
+                    <span id="scopeSectionName">Overview</span>
+                    <span id="scopeScrollPct">0%</span>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <section id="experience" class="section">
-        <div class="container">
-            <h2 class="section-title text-center reveal">Work Experience</h2>
-            <div class="experience-timeline" id="experienceTimeline">
-                <div class="timeline-line-fill" id="timelineLineFill" aria-hidden="true"></div>
+            <nav class="rail-nav" aria-label="Primary sections">
+                <a href="#about" class="rail-link active" data-section="about">Overview</a>
+                <a href="#skills" class="rail-link" data-section="skills">Technical Skills</a>
+                <a href="#experience" class="rail-link" data-section="experience">Work Experience</a>
+                <a href="#projects" class="rail-link" data-section="projects">Personal Projects</a>
+                <a href="#education" class="rail-link" data-section="education">Education &amp; Certifications</a>
+                <a href="#contact" class="rail-link" data-section="contact">Contact</a>
+            </nav>
 
-                <div class="timeline-item reveal delay-100">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content card">
-                        <div class="card-header">
-                            <h3 class="card-title">Ciberia Tech</h3>
-                            <p class="card-role">R&amp;D &amp; MDR Intern</p>
-                            <span class="card-date"><i class="far fa-calendar-alt"></i> 09/2026 - 12/2026 |
-                                Barcelona</span>
+            <div class="rail-footer">
+                <a href="media/Carles_Comas_Perez_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn-signal">
+                    <i class="fas fa-download"></i> Download CV
+                </a>
+                <div class="rail-socials">
+                    <button id="replaySignalBtn" class="icon-btn" type="button" title="Replay intro" aria-label="Replay intro"><i class="fas fa-wave-square"></i></button>
+                    <a href="https://www.linkedin.com/in/carles-comas" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/Comas22" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://tryhackme.com/p/C.Comas" target="_blank" rel="noopener noreferrer" aria-label="TryHackMe"><i class="fas fa-cloud"></i></a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Continuous Editorial Stream -->
+        <main class="dossier-main">
+            <!-- Hero / Overview -->
+            <section id="about" class="editorial-section hero-editorial">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <h1 class="display-title">Carles Comas Pérez</h1>
+                        <p class="display-sub">Cybersecurity Analyst | SOC / Blue Team &amp; AI Automation</p>
+                        <p class="display-tagline">Defending Systems, Automating Detection &amp; Scaling Cloud Security</p>
+                        <div class="prose-stack">
+                            <p>Cybersecurity Analyst focused on defensive operations (<strong>SOC / Blue Team</strong>), threat analysis, and security workflow automation. Certified in <strong>TryHackMe SOC Level 1 (SAL1 — Top 1% globally)</strong> and <strong>Cisco CCST Cybersecurity</strong>, with a strong foundation in Systems &amp; Network Administration (<strong>ASIR</strong>).</p>
+                            <p>Experienced in <strong>MDR</strong> and <strong>R&amp;D</strong> environments building internal threat analysis tools and automating security workflows with AI agent harnesses (<strong>Hermes</strong>) under <strong>SDD</strong> and <strong>TDD</strong> methodologies. Hands-on proficiency in SIEM (<strong>Splunk</strong>, <strong>Kibana</strong>), traffic analysis (<strong>Wireshark</strong>, <strong>Zeek</strong>, <strong>Snort</strong>), <strong>Python</strong>, and <strong>Bash</strong>.</p>
+                            <p>Completed <strong>Wiz Partner Technical Foundations</strong> and currently completing the <strong>Wiz Partner Delivery Professional</strong> track (Cloud, Defend &amp; Code — expected completion Dec 2026). Open to Junior SOC / Blue Team Analyst or hybrid defensive operations &amp; security automation roles.</p>
                         </div>
-                        <ul class="card-list">
-                            <li>Developed and evolved an internal large-scale threat analysis and risk profiling tool
-                                for MDR, CTI, VM, offensive security, and GRC operations.</li>
-                            <li>Automated technical analysis workflows, built AI-assisted tooling, and created
-                                specialized R&amp;D agents using AI agent harnesses (Hermes).</li>
-                            <li>Collaborated on the design and development of a cross-departmental corporate multi-agent
-                                assistant on Hermes, interconnecting specialized agents.</li>
-                            <li>Documented architecture and technical specifications applying structured methodologies
-                                (SDD and TDD).</li>
+                        <div class="action-row">
+                            <a href="#experience" class="btn-signal">View My Experience</a>
+                            <a href="https://tryhackme.com/p/C.Comas" target="_blank" rel="noopener noreferrer" class="btn-ghost"><i class="fas fa-cloud"></i> TryHackMe</a>
+                            <a href="https://www.credly.com/users/carles-comas" target="_blank" rel="noopener noreferrer" class="btn-ghost"><i class="fas fa-certificate"></i> Certifications</a>
+                            <a href="media/Carles_Comas_Perez_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn-ghost"><i class="fas fa-download"></i> Download CV</a>
+                        </div>
+                    </div>
+                    <div class="hero-portrait-col">
+                        <img src="media/profile_image.png" alt="Carles Comas Pérez" class="hero-portrait">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Skills (Unboxed Editorial Matrix) -->
+            <section id="skills" class="editorial-section">
+                <h2 class="section-heading">Technical Skills</h2>
+                <div class="skills-ledger">
+                    <div class="ledger-row">
+                        <div class="ledger-label">Cybersecurity &amp; Blue Team</div>
+                        <div class="ledger-items">
+                            <span>SIEM (Splunk, Kibana)</span><span>Zeek</span><span>Snort</span><span>Wireshark</span><span>Tshark</span><span>Brim</span><span>Sysmon</span><span>Volatility</span><span>Nmap</span><span>Nessus</span><span>MITRE ATT&amp;CK</span><span>OWASP</span><span>Metasploit</span><span>Hydra</span>
+                        </div>
+                    </div>
+                    <div class="ledger-row">
+                        <div class="ledger-label">Networking &amp; Systems</div>
+                        <div class="ledger-items">
+                            <span>Linux</span><span>Windows</span><span>Active Directory</span><span>GPO</span><span>TCP/IP</span><span>DNS</span><span>DHCP</span><span>VLAN</span><span>VPN</span><span>pfSense</span><span>Firewalls</span><span>SSH</span><span>ACL</span><span>Subnetting</span><span>VirtualBox</span><span>Docker</span>
+                        </div>
+                    </div>
+                    <div class="ledger-row">
+                        <div class="ledger-label">AI &amp; Automation</div>
+                        <div class="ledger-items">
+                            <span>AI Agent Harnesses (Hermes)</span><span>Agent Orchestration</span><span>Prompt Engineering</span><span>AI Workflow Automation</span><span>LangChain</span><span>SDD</span><span>TDD</span>
+                        </div>
+                    </div>
+                    <div class="ledger-row">
+                        <div class="ledger-label">Scripting &amp; Management</div>
+                        <div class="ledger-items">
+                            <span>Python</span><span>Bash</span><span>SQL (MySQL)</span><span>C#</span><span>Git</span><span>Notion</span><span>Jira</span><span>Agile / Scrum</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Work Experience (Clean Swiss Editorial Timeline) -->
+            <section id="experience" class="editorial-section">
+                <h2 class="section-heading">Work Experience</h2>
+                <div class="exp-stream">
+                    <article class="exp-entry">
+                        <div class="exp-meta">
+                            <span class="exp-dates">09/2026 – 12/2026</span>
+                            <span class="exp-loc">Barcelona</span>
+                        </div>
+                        <div class="exp-body">
+                            <h3>Ciberia Tech</h3>
+                            <p class="exp-role">R&amp;D &amp; MDR Intern</p>
+                            <ul>
+                                <li>Developed and evolved an internal large-scale threat analysis and risk profiling tool for MDR, CTI, VM, offensive security, and GRC operations.</li>
+                                <li>Automated technical analysis workflows, built AI-assisted tooling, and created specialized R&amp;D agents using AI agent harnesses (Hermes).</li>
+                                <li>Collaborated on the design and development of a cross-departmental corporate multi-agent assistant on Hermes, interconnecting specialized agents.</li>
+                                <li>Documented architecture and technical specifications applying structured methodologies (SDD and TDD).</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="exp-entry">
+                        <div class="exp-meta">
+                            <span class="exp-dates">06/2023 – 01/2025</span>
+                            <span class="exp-loc">Barcelona</span>
+                        </div>
+                        <div class="exp-body">
+                            <h3>Blastaway Studios S.L.</h3>
+                            <p class="exp-role">Assistant Project Manager, Audio Engineer &amp; Technical Scripting</p>
+                            <ul>
+                                <li>Built technical scripts in C# for Unity, designed interactive audio systems (Wwise), and optimized digital workflows.</li>
+                                <li>Handled operational and project management tasks, including methodical documentation and organization of digital records.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="exp-entry">
+                        <div class="exp-meta">
+                            <span class="exp-dates">06/2018 – 06/2023</span>
+                            <span class="exp-loc">Barcelona</span>
+                        </div>
+                        <div class="exp-body">
+                            <h3>Idea Sonora</h3>
+                            <p class="exp-role">IT Infrastructure Administrator &amp; Audio Engineer</p>
+                            <ul>
+                                <li>Administered studio IT infrastructure: backup management, hardware/software updates, and network/systems troubleshooting.</li>
+                                <li>Designed and implemented secure remote workflows (VPN and Remote Desktop) for international projects with clients including Microsoft and Netflix.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="prior-note">
+                    <h3>Previous Professional Background</h3>
+                    <p>10+ years of experience as a Sound Designer. I managed technical infrastructure and remote workflows for global clients like Microsoft and Netflix. This trajectory provided the technical rigor and analytical mindset I now bring to Cybersecurity.</p>
+                    <a href="https://www.youtube.com/watch?v=zZQOiMLDILw" target="_blank" rel="noopener noreferrer" class="btn-ghost"><i class="fab fa-youtube"></i> View Creative Portfolio</a>
+                </div>
+            </section>
+
+            <!-- Personal Projects -->
+            <section id="projects" class="editorial-section">
+                <h2 class="section-heading">Personal Projects</h2>
+                <div class="projects-list">
+                    <article class="project-row">
+                        <div class="project-row-head">
+                            <h3>Nova Phish — Automated Phishing Analysis Tool</h3>
+                            <span class="badge-amber">In Development / TFG</span>
+                        </div>
+                        <p>CLI tool for automated .eml header parsing, IoC extraction and validation, and AI-assisted SOC triage workflows.</p>
+                        <div class="ledger-items">
+                            <span>Python</span><span>LangChain</span><span>Threat Intel APIs</span>
+                        </div>
+                    </article>
+
+                    <article class="project-row">
+                        <div class="project-row-head">
+                            <h3>Enterprise Network &amp; Security Lab</h3>
+                            <a href="https://github.com/Comas22/pfsense-enterprise-lab" target="_blank" rel="noopener noreferrer" class="repo-link"><i class="fab fa-github"></i> Repository</a>
+                        </div>
+                        <p>Documented design and deployment of a segmented enterprise network architecture with pfSense firewalls, VLAN segmentation, Active Directory, and access control policies.</p>
+                        <div class="ledger-items">
+                            <span>pfSense</span><span>Active Directory</span><span>Virtualization</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Education & Certifications -->
+            <section id="education" class="editorial-section">
+                <h2 class="section-heading">Education &amp; Certifications</h2>
+                <div class="creds-split">
+                    <div>
+                        <h3 class="sub-heading">Certifications</h3>
+                        <ul class="cert-ledger">
+                            <li><span>TryHackMe SOC Level 1 (SAL1)</span><span class="cert-meta"><em class="badge-ok">Certified</em> <em class="badge-neutral">Top 1% Global</em></span></li>
+                            <li><span>Cisco CCST Cybersecurity</span><span class="cert-meta"><em class="badge-ok">Certified</em></span></li>
+                            <li><span>Linux Essentials</span><span class="cert-meta"><em class="badge-ok">Completed</em></span></li>
+                            <li><span>Wiz Partner Technical Foundations</span><span class="cert-meta"><em class="badge-ok">Completed</em></span></li>
+                            <li><span>Wiz Cloud Delivery Professional</span><span class="cert-meta"><em class="badge-amber">In Progress · Dec 2026</em></span></li>
+                            <li><span>Wiz Defend Delivery Professional</span><span class="cert-meta"><em class="badge-amber">In Progress · Dec 2026</em></span></li>
+                            <li><span>Wiz Code Delivery Professional</span><span class="cert-meta"><em class="badge-amber">In Progress · Dec 2026</em></span></li>
                         </ul>
                     </div>
-                </div>
-
-                <div class="timeline-item reveal delay-200">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content card">
-                        <div class="card-header">
-                            <h3 class="card-title">Blastaway Studios S.L.</h3>
-                            <p class="card-role">Assistant Project Manager, Audio Engineer &amp; Technical Scripting</p>
-                            <span class="card-date"><i class="far fa-calendar-alt"></i> 06/2023 - 01/2025 |
-                                Barcelona</span>
-                        </div>
-                        <ul class="card-list">
-                            <li>Built technical scripts in C# for Unity, designed interactive audio systems (Wwise), and
-                                optimized digital workflows.</li>
-                            <li>Handled operational and project management tasks, including methodical documentation and
-                                organization of digital records.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item reveal delay-300">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content card">
-                        <div class="card-header">
-                            <h3 class="card-title">Idea Sonora</h3>
-                            <p class="card-role">IT Infrastructure Administrator &amp; Audio Engineer</p>
-                            <span class="card-date"><i class="far fa-calendar-alt"></i> 06/2018 - 06/2023 |
-                                Barcelona</span>
-                        </div>
-                        <ul class="card-list">
-                            <li>Administered studio IT infrastructure: backup management, hardware/software updates, and
-                                network/systems troubleshooting.</li>
-                            <li>Designed and implemented secure remote workflows (VPN and Remote Desktop) for
-                                international projects with clients including Microsoft and Netflix.</li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="previous-background reveal delay-400"
-                style="margin-top: 5rem; text-align: center; max-width: 800px; margin-left: auto; margin-right: auto; padding: 3rem; background: var(--bg-card); border-radius: 8px; border: 1px dashed var(--border-color);">
-                <h3 style="font-size: 1.6rem; margin-bottom: 1.2rem; color: var(--text-primary);">Previous Professional
-                    Background</h3>
-                <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">
-                    10+ years of experience as a Sound Designer. I managed technical infrastructure and remote workflows
-                    for global clients like Microsoft and Netflix. This trajectory provided the technical rigor and
-                    analytical mindset I now bring to Cybersecurity.
-                </p>
-                <a href="https://www.youtube.com/watch?v=zZQOiMLDILw" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-primary"><i class="fab fa-youtube"></i> View Creative Portfolio</a>
-            </div>
-
-        </div>
-    </section>
-
-    <section id="projects" class="section section-darker">
-        <div class="container">
-            <h2 class="section-title text-center reveal">Personal Projects</h2>
-            <div class="projects-intro reveal delay-100">
-                <p>Dedicated to continuous learning and staying ahead of emerging threats through hands-on technical
-                    projects and security automation.</p>
-            </div>
-
-            <div class="projects-grid">
-
-                <div class="card project-card reveal delay-200">
-                    <div class="project-header">
-                        <i class="fas fa-shield-virus project-icon"></i>
-                        <h3 class="card-title">Nova Phish — Automated Phishing Analysis Tool</h3>
-                    </div>
-                    <div class="project-links">
-                        <span class="tag">Python</span>
-                        <span class="tag">LangChain</span>
-                        <span class="tag">Threat Intel APIs</span>
-                        <span class="project-status"><i class="fas fa-flask"></i> In Development / TFG</span>
-                    </div>
-                    <p class="project-desc">CLI tool for automated .eml header parsing, IoC extraction and validation,
-                        and AI-assisted SOC triage workflows.</p>
-                </div>
-
-                <div class="card project-card reveal delay-300">
-                    <div class="project-header">
-                        <i class="fas fa-network-wired project-icon"></i>
-                        <h3 class="card-title">Enterprise Network &amp; Security Lab</h3>
-                    </div>
-                    <div class="project-links">
-                        <span class="tag">pfSense</span>
-                        <span class="tag">Active Directory</span>
-                        <span class="tag">Virtualization</span>
-                        <a href="https://github.com/Comas22/pfsense-enterprise-lab" target="_blank"
-                            rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> Repository</a>
-                    </div>
-                    <p class="project-desc">Documented design and deployment of a segmented enterprise network
-                        architecture with pfSense firewalls, VLAN segmentation, Active Directory, and access control
-                        policies.</p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="education" class="section">
-        <div class="container">
-            <h2 class="section-title text-center reveal">Education &amp; Certifications</h2>
-
-            <div class="edu-cert-grid">
-                <!-- Certifications -->
-                <div class="certifications-col reveal delay-100">
-                    <h3 class="sub-section-title"><i class="fas fa-certificate"></i> Certifications</h3>
-                    <div class="certifications-list">
-                        <div class="cert-item cert-featured" data-wall-block="sal1">
-                            <i class="fas fa-check-circle cert-icon completed"></i>
-                            <div class="cert-details">
-                                <h4>TryHackMe SOC Level 1 (SAL1)</h4>
-                                <div class="cert-badges">
-                                    <span class="status complete">Certified</span>
-                                    <span class="status highlight">Top 1% Global</span>
-                                </div>
+                    <div>
+                        <h3 class="sub-heading">Academic Formation</h3>
+                        <div class="edu-stack">
+                            <div class="edu-row">
+                                <h4>Digitech</h4>
+                                <p>Higher Degree in Network and Computer Systems Administration (ASIR)</p>
+                                <span class="edu-period">02/2025 – 12/2026</span>
                             </div>
-                        </div>
-                        <div class="cert-item" data-wall-block="ccst">
-                            <i class="fas fa-check-circle cert-icon completed"></i>
-                            <div class="cert-details">
-                                <h4>Cisco CCST Cybersecurity</h4>
-                                <div class="cert-badges">
-                                    <span class="status complete">Certified</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="cert-item" data-wall-block="linux">
-                            <i class="fas fa-check-circle cert-icon completed"></i>
-                            <div class="cert-details">
-                                <h4>Linux Essentials</h4>
-                                <div class="cert-badges">
-                                    <span class="status complete">Completed</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="cert-item" data-wall-block="wiz-found">
-                            <i class="fas fa-check-circle cert-icon completed"></i>
-                            <div class="cert-details">
-                                <h4>Wiz Partner Technical Foundations</h4>
-                                <div class="cert-badges">
-                                    <span class="status complete">Completed</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="cert-item" data-wall-block="wiz-cloud">
-                            <i class="fas fa-spinner fa-spin cert-icon in-progress"></i>
-                            <div class="cert-details">
-                                <h4>Wiz Cloud Delivery Professional</h4>
-                                <div class="cert-badges">
-                                    <span class="status pending">In Progress · Dec 2026</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="cert-item" data-wall-block="wiz-defend">
-                            <i class="fas fa-spinner fa-spin cert-icon in-progress"></i>
-                            <div class="cert-details">
-                                <h4>Wiz Defend Delivery Professional</h4>
-                                <div class="cert-badges">
-                                    <span class="status pending">In Progress · Dec 2026</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="cert-item" data-wall-block="wiz-code">
-                            <i class="fas fa-spinner fa-spin cert-icon in-progress"></i>
-                            <div class="cert-details">
-                                <h4>Wiz Code Delivery Professional</h4>
-                                <div class="cert-badges">
-                                    <span class="status pending">In Progress · Dec 2026</span>
-                                </div>
+                            <div class="edu-row">
+                                <h4>Middlesex University - SAE Institute</h4>
+                                <p>Bachelor's Degree in Audio Engineering</p>
+                                <span class="edu-period">01/2014 – 06/2016</span>
                             </div>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <!-- Education -->
-                <div class="education-col reveal delay-200">
-                    <h3 class="sub-section-title"><i class="fas fa-graduation-cap"></i> Academic Formation</h3>
-                    <div class="education-list">
-                        <div class="edu-item" data-wall-block="asir">
-                            <h4>Digitech</h4>
-                            <p>Higher Degree in Network and Computer Systems Administration (ASIR)</p>
-                            <span class="edu-date"><i class="far fa-calendar-alt"></i> 02/2025 – 12/2026</span>
-                        </div>
-                        <div class="edu-item" data-wall-block="audio">
-                            <h4>Middlesex University - SAE Institute</h4>
-                            <p>Bachelor's Degree in Audio Engineering</p>
-                            <span class="edu-date"><i class="far fa-calendar-alt"></i> 01/2014 – 06/2016</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <footer id="contact" class="footer">
-        <div class="container">
-            <h2 class="footer-headline reveal">Let's Connect</h2>
-
-            <div class="footer-content-centered reveal delay-100">
-                <div class="contact-cards">
-                    <button id="openEmailModalBtn" class="contact-card contact-card-btn">
-                        <i class="fas fa-envelope"></i>
-                        <span>carles.comas@outlook.com</span>
+            <!-- Contact Footer -->
+            <footer id="contact" class="editorial-section editorial-footer">
+                <h2 class="section-heading">Let's Connect</h2>
+                <div class="contact-bar">
+                    <button id="openEmailModalBtn" class="email-trigger" type="button">
+                        <i class="fas fa-envelope"></i> carles.comas@outlook.com
                     </button>
+                    <a href="media/Carles_Comas_Perez_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn-signal">
+                        <i class="fas fa-download"></i> Download Resume
+                    </a>
                 </div>
+                <p class="copyright">&copy; 2026 Carles Comas Pérez. All rights reserved.</p>
+            </footer>
+        </main>
+    </div>
 
-                <div class="social-links-large">
-                    <a href="https://www.linkedin.com/in/carles-comas" target="_blank" rel="noopener noreferrer"
-                        aria-label="LinkedIn" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://github.com/Comas22" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-                        class="social-btn"><i class="fab fa-github"></i></a>
-                    <a href="https://tryhackme.com/p/C.Comas" target="_blank" rel="noopener noreferrer"
-                        aria-label="TryHackMe" class="social-btn"><i class="fas fa-cloud"></i></a>
-                </div>
-
-                <div class="footer-actions">
-                    <a href="media/Carles_Comas_Perez_CV.pdf" target="_blank" rel="noopener noreferrer"
-                        class="btn btn-primary"><i class="fas fa-download"></i> Download Resume</a>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Carles Comas Pérez. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Email Contact Modal -->
-    <div id="emailModal" class="modal">
+    <!-- Email Modal -->
+    <div id="emailModal" class="modal" role="dialog" aria-modal="true" aria-label="Contact options">
         <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <h3 class="modal-title">Get in Touch</h3>
+            <button class="close-modal" type="button" aria-label="Close">&times;</button>
+            <h3>Get in Touch</h3>
             <p class="modal-desc">Choose how you'd like to contact me:</p>
             <div class="modal-options">
-                <a href="mailto:carles.comas@outlook.com" class="modal-btn"><i class="fas fa-envelope"></i> Default Mail
-                    App</a>
-                <a href="https://outlook.live.com/mail/0/deeplink/compose?to=carles.comas@outlook.com" target="_blank"
-                    rel="noopener noreferrer" class="modal-btn"><i class="fab fa-microsoft"></i> Outlook Web</a>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=carles.comas@outlook.com" target="_blank"
-                    rel="noopener noreferrer" class="modal-btn"><i class="fab fa-google"></i> Gmail Web</a>
-                <button id="copyEmailBtn" class="modal-btn"><i class="fas fa-copy"></i> Copy Email Address</button>
+                <a href="mailto:carles.comas@outlook.com" class="modal-btn"><i class="fas fa-envelope"></i> Default Mail App</a>
+                <a href="https://outlook.live.com/mail/0/deeplink/compose?to=carles.comas@outlook.com" target="_blank" rel="noopener noreferrer" class="modal-btn"><i class="fab fa-microsoft"></i> Outlook Web</a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=carles.comas@outlook.com" target="_blank" rel="noopener noreferrer" class="modal-btn"><i class="fab fa-google"></i> Gmail Web</a>
+                <button id="copyEmailBtn" class="modal-btn" type="button"><i class="fas fa-copy"></i> Copy Email Address</button>
             </div>
-            <div id="copyFeedback" class="copy-feedback">Email copied to clipboard!</div>
+            <div id="copyFeedback" class="copy-feedback" aria-live="polite">Email copied to clipboard</div>
         </div>
     </div>
 
-    <script src="app.js?v=8"></script>
+    <script src="app.js?v=10"></script>
 </body>
 
 </html>

@@ -14,10 +14,13 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
+    <!-- Subtle Interactive Cloud Topology Canvas -->
+    <canvas id="cloudCanvas" class="cloud-canvas" aria-hidden="true"></canvas>
+
     <nav class="navbar">
         <div class="container nav-container">
             <div class="logo">
@@ -39,9 +42,12 @@
                 <a href="https://tryhackme.com/p/C.Comas" target="_blank" rel="noopener noreferrer"
                     aria-label="TryHackMe"><i class="fas fa-cloud"></i></a>
             </div>
-            <div class="mobile-menu">
+            <button class="mobile-menu" aria-label="Toggle navigation menu" aria-expanded="false">
                 <i class="fas fa-bars"></i>
-            </div>
+            </button>
+        </div>
+        <div class="nav-progress-bar" aria-hidden="true">
+            <div class="nav-progress-fill" id="navProgressFill"></div>
         </div>
     </nav>
 
@@ -170,7 +176,8 @@
     <section id="experience" class="section">
         <div class="container">
             <h2 class="section-title text-center reveal">Work Experience</h2>
-            <div class="experience-timeline">
+            <div class="experience-timeline" id="experienceTimeline">
+                <div class="timeline-line-fill" id="timelineLineFill" aria-hidden="true"></div>
 
                 <div class="timeline-item reveal delay-100">
                     <div class="timeline-dot"></div>
@@ -443,14 +450,7 @@
         </div>
     </div>
 
-    <!-- Mobile Menu Script -->
-    <script>
-        document.querySelector('.mobile-menu').addEventListener('click', function () {
-            document.querySelector('.nav-links').classList.toggle('active');
-            document.querySelector('.social-icons').classList.toggle('active');
-        });
-    </script>
-    <script src="app.js"></script>
+    <script src="app.js?v=6"></script>
 </body>
 
 </html>

@@ -1,576 +1,306 @@
 document.addEventListener('DOMContentLoaded', () => {
     // =========================================================================
-    // 0. Interactive Aegis Shield Entry Gate + Particle Explosion Engine
+    // 1. Silicon Processor Core Ignition (PCB High-Voltage Surge)
     // =========================================================================
-    const aegisGate = document.getElementById('aegisGate');
-    const shieldTrigger = document.getElementById('shieldTrigger');
-    const skipGateBtn = document.getElementById('skipGateBtn');
-    const replayShieldBtn = document.getElementById('replayShieldBtn');
-    const entryShieldStage = document.getElementById('entryShieldStage');
-    const burstCanvas = document.getElementById('aegisBurstCanvas');
-    let gateDismissed = false;
+    const chipGate = document.getElementById('chipGate');
+    const chipTrigger = document.getElementById('chipTrigger');
+    const skipChipBtn = document.getElementById('skipChipBtn');
+    const replayChipBtn = document.getElementById('replayChipBtn');
+    let ignited = false;
 
-    // 3D subtle mouse tilt on entry shield
-    if (aegisGate && entryShieldStage) {
-        aegisGate.addEventListener('mousemove', (e) => {
-            if (gateDismissed) return;
-            const rect = entryShieldStage.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const dx = (e.clientX - cx) / (window.innerWidth * 0.4);
-            const dy = (e.clientY - cy) / (window.innerHeight * 0.4);
-            const svg = entryShieldStage.querySelector('.entry-shield-svg');
-            if (svg) {
-                svg.style.transform = `rotateY(${dx * 16}deg) rotateX(${-dy * 16}deg)`;
-            }
-        });
+    function energizeCore() {
+        if (ignited || !chipGate) return;
+        ignited = true;
+        chipGate.classList.add('is-ignited');
+        document.body.classList.remove('chip-locked');
+        document.body.classList.add('core-online');
     }
 
-    // Slow-Motion Supernova Explosion Engine (Charge -> Bloom -> Starlight Shards & 3 Shockwaves)
-    function triggerShieldExplosion(originX, originY) {
-        if (!burstCanvas) return;
-        const ctx = burstCanvas.getContext('2d');
-        const w = (burstCanvas.width = window.innerWidth);
-        const h = (burstCanvas.height = window.innerHeight);
-
-        const particles = Array.from({ length: 165 }, () => {
-            const angle = Math.random() * Math.PI * 2;
-            const speed = 1.8 + Math.random() * 11.5;
-            const kind = Math.random();
-            return {
-                x: originX,
-                y: originY,
-                px: originX,
-                py: originY,
-                vx: Math.cos(angle) * speed,
-                vy: Math.sin(angle) * speed,
-                size: kind > 0.52 ? 4 + Math.random() * 8 : 1.4 + Math.random() * 2.6,
-                rot: Math.random() * Math.PI * 2,
-                vRot: (Math.random() - 0.5) * 0.14,
-                alpha: 1,
-                decay: 0.0068 + Math.random() * 0.0075,
-                isShard: kind > 0.52,
-                color: kind > 0.85 ? '#E0F7FF' : kind > 0.35 ? '#38BDF8' : '#00B4D8',
-            };
+    if (chipTrigger) chipTrigger.addEventListener('click', energizeCore);
+    if (skipChipBtn) skipChipBtn.addEventListener('click', energizeCore);
+    if (replayChipBtn) {
+        replayChipBtn.addEventListener('click', () => {
+            ignited = false;
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            document.body.classList.remove('core-online');
+            document.body.classList.add('chip-locked');
+            chipGate.classList.remove('is-ignited');
         });
+    }
+    window.addEventListener('keydown', (e) => {
+        if (!ignited && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            energizeCore();
+        }
+    });
 
-        const rings = [
-            { r: 16, alpha: 0.92, speed: 12.5, drag: 0.978, width: 3.2, color: '224, 247, 255' },
-            { r: 10, alpha: 0.72, speed: 8.5, drag: 0.982, width: 2.0, color: '56, 189, 248' },
-            { r: 6, alpha: 0.48, speed: 5.4, drag: 0.986, width: 1.4, color: '0, 180, 216' },
+    // =========================================================================
+    // 2. Interactive Perimeter Threat-Deflection Radar around Portrait
+    // =========================================================================
+    const radarCanvas = document.getElementById('radarCanvas');
+    const radarGimbal = document.getElementById('radarGimbal');
+    const interceptCountEl = document.getElementById('interceptCount');
+    let interceptedTotal = 0;
+
+    if (radarCanvas) {
+        const ctx = radarCanvas.getContext('2d');
+        const size = radarCanvas.width;
+        const center = size / 2;
+        let sweepAngle = 0;
+
+        const blips = [
+            { angle: 0.8, dist: 128, neutralized: 0 },
+            { angle: 2.5, dist: 136, neutralized: 0 },
+            { angle: 4.4, dist: 124, neutralized: 0 },
         ];
 
-        function animateBurst() {
-            ctx.clearRect(0, 0, w, h);
-            let alive = false;
-
-            for (const ring of rings) {
-                if (ring.alpha > 0.008) {
-                    alive = true;
-                    ring.r += ring.speed;
-                    ring.speed *= ring.drag;
-                    ring.alpha *= 0.962;
-                    ctx.beginPath();
-                    ctx.arc(originX, originY, ring.r, 0, Math.PI * 2);
-                    ctx.strokeStyle = `rgba(${ring.color}, ${ring.alpha.toFixed(3)})`;
-                    ctx.lineWidth = ring.width;
-                    ctx.stroke();
-                }
-            }
-
-            for (const p of particles) {
-                if (p.alpha <= 0.008) continue;
-                alive = true;
-                p.px = p.x;
-                p.py = p.y;
-                p.x += p.vx;
-                p.y += p.vy;
-                // Smooth slow-motion deceleration
-                p.vx *= 0.978;
-                p.vy *= 0.978;
-                p.rot += p.vRot;
-                p.alpha -= p.decay;
-
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, p.alpha);
-
-                // Subtle supernova light trail
-                ctx.strokeStyle = p.color;
-                ctx.lineWidth = p.isShard ? 1.4 : 1;
-                ctx.beginPath();
-                ctx.moveTo(p.px, p.py);
-                ctx.lineTo(p.x, p.y);
-                ctx.stroke();
-
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.rot);
-                ctx.fillStyle = p.color;
-                ctx.shadowColor = '#38BDF8';
-                ctx.shadowBlur = 12;
-
-                if (p.isShard) {
-                    ctx.beginPath();
-                    ctx.moveTo(0, -p.size);
-                    ctx.lineTo(p.size * 0.72, p.size * 0.65);
-                    ctx.lineTo(-p.size * 0.72, p.size * 0.45);
-                    ctx.closePath();
-                    ctx.fill();
-                } else {
-                    ctx.beginPath();
-                    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                ctx.restore();
-            }
-
-            if (alive) {
-                window.requestAnimationFrame(animateBurst);
-            } else {
-                ctx.clearRect(0, 0, w, h);
-            }
-        }
-
-        animateBurst();
-    }
-
-    function openPortfolio(withExplosion = true) {
-        if (gateDismissed || !aegisGate) return;
-        gateDismissed = true;
-
-        if (!withExplosion) {
-            aegisGate.classList.add('is-shattering');
-            document.body.classList.remove('gate-locked');
-            document.body.classList.add('site-entered');
-            return;
-        }
-
-        // Phase 1: Brief implosion / charge
-        aegisGate.classList.add('is-charging');
-
-        // Phase 2: Slow-motion Supernova Detonation + Piece-by-Piece Page Assembly
-        setTimeout(() => {
-            aegisGate.classList.remove('is-charging');
-            if (entryShieldStage) {
-                const rect = entryShieldStage.getBoundingClientRect();
-                triggerShieldExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2);
-            }
-            aegisGate.classList.add('is-shattering');
-            document.body.classList.remove('gate-locked');
-            document.body.classList.add('site-entered');
-        }, 240);
-    }
-
-    function replayGate() {
-        if (!aegisGate) return;
-        gateDismissed = false;
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        document.body.classList.remove('site-entered');
-        document.body.classList.add('gate-locked');
-        aegisGate.classList.remove('is-charging', 'is-shattering');
-    }
-
-    if (shieldTrigger) {
-        shieldTrigger.addEventListener('click', () => openPortfolio(true));
-    }
-
-    if (skipGateBtn) {
-        skipGateBtn.addEventListener('click', () => openPortfolio(false));
-    }
-
-    if (replayShieldBtn) {
-        replayShieldBtn.addEventListener('click', replayGate);
-    }
-
-    window.addEventListener('keydown', (e) => {
-        if (!gateDismissed && (e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault();
-            openPortfolio(true);
-        }
-    });
-
-    // =========================================================================
-    // 1. Staggered Cascade Delays for Tags & Credential Items
-    // =========================================================================
-    document.querySelectorAll('.skill-category, .project-card').forEach((card) => {
-        card.querySelectorAll('.tag').forEach((tag, idx) => {
-            tag.style.setProperty('--tag-delay', `${idx * 32}ms`);
-        });
-    });
-
-    document.querySelectorAll('.certifications-col .cert-item').forEach((item, idx) => {
-        item.style.setProperty('--item-delay', `${idx * 70}ms`);
-    });
-
-    document.querySelectorAll('.education-col .edu-item').forEach((item, idx) => {
-        item.style.setProperty('--item-delay', `${idx * 110}ms`);
-    });
-
-    // =========================================================================
-    // 2. Scroll Reveal Observer
-    // =========================================================================
-    const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                }
+        if (radarGimbal) {
+            radarGimbal.addEventListener('click', (e) => {
+                const rect = radarCanvas.getBoundingClientRect();
+                const scale = size / rect.width;
+                const x = (e.clientX - rect.left) * scale - center;
+                const y = (e.clientY - rect.top) * scale - center;
+                const dist = Math.max(106, Math.min(148, Math.hypot(x, y)));
+                let angle = Math.atan2(y, x);
+                if (angle < 0) angle += Math.PI * 2;
+                blips.push({ angle, dist, neutralized: 0, userSpawned: true });
             });
-        },
-        { threshold: 0.12 }
-    );
+        }
 
-    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+        function drawRadar() {
+            ctx.clearRect(0, 0, size, size);
+
+            // Outer ring tracks
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+            ctx.lineWidth = 1;
+            [115, 138, 156].forEach((r) => {
+                ctx.beginPath();
+                ctx.arc(center, center, r, 0, Math.PI * 2);
+                ctx.stroke();
+            });
+
+            // Rotating radar cone
+            for (let i = 0; i < 24; i++) {
+                const a1 = sweepAngle - i * 0.025;
+                const a2 = a1 + 0.028;
+                ctx.beginPath();
+                ctx.moveTo(center, center);
+                ctx.arc(center, center, 156, a1, a2);
+                ctx.closePath();
+                ctx.fillStyle = `rgba(56, 189, 248, ${((1 - i / 24) * 0.14).toFixed(3)})`;
+                ctx.fill();
+            }
+
+            // Leading beam line
+            ctx.beginPath();
+            ctx.moveTo(center, center);
+            ctx.lineTo(center + Math.cos(sweepAngle) * 156, center + Math.sin(sweepAngle) * 156);
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            // Update & render anomaly blips
+            for (let i = blips.length - 1; i >= 0; i--) {
+                const b = blips[i];
+                const bx = center + Math.cos(b.angle) * b.dist;
+                const by = center + Math.sin(b.angle) * b.dist;
+                const diff = Math.abs(((sweepAngle - b.angle + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+
+                if (diff < 0.09 && b.neutralized === 0) {
+                    b.neutralized = 1;
+                    interceptedTotal++;
+                    if (interceptCountEl) {
+                        interceptCountEl.textContent = `Threats intercepted: ${interceptedTotal} (click radar to spawn)`;
+                    }
+                }
+
+                if (b.neutralized > 0) {
+                    b.neutralized += 0.025;
+                    ctx.beginPath();
+                    ctx.arc(bx, by, 4 + b.neutralized * 8, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(16, 185, 129, ${Math.max(0, 1.3 - b.neutralized).toFixed(2)})`;
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#10B981';
+                    ctx.beginPath();
+                    ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (b.neutralized > 1.5) {
+                        if (b.userSpawned) {
+                            blips.splice(i, 1);
+                        } else {
+                            b.neutralized = 0;
+                            b.angle = (b.angle + 1.7) % (Math.PI * 2);
+                        }
+                    }
+                } else {
+                    ctx.fillStyle = '#FBBF24';
+                    ctx.beginPath();
+                    ctx.arc(bx, by, 3.6, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            sweepAngle = (sweepAngle + 0.022) % (Math.PI * 2);
+            requestAnimationFrame(drawRadar);
+        }
+        drawRadar();
+    }
 
     // =========================================================================
-    // 3. Cursor Spotlight + Skill Card <-> Shield Quadrant Hover Link
+    // 3. Scroll-Wired Circuit Harness (#skills), Power Bus (#experience) &
+    //    Scroll-Converging 7-Hexagon Honeycomb Cyber-Vault (#education)
     // =========================================================================
-    document.querySelectorAll('.skill-category, .project-card, .timeline-content.card').forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-            card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-        });
-    });
-
-    const bastionPieces = {
-        tl: document.getElementById('pieceTL'),
-        tr: document.getElementById('pieceTR'),
-        bl: document.getElementById('pieceBL'),
-        br: document.getElementById('pieceBR'),
-    };
-
-    document.querySelectorAll('.skill-category[data-quadrant]').forEach((card) => {
-        const q = card.dataset.quadrant;
-        const piece = bastionPieces[q];
-        if (!piece) return;
-        card.addEventListener('mouseenter', () => piece.classList.add('piece-highlight'));
-        card.addEventListener('mouseleave', () => piece.classList.remove('piece-highlight'));
-    });
-
-    // =========================================================================
-    // 4. Scroll-Driven Bastion Shield Assembly + Nav Progress + Timeline Spine
-    // =========================================================================
-    const navProgressFill = document.getElementById('navProgressFill');
-    const expTimeline = document.getElementById('experienceTimeline');
-    const timelineLineFill = document.getElementById('timelineLineFill');
-    const timelineDots = document.querySelectorAll('.timeline-dot');
-    const navLinks = document.querySelectorAll('.nav-links a');
+    const voltageBarFill = document.getElementById('voltageBarFill');
+    const navLinks = document.querySelectorAll('.soc-nav-links a');
     const sections = Array.from(document.querySelectorAll('section[id], footer[id]'));
 
-    const bastionLayout = document.getElementById('bastionLayout');
-    const bastionShieldWrap = document.getElementById('bastionShieldWrap');
-    const bastionStatus = document.getElementById('bastionStatus');
-    const bastionPct = document.getElementById('bastionPct');
-    const pieceCore = document.getElementById('pieceCore');
+    const circuitStage = document.getElementById('circuitStage');
+    const liveTraces = document.querySelectorAll('.live-trace');
+    const socketCards = document.querySelectorAll('.socket-card');
+    const hubPowerPct = document.getElementById('hubPowerPct');
 
-    function updateBastionShield() {
-        if (!bastionLayout || !bastionPieces.tl) return;
-        const rect = bastionLayout.getBoundingClientRect();
-        const vh = window.innerHeight;
-        // 0 when top enters lower viewport, 1 when comfortably in center/bottom
-        const raw = (vh * 0.85 - rect.top) / (rect.height * 0.72 + vh * 0.25);
-        const t = Math.max(0, Math.min(1, raw));
-        // Smooth ease-out cubic
-        const ease = 1 - Math.pow(1 - t, 3);
-        const spread = 1 - ease;
-
-        bastionPieces.tl.style.transform = `translate(${-56 * spread}px, ${-48 * spread}px) rotate(${-18 * spread}deg)`;
-        bastionPieces.tr.style.transform = `translate(${56 * spread}px, ${-48 * spread}px) rotate(${18 * spread}deg)`;
-        bastionPieces.bl.style.transform = `translate(${-52 * spread}px, ${54 * spread}px) rotate(${15 * spread}deg)`;
-        bastionPieces.br.style.transform = `translate(${52 * spread}px, ${54 * spread}px) rotate(${-15 * spread}deg)`;
-
-        if (pieceCore) {
-            const coreScale = 0.55 + 0.45 * ease;
-            pieceCore.style.transform = `scale(${coreScale.toFixed(3)}) rotate(${(1 - ease) * 60}deg)`;
-            pieceCore.style.opacity = `${(0.35 + 0.65 * ease).toFixed(3)}`;
-        }
-
-        const pct = Math.round(ease * 100);
-        if (bastionPct) bastionPct.textContent = `${pct}%`;
-
-        const isLocked = pct >= 96;
-        if (bastionShieldWrap) bastionShieldWrap.classList.toggle('bastion-locked', isLocked);
-        if (bastionStatus) {
-            bastionStatus.classList.toggle('locked', isLocked);
-            bastionStatus.textContent = isLocked ? 'DEFENSE PERIMETER LOCKED' : 'ASSEMBLING DEFENSE SHIELD';
-        }
-    }
-
-    // =========================================================================
-    // 4.5. Scroll-Constructed Foundation & Certification Wall (#education)
-    // =========================================================================
-    const wallStage = document.getElementById('wallStage');
-    const wallStatus = document.getElementById('wallStatus');
-    const wallPct = document.getElementById('wallPct');
-    const wallBlocks = Array.from(document.querySelectorAll('.wall-block')).sort(
-        (a, b) => Number(a.dataset.order) - Number(b.dataset.order)
-    );
-
-    const wallBlockMap = {};
-    wallBlocks.forEach((b) => {
-        if (b.dataset.block) wallBlockMap[b.dataset.block] = b;
+    socketCards.forEach((card) => {
+        const trace = document.getElementById(card.dataset.trace || '');
+        if (!trace) return;
+        card.addEventListener('mouseenter', () => trace.classList.add('trace-boost'));
+        card.addEventListener('mouseleave', () => trace.classList.remove('trace-boost'));
     });
 
-    document.querySelectorAll('[data-wall-block]').forEach((card) => {
-        const block = wallBlockMap[card.dataset.wallBlock];
-        if (!block) return;
-        card.addEventListener('mouseenter', () => block.classList.add('block-highlight'));
-        card.addEventListener('mouseleave', () => block.classList.remove('block-highlight'));
+    const powerBusTimeline = document.getElementById('powerBusTimeline');
+    const busRailFill = document.getElementById('busRailFill');
+    const busStations = document.querySelectorAll('.bus-station');
+
+    const hexVaultStage = document.getElementById('hexVaultStage');
+    const hexVaultStatus = document.getElementById('hexVaultStatus');
+    const hexVaultPct = document.getElementById('hexVaultPct');
+    const hexOffsets = {
+        hexCenter: [0, 0, 45],
+        hexTL: [-65, -55, -28],
+        hexTR: [65, -55, 28],
+        hexL: [-90, 0, -22],
+        hexR: [90, 0, 22],
+        hexBL: [-65, 55, 25],
+        hexBR: [65, 55, -25],
+    };
+
+    // Hovering a certification card highlights its exact hexagon in the honeycomb
+    document.querySelectorAll('.v-cert[data-hex]').forEach((card) => {
+        const cell = document.querySelector(`.hex-cell[data-cert="${card.dataset.hex}"]`);
+        if (!cell) return;
+        card.addEventListener('mouseenter', () => cell.classList.add('hex-active'));
+        card.addEventListener('mouseleave', () => cell.classList.remove('hex-active'));
     });
 
-    function updateFoundationWall() {
-        if (!wallStage || wallBlocks.length === 0) return;
-        const rect = wallStage.getBoundingClientRect();
-        const vh = window.innerHeight;
-        // 0 as wall enters lower viewport -> 1 as it reaches upper-middle viewport
-        const raw = (vh * 0.92 - rect.top) / (vh * 0.55 + rect.height * 0.4);
-        const t = Math.max(0, Math.min(1, raw));
-        const placedCount = Math.round(t * wallBlocks.length);
-
-        wallBlocks.forEach((block, idx) => {
-            block.classList.toggle('is-placed', idx < placedCount);
-        });
-
-        const pct = Math.round(t * 100);
-        if (wallPct) wallPct.textContent = `${pct}%`;
-        if (wallStatus) {
-            const fortified = pct >= 95;
-            wallStatus.classList.toggle('fortified', fortified);
-            if (fortified) {
-                wallStatus.textContent = 'FOUNDATION & WALL FORTIFIED';
-            } else if (placedCount > 2) {
-                wallStatus.textContent = 'STACKING CERTIFICATION WALL...';
-            } else {
-                wallStatus.textContent = 'LAYING ACADEMIC FOUNDATIONS...';
-            }
-        }
-    }
-
-    let scrollTicking = false;
-    function updateScrollEffects() {
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-        if (navProgressFill) {
-            navProgressFill.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    function onScroll() {
+        const dh = document.documentElement.scrollHeight - window.innerHeight;
+        if (voltageBarFill) {
+            voltageBarFill.style.width = `${Math.min(100, Math.max(0, dh > 0 ? (window.scrollY / dh) * 100 : 0))}%`;
         }
 
-        // Active nav link
         const marker = window.scrollY + window.innerHeight * 0.35;
-        let currentId = sections[0]?.id || 'about';
-        for (const sec of sections) {
-            if (sec.offsetTop <= marker) currentId = sec.id;
+        let currentId = 'about';
+        for (const s of sections) {
+            if (s.offsetTop <= marker) currentId = s.id;
         }
         if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
             currentId = 'contact';
         }
-        navLinks.forEach((link) => {
-            const target = link.getAttribute('href')?.replace('#', '');
-            link.classList.toggle('active', target === currentId);
-        });
+        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`));
 
-        // Update scroll-assembled Defense Shield & Foundation Wall
-        updateBastionShield();
-        updateFoundationWall();
+        // A. Technical Skills Circuit Trace Soldering (0% -> 100%)
+        if (circuitStage) {
+            const r = circuitStage.getBoundingClientRect();
+            const vh = window.innerHeight;
+            const t = Math.max(0, Math.min(1, (vh * 0.86 - r.top) / (r.height * 0.65 + vh * 0.2)));
+            const ease = 1 - Math.pow(1 - t, 2.5);
+            const dashOffset = (1 - ease) * 100;
 
-        // Experience timeline progressive cyan line
-        if (expTimeline && timelineLineFill) {
-            const rect = expTimeline.getBoundingClientRect();
-            const trigger = window.innerHeight * 0.68;
-            const ratio = Math.max(0, Math.min(1, (trigger - rect.top) / rect.height));
-            timelineLineFill.style.height = `${ratio * 100}%`;
+            liveTraces.forEach((tr) => {
+                tr.style.strokeDashoffset = `${dashOffset.toFixed(1)}`;
+            });
 
-            timelineDots.forEach((dot) => {
-                const dotTop = dot.getBoundingClientRect().top;
-                dot.classList.toggle('lit', dotTop <= trigger);
+            const pct = Math.round(ease * 100);
+            if (hubPowerPct) hubPowerPct.textContent = `${pct}%`;
+
+            socketCards.forEach((card, idx) => {
+                const spread = 1 - ease;
+                const dirX = idx % 2 === 0 ? -24 : 24;
+                const dirY = idx < 2 ? -18 : 18;
+                card.style.transform = `translate(${dirX * spread}px, ${dirY * spread}px)`;
+                card.classList.toggle('is-powered', ease > 0.72);
             });
         }
 
-        scrollTicking = false;
+        // B. Work Experience Power Bus
+        if (powerBusTimeline && busRailFill) {
+            const r = powerBusTimeline.getBoundingClientRect();
+            const trigger = window.innerHeight * 0.7;
+            const ratio = Math.max(0, Math.min(1, (trigger - r.top) / r.height));
+            busRailFill.style.height = `${ratio * 100}%`;
+            busStations.forEach((st) => {
+                const padY = st.getBoundingClientRect().top + 28;
+                st.classList.toggle('energized', padY <= trigger);
+            });
+        }
+
+        // C. 7-Cell Hexagonal Honeycomb Vault Convergence
+        if (hexVaultStage) {
+            const r = hexVaultStage.getBoundingClientRect();
+            const vh = window.innerHeight;
+            const t = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.55)));
+            const ease = 1 - Math.pow(1 - t, 3);
+            const spread = 1 - ease;
+
+            Object.entries(hexOffsets).forEach(([id, [ox, oy, rot]]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.style.transform = `translate(${(ox * spread).toFixed(1)}px, ${(oy * spread).toFixed(1)}px) rotate(${(rot * spread).toFixed(1)}deg) scale(${(0.75 + 0.25 * ease).toFixed(3)})`;
+                el.style.opacity = `${(0.3 + 0.7 * ease).toFixed(2)}`;
+            });
+
+            const pct = Math.round(ease * 100);
+            if (hexVaultPct) hexVaultPct.textContent = `${pct}%`;
+            if (hexVaultStatus) {
+                hexVaultStatus.textContent = pct >= 96 ? 'CREDENTIAL VAULT LOCKED' : 'CONVERGING CREDENTIAL CELLS';
+                hexVaultStatus.style.color = pct >= 96 ? '#10B981' : '';
+            }
+        }
     }
 
-    window.addEventListener(
-        'scroll',
-        () => {
-            if (!scrollTicking) {
-                scrollTicking = true;
-                window.requestAnimationFrame(updateScrollEffects);
-            }
-        },
-        { passive: true }
-    );
-    window.addEventListener('resize', updateScrollEffects, { passive: true });
-    updateScrollEffects();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
 
     // =========================================================================
-    // 5. Subtle Interactive Cloud Topology Canvas
+    // 4. Mobile Nav & Email Modal
     // =========================================================================
-    const canvas = document.getElementById('cloudCanvas');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (canvas && !prefersReducedMotion) {
-        const ctx = canvas.getContext('2d');
-        let width = (canvas.width = window.innerWidth);
-        let height = (canvas.height = window.innerHeight);
-
-        const nodeCount = width < 768 ? 22 : 42;
-        const maxDist = width < 768 ? 115 : 155;
-        const mouse = { x: -9999, y: -9999 };
-
-        const nodes = Array.from({ length: nodeCount }, () => ({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.28,
-            vy: (Math.random() - 0.5) * 0.28,
-            r: Math.random() * 1.4 + 1.1,
-        }));
-
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        });
-
-        window.addEventListener(
-            'mousemove',
-            (e) => {
-                mouse.x = e.clientX;
-                mouse.y = e.clientY;
-            },
-            { passive: true }
+    const socMobileBtn = document.getElementById('socMobileBtn');
+    const socNavLinks = document.getElementById('socNavLinks');
+    if (socMobileBtn && socNavLinks) {
+        socMobileBtn.addEventListener('click', () => socNavLinks.classList.toggle('open'));
+        socNavLinks.querySelectorAll('a').forEach((a) =>
+            a.addEventListener('click', () => socNavLinks.classList.remove('open'))
         );
-
-        window.addEventListener('mouseleave', () => {
-            mouse.x = -9999;
-            mouse.y = -9999;
-        });
-
-        function drawCloud() {
-            ctx.clearRect(0, 0, width, height);
-            const scrollOffset = (window.scrollY * 0.08) % height;
-
-            for (let i = 0; i < nodes.length; i++) {
-                const n = nodes[i];
-                n.x += n.vx;
-                n.y += n.vy;
-
-                if (n.x < 0 || n.x > width) n.vx *= -1;
-                if (n.y < 0 || n.y > height) n.vy *= -1;
-
-                const renderY = (n.y - scrollOffset + height) % height;
-
-                for (let j = i + 1; j < nodes.length; j++) {
-                    const m = nodes[j];
-                    const mRenderY = (m.y - scrollOffset + height) % height;
-                    const dx = n.x - m.x;
-                    const dy = renderY - mRenderY;
-                    const dist = Math.hypot(dx, dy);
-
-                    if (dist < maxDist) {
-                        const alpha = (1 - dist / maxDist) * 0.14;
-                        ctx.strokeStyle = `rgba(0, 180, 216, ${alpha.toFixed(3)})`;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(n.x, renderY);
-                        ctx.lineTo(m.x, mRenderY);
-                        ctx.stroke();
-                    }
-                }
-
-                const mdx = n.x - mouse.x;
-                const mdy = renderY - mouse.y;
-                const mDist = Math.hypot(mdx, mdy);
-                if (mDist < 170) {
-                    const alpha = (1 - mDist / 170) * 0.25;
-                    ctx.strokeStyle = `rgba(0, 180, 216, ${alpha.toFixed(3)})`;
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(n.x, renderY);
-                    ctx.lineTo(mouse.x, mouse.y);
-                    ctx.stroke();
-                }
-
-                ctx.fillStyle = mDist < 170 ? 'rgba(0, 180, 216, 0.7)' : 'rgba(0, 180, 216, 0.35)';
-                ctx.beginPath();
-                ctx.arc(n.x, renderY, n.r, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            window.requestAnimationFrame(drawCloud);
-        }
-
-        drawCloud();
     }
 
-    // =========================================================================
-    // 6. Clean Mobile Menu Toggle
-    // =========================================================================
-    const mobileMenuBtn = document.querySelector('.mobile-menu');
-    const navLinksList = document.querySelector('.nav-links');
-
-    if (mobileMenuBtn && navLinksList) {
-        mobileMenuBtn.addEventListener('click', () => {
-            const isOpen = navLinksList.classList.toggle('active');
-            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
-            const icon = mobileMenuBtn.querySelector('i');
-            if (icon) icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
-        });
-
-        navLinksList.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', () => {
-                navLinksList.classList.remove('active');
-                mobileMenuBtn.setAttribute('aria-expanded', 'false');
-                const icon = mobileMenuBtn.querySelector('i');
-                if (icon) icon.className = 'fas fa-bars';
-            });
-        });
-    }
-
-    // =========================================================================
-    // 7. Email Contact Modal Logic
-    // =========================================================================
     const openModalBtn = document.getElementById('openEmailModalBtn');
     const emailModal = document.getElementById('emailModal');
     const closeModalBtn = document.querySelector('.close-modal');
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     const copyFeedback = document.getElementById('copyFeedback');
-
     if (openModalBtn && emailModal) {
-        openModalBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            emailModal.classList.add('show');
-        });
-
-        if (closeModalBtn) {
-            closeModalBtn.addEventListener('click', () => emailModal.classList.remove('show'));
-        }
-
-        window.addEventListener('click', (e) => {
-            if (e.target === emailModal) emailModal.classList.remove('show');
-        });
-
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && emailModal.classList.contains('show')) {
-                emailModal.classList.remove('show');
-            }
-        });
-
+        openModalBtn.addEventListener('click', () => emailModal.classList.add('show'));
+        if (closeModalBtn) closeModalBtn.addEventListener('click', () => emailModal.classList.remove('show'));
+        window.addEventListener('click', (e) => { if (e.target === emailModal) emailModal.classList.remove('show'); });
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') emailModal.classList.remove('show'); });
         if (copyEmailBtn && copyFeedback) {
             copyEmailBtn.addEventListener('click', async () => {
-                const email = 'carles.comas@outlook.com';
-                try {
-                    await navigator.clipboard.writeText(email);
-                } catch {
-                    const textArea = document.createElement('textarea');
-                    textArea.value = email;
-                    document.body.appendChild(textArea);
-                    textArea.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(textArea);
-                }
+                try { await navigator.clipboard.writeText('carles.comas@outlook.com'); } catch {}
                 copyFeedback.style.opacity = '1';
-                setTimeout(() => {
-                    copyFeedback.style.opacity = '0';
-                }, 2000);
+                setTimeout(() => { copyFeedback.style.opacity = '0'; }, 2000);
             });
         }
     }

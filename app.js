@@ -269,6 +269,56 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // =========================================================================
+    // 4.5. Scroll-Constructed Foundation & Certification Wall (#education)
+    // =========================================================================
+    const wallStage = document.getElementById('wallStage');
+    const wallStatus = document.getElementById('wallStatus');
+    const wallPct = document.getElementById('wallPct');
+    const wallBlocks = Array.from(document.querySelectorAll('.wall-block')).sort(
+        (a, b) => Number(a.dataset.order) - Number(b.dataset.order)
+    );
+
+    const wallBlockMap = {};
+    wallBlocks.forEach((b) => {
+        if (b.dataset.block) wallBlockMap[b.dataset.block] = b;
+    });
+
+    document.querySelectorAll('[data-wall-block]').forEach((card) => {
+        const block = wallBlockMap[card.dataset.wallBlock];
+        if (!block) return;
+        card.addEventListener('mouseenter', () => block.classList.add('block-highlight'));
+        card.addEventListener('mouseleave', () => block.classList.remove('block-highlight'));
+    });
+
+    function updateFoundationWall() {
+        if (!wallStage || wallBlocks.length === 0) return;
+        const rect = wallStage.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // 0 as wall enters lower viewport -> 1 as it reaches upper-middle viewport
+        const raw = (vh * 0.92 - rect.top) / (vh * 0.55 + rect.height * 0.4);
+        const t = Math.max(0, Math.min(1, raw));
+        const placedCount = Math.round(t * wallBlocks.length);
+
+        wallBlocks.forEach((block, idx) => {
+            block.classList.toggle('is-placed', idx < placedCount);
+        });
+
+        const pct = Math.round(t * 100);
+        if (wallPct) wallPct.textContent = `${pct}%`;
+        if (wallStatus) {
+            const fortified = pct >= 95;
+            wallStatus.classList.toggle('fortified', fortified);
+            if (fortified) {
+                wallStatus.textContent = 'FOUNDATION & WALL FORTIFIED';
+            } else if (placedCount > 2) {
+                wallStatus.textContent = 'STACKING CERTIFICATION WALL...';
+            } else {
+                wallStatus.textContent = 'LAYING ACADEMIC FOUNDATIONS...';
+            }
+        }
+    }
+
     let scrollTicking = false;
     function updateScrollEffects() {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -291,8 +341,9 @@ document.addEventListener('DOMContentLoaded', () => {
             link.classList.toggle('active', target === currentId);
         });
 
-        // Update scroll-assembled Defense Shield
+        // Update scroll-assembled Defense Shield & Foundation Wall
         updateBastionShield();
+        updateFoundationWall();
 
         // Experience timeline progressive cyan line
         if (expTimeline && timelineLineFill) {

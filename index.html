@@ -23,14 +23,10 @@
     <!-- Interactive Shield Explosion Canvas (above gate, fades cleanly after burst) -->
     <canvas id="aegisBurstCanvas" class="aegis-burst-canvas" aria-hidden="true"></canvas>
 
-    <!-- 00. Interactive Aegis Shield Entry Gate -->
+    <!-- 00. Interactive Aegis Shield Entry Gate (Pure Black -> Explodes into Blue Portfolio) -->
     <div id="aegisGate" class="aegis-gate" role="dialog" aria-modal="true"
         aria-label="Interactive security shield entrance">
-        <div class="gate-ambient" aria-hidden="true"></div>
         <div class="gate-inner">
-            <p class="gate-kicker">DEFENSIVE SECURITY PORTFOLIO // ACCESS GATE</p>
-            <h2 class="gate-name">Carles Comas Pérez</h2>
-
             <button id="shieldTrigger" class="shield-trigger" type="button"
                 aria-label="Click the security shield to shatter it and enter the portfolio">
                 <div class="shield-stage" id="entryShieldStage">
@@ -44,8 +40,8 @@
                             </linearGradient>
                             <linearGradient id="shieldFill" x1="130" y1="20" x2="130" y2="260"
                                 gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="rgba(0, 180, 216, 0.22)" />
-                                <stop offset="100%" stop-color="rgba(15, 29, 53, 0.88)" />
+                                <stop offset="0%" stop-color="rgba(0, 180, 216, 0.2)" />
+                                <stop offset="100%" stop-color="rgba(10, 20, 36, 0.92)" />
                             </linearGradient>
                             <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
                                 <feGaussianBlur stdDeviation="5" result="blur" />
@@ -57,10 +53,10 @@
                         </defs>
 
                         <!-- Rotating Tactical Outer Ring -->
-                        <circle class="shield-orbit" cx="130" cy="138" r="118" stroke="rgba(0, 180, 216, 0.28)"
+                        <circle class="shield-orbit" cx="130" cy="138" r="118" stroke="rgba(0, 180, 216, 0.25)"
                             stroke-width="1.2" stroke-dasharray="6 10" />
                         <circle class="shield-orbit-reverse" cx="130" cy="138" r="106"
-                            stroke="rgba(56, 189, 248, 0.16)" stroke-width="1" stroke-dasharray="18 14" />
+                            stroke="rgba(56, 189, 248, 0.14)" stroke-width="1" stroke-dasharray="18 14" />
 
                         <!-- 4 Shatterable Shield Quadrants -->
                         <g class="entry-shard shard-tl">
@@ -88,20 +84,17 @@
                         <!-- Central Hex Core -->
                         <g class="entry-shard shard-core" filter="url(#cyanGlow)">
                             <polygon points="130,108 156,123 156,153 130,168 104,153 104,123"
-                                fill="rgba(6, 14, 27, 0.92)" stroke="#00B4D8" stroke-width="2.2" />
+                                fill="rgba(4, 10, 20, 0.95)" stroke="#00B4D8" stroke-width="2.2" />
                             <polygon points="130,119 146,128 146,148 130,157 114,148 114,128"
                                 fill="rgba(0, 180, 216, 0.25)" stroke="#38BDF8" stroke-width="1.2" />
                             <circle cx="130" cy="138" r="5" fill="#38BDF8" />
                         </g>
                     </svg>
                 </div>
-                <span class="gate-cta">
-                    <i class="fas fa-shield-alt"></i> CLICK SHIELD TO SHATTER &amp; ENTER
-                </span>
+                <span class="gate-hint">CLICK SHIELD</span>
             </button>
-
-            <button id="skipGateBtn" class="gate-skip" type="button">Skip intro &rarr;</button>
         </div>
+        <button id="skipGateBtn" class="gate-skip-corner" type="button">Skip &rarr;</button>
     </div>
 
     <!-- Subtle Interactive Cloud Topology Canvas -->
@@ -485,13 +478,93 @@
     <section id="education" class="section">
         <div class="container">
             <h2 class="section-title text-center reveal">Education &amp; Certifications</h2>
+            <p class="bastion-subtitle reveal">Academic foundations anchoring a growing wall of defensive &amp; cloud
+                certifications</p>
+
+            <!-- Scroll-Constructed Foundation & Fortress Wall -->
+            <div class="wall-stage reveal" id="wallStage"
+                aria-label="Scroll-constructed foundation and certification wall">
+                <div class="wall-header-bar">
+                    <span class="wall-status" id="wallStatus">LAYING FOUNDATIONS...</span>
+                    <span class="wall-pct" id="wallPct">0%</span>
+                </div>
+                <svg class="wall-svg" viewBox="0 0 760 190" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <!-- Ground Horizon Line -->
+                    <line x1="20" y1="176" x2="740" y2="176" stroke="rgba(0, 180, 216, 0.35)" stroke-width="1.5" />
+
+                    <!-- TIER 3 (Top Battlements — In Progress Wiz Delivery Paths) -->
+                    <g class="wall-block wall-block-pending" data-block="wiz-cloud" data-order="6">
+                        <rect x="118" y="18" width="166" height="36" rx="5" fill="rgba(245, 158, 11, 0.1)"
+                            stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 4" />
+                        <text x="201" y="40" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10.5"
+                            text-anchor="middle">WIZ CLOUD · DEC 26</text>
+                    </g>
+                    <g class="wall-block wall-block-pending" data-block="wiz-defend" data-order="7">
+                        <rect x="297" y="18" width="166" height="36" rx="5" fill="rgba(245, 158, 11, 0.1)"
+                            stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 4" />
+                        <text x="380" y="40" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10.5"
+                            text-anchor="middle">WIZ DEFEND · DEC 26</text>
+                    </g>
+                    <g class="wall-block wall-block-pending" data-block="wiz-code" data-order="8">
+                        <rect x="476" y="18" width="166" height="36" rx="5" fill="rgba(245, 158, 11, 0.1)"
+                            stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 4" />
+                        <text x="559" y="40" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10.5"
+                            text-anchor="middle">WIZ CODE · DEC 26</text>
+                    </g>
+
+                    <!-- TIER 2 (Main Armored Wall — Completed & Certified) -->
+                    <g class="wall-block wall-block-cert" data-block="sal1" data-order="2">
+                        <rect x="48" y="66" width="174" height="44" rx="5" fill="rgba(0, 180, 216, 0.2)"
+                            stroke="#38BDF8" stroke-width="1.8" />
+                        <text x="135" y="92" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="11"
+                            font-weight="600" text-anchor="middle">THM SAL1 · TOP 1%</text>
+                    </g>
+                    <g class="wall-block wall-block-cert" data-block="ccst" data-order="3">
+                        <rect x="234" y="66" width="150" height="44" rx="5" fill="rgba(0, 180, 216, 0.15)"
+                            stroke="#00B4D8" stroke-width="1.6" />
+                        <text x="309" y="92" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="11"
+                            text-anchor="middle">CISCO CCST</text>
+                    </g>
+                    <g class="wall-block wall-block-cert" data-block="linux" data-order="4">
+                        <rect x="396" y="66" width="144" height="44" rx="5" fill="rgba(0, 180, 216, 0.15)"
+                            stroke="#00B4D8" stroke-width="1.6" />
+                        <text x="468" y="92" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="11"
+                            text-anchor="middle">LINUX ESSENTIALS</text>
+                    </g>
+                    <g class="wall-block wall-block-cert" data-block="wiz-found" data-order="5">
+                        <rect x="552" y="66" width="160" height="44" rx="5" fill="rgba(0, 180, 216, 0.18)"
+                            stroke="#00B4D8" stroke-width="1.6" />
+                        <text x="632" y="92" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10.5"
+                            text-anchor="middle">WIZ FOUNDATIONS ✓</text>
+                    </g>
+
+                    <!-- TIER 1 (Deep Foundations — Academic Formation) -->
+                    <g class="wall-block wall-block-base" data-block="asir" data-order="0">
+                        <rect x="34" y="122" width="340" height="50" rx="5" fill="rgba(15, 29, 53, 0.92)"
+                            stroke="#00B4D8" stroke-width="2" />
+                        <text x="204" y="144" fill="#00B4D8" font-family="JetBrains Mono, monospace" font-size="9.5"
+                            letter-spacing="1" text-anchor="middle">FOUNDATION // DIGITECH</text>
+                        <text x="204" y="161" fill="#F0F4F8" font-family="Outfit, sans-serif" font-size="13"
+                            font-weight="600" text-anchor="middle">ASIR · Network &amp; Systems Admin</text>
+                    </g>
+                    <g class="wall-block wall-block-base" data-block="audio" data-order="1">
+                        <rect x="386" y="122" width="340" height="50" rx="5" fill="rgba(15, 29, 53, 0.92)"
+                            stroke="#1F3A66" stroke-width="2" />
+                        <text x="556" y="144" fill="#9CB4D4" font-family="JetBrains Mono, monospace" font-size="9.5"
+                            letter-spacing="1" text-anchor="middle">FOUNDATION // MIDDLESEX · SAE</text>
+                        <text x="556" y="161" fill="#F0F4F8" font-family="Outfit, sans-serif" font-size="13"
+                            font-weight="600" text-anchor="middle">BSc Audio Engineering</text>
+                    </g>
+                </svg>
+            </div>
 
             <div class="edu-cert-grid">
                 <!-- Certifications -->
                 <div class="certifications-col reveal delay-100">
                     <h3 class="sub-section-title"><i class="fas fa-certificate"></i> Certifications</h3>
                     <div class="certifications-list">
-                        <div class="cert-item cert-featured">
+                        <div class="cert-item cert-featured" data-wall-block="sal1">
                             <i class="fas fa-check-circle cert-icon completed"></i>
                             <div class="cert-details">
                                 <h4>TryHackMe SOC Level 1 (SAL1)</h4>
@@ -501,7 +574,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="cert-item">
+                        <div class="cert-item" data-wall-block="ccst">
                             <i class="fas fa-check-circle cert-icon completed"></i>
                             <div class="cert-details">
                                 <h4>Cisco CCST Cybersecurity</h4>
@@ -510,7 +583,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="cert-item">
+                        <div class="cert-item" data-wall-block="linux">
                             <i class="fas fa-check-circle cert-icon completed"></i>
                             <div class="cert-details">
                                 <h4>Linux Essentials</h4>
@@ -519,7 +592,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="cert-item">
+                        <div class="cert-item" data-wall-block="wiz-found">
                             <i class="fas fa-check-circle cert-icon completed"></i>
                             <div class="cert-details">
                                 <h4>Wiz Partner Technical Foundations</h4>
@@ -528,7 +601,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="cert-item">
+                        <div class="cert-item" data-wall-block="wiz-cloud">
                             <i class="fas fa-spinner fa-spin cert-icon in-progress"></i>
                             <div class="cert-details">
                                 <h4>Wiz Cloud Delivery Professional</h4>
@@ -537,7 +610,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="cert-item">
+                        <div class="cert-item" data-wall-block="wiz-defend">
                             <i class="fas fa-spinner fa-spin cert-icon in-progress"></i>
                             <div class="cert-details">
                                 <h4>Wiz Defend Delivery Professional</h4>
@@ -546,7 +619,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="cert-item">
+                        <div class="cert-item" data-wall-block="wiz-code">
                             <i class="fas fa-spinner fa-spin cert-icon in-progress"></i>
                             <div class="cert-details">
                                 <h4>Wiz Code Delivery Professional</h4>
@@ -562,12 +635,12 @@
                 <div class="education-col reveal delay-200">
                     <h3 class="sub-section-title"><i class="fas fa-graduation-cap"></i> Academic Formation</h3>
                     <div class="education-list">
-                        <div class="edu-item">
+                        <div class="edu-item" data-wall-block="asir">
                             <h4>Digitech</h4>
                             <p>Higher Degree in Network and Computer Systems Administration (ASIR)</p>
                             <span class="edu-date"><i class="far fa-calendar-alt"></i> 02/2025 – 12/2026</span>
                         </div>
-                        <div class="edu-item">
+                        <div class="edu-item" data-wall-block="audio">
                             <h4>Middlesex University - SAE Institute</h4>
                             <p>Bachelor's Degree in Audio Engineering</p>
                             <span class="edu-date"><i class="far fa-calendar-alt"></i> 01/2014 – 06/2016</span>

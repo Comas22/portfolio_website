@@ -1417,3 +1417,17 @@ footer[id] {
         display: none;
     }
 }
+
+/* Hero Tagline */
+.subheadline {
+    margin-bottom: 0.55rem;
+}
+
+.hero-tagline {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    opacity: 0.82;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.85rem;
+}

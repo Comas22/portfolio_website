@@ -26,35 +26,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Canvas particle + shockwave explosion when the shield is clicked
+    // Slow-Motion Supernova Explosion Engine (Charge -> Bloom -> Starlight Shards & 3 Shockwaves)
     function triggerShieldExplosion(originX, originY) {
         if (!burstCanvas) return;
         const ctx = burstCanvas.getContext('2d');
         const w = (burstCanvas.width = window.innerWidth);
         const h = (burstCanvas.height = window.innerHeight);
 
-        const particles = Array.from({ length: 115 }, () => {
+        const particles = Array.from({ length: 165 }, () => {
             const angle = Math.random() * Math.PI * 2;
-            const speed = 2.5 + Math.random() * 11;
-            const isShard = Math.random() > 0.45;
+            const speed = 1.8 + Math.random() * 11.5;
+            const kind = Math.random();
             return {
                 x: originX,
                 y: originY,
+                px: originX,
+                py: originY,
                 vx: Math.cos(angle) * speed,
                 vy: Math.sin(angle) * speed,
-                size: isShard ? 4 + Math.random() * 7 : 1.5 + Math.random() * 2.5,
+                size: kind > 0.52 ? 4 + Math.random() * 8 : 1.4 + Math.random() * 2.6,
                 rot: Math.random() * Math.PI * 2,
-                vRot: (Math.random() - 0.5) * 0.25,
+                vRot: (Math.random() - 0.5) * 0.14,
                 alpha: 1,
-                decay: 0.014 + Math.random() * 0.016,
-                isShard,
-                color: Math.random() > 0.25 ? '#00B4D8' : '#38BDF8',
+                decay: 0.0068 + Math.random() * 0.0075,
+                isShard: kind > 0.52,
+                color: kind > 0.85 ? '#E0F7FF' : kind > 0.35 ? '#38BDF8' : '#00B4D8',
             };
         });
 
         const rings = [
-            { r: 24, maxR: Math.max(w, h) * 0.55, alpha: 0.85, speed: 16, width: 3 },
-            { r: 10, maxR: Math.max(w, h) * 0.42, alpha: 0.55, speed: 11, width: 1.5 },
+            { r: 16, alpha: 0.92, speed: 12.5, drag: 0.978, width: 3.2, color: '224, 247, 255' },
+            { r: 10, alpha: 0.72, speed: 8.5, drag: 0.982, width: 2.0, color: '56, 189, 248' },
+            { r: 6, alpha: 0.48, speed: 5.4, drag: 0.986, width: 1.4, color: '0, 180, 216' },
         ];
 
         function animateBurst() {
@@ -62,42 +65,54 @@ document.addEventListener('DOMContentLoaded', () => {
             let alive = false;
 
             for (const ring of rings) {
-                if (ring.alpha > 0.01) {
+                if (ring.alpha > 0.008) {
                     alive = true;
                     ring.r += ring.speed;
-                    ring.speed *= 0.96;
-                    ring.alpha *= 0.92;
+                    ring.speed *= ring.drag;
+                    ring.alpha *= 0.962;
                     ctx.beginPath();
                     ctx.arc(originX, originY, ring.r, 0, Math.PI * 2);
-                    ctx.strokeStyle = `rgba(0, 180, 216, ${ring.alpha.toFixed(3)})`;
+                    ctx.strokeStyle = `rgba(${ring.color}, ${ring.alpha.toFixed(3)})`;
                     ctx.lineWidth = ring.width;
                     ctx.stroke();
                 }
             }
 
             for (const p of particles) {
-                if (p.alpha <= 0.01) continue;
+                if (p.alpha <= 0.008) continue;
                 alive = true;
+                p.px = p.x;
+                p.py = p.y;
                 p.x += p.vx;
                 p.y += p.vy;
-                p.vx *= 0.965;
-                p.vy *= 0.965;
+                // Smooth slow-motion deceleration
+                p.vx *= 0.978;
+                p.vy *= 0.978;
                 p.rot += p.vRot;
                 p.alpha -= p.decay;
 
                 ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+
+                // Subtle supernova light trail
+                ctx.strokeStyle = p.color;
+                ctx.lineWidth = p.isShard ? 1.4 : 1;
+                ctx.beginPath();
+                ctx.moveTo(p.px, p.py);
+                ctx.lineTo(p.x, p.y);
+                ctx.stroke();
+
                 ctx.translate(p.x, p.y);
                 ctx.rotate(p.rot);
-                ctx.globalAlpha = Math.max(0, p.alpha);
                 ctx.fillStyle = p.color;
-                ctx.shadowColor = '#00B4D8';
-                ctx.shadowBlur = 10;
+                ctx.shadowColor = '#38BDF8';
+                ctx.shadowBlur = 12;
 
                 if (p.isShard) {
                     ctx.beginPath();
                     ctx.moveTo(0, -p.size);
-                    ctx.lineTo(p.size * 0.75, p.size * 0.7);
-                    ctx.lineTo(-p.size * 0.75, p.size * 0.5);
+                    ctx.lineTo(p.size * 0.72, p.size * 0.65);
+                    ctx.lineTo(-p.size * 0.72, p.size * 0.45);
                     ctx.closePath();
                     ctx.fill();
                 } else {
@@ -122,14 +137,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (gateDismissed || !aegisGate) return;
         gateDismissed = true;
 
-        if (withExplosion && entryShieldStage) {
-            const rect = entryShieldStage.getBoundingClientRect();
-            triggerShieldExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        if (!withExplosion) {
+            aegisGate.classList.add('is-shattering');
+            document.body.classList.remove('gate-locked');
+            document.body.classList.add('site-entered');
+            return;
         }
 
-        aegisGate.classList.add('is-shattering');
-        document.body.classList.remove('gate-locked');
-        document.body.classList.add('site-entered');
+        // Phase 1: Brief implosion / charge
+        aegisGate.classList.add('is-charging');
+
+        // Phase 2: Slow-motion Supernova Detonation + Piece-by-Piece Page Assembly
+        setTimeout(() => {
+            aegisGate.classList.remove('is-charging');
+            if (entryShieldStage) {
+                const rect = entryShieldStage.getBoundingClientRect();
+                triggerShieldExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            }
+            aegisGate.classList.add('is-shattering');
+            document.body.classList.remove('gate-locked');
+            document.body.classList.add('site-entered');
+        }, 240);
     }
 
     function replayGate() {
@@ -138,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: 'instant' });
         document.body.classList.remove('site-entered');
         document.body.classList.add('gate-locked');
-        aegisGate.classList.remove('is-shattering');
+        aegisGate.classList.remove('is-charging', 'is-shattering');
     }
 
     if (shieldTrigger) {

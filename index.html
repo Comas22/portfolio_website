@@ -23,27 +23,42 @@
     <!-- Interactive Shield Explosion Canvas (above gate, fades cleanly after burst) -->
     <canvas id="aegisBurstCanvas" class="aegis-burst-canvas" aria-hidden="true"></canvas>
 
-    <!-- 00. Interactive Aegis Shield Entry Gate (Pure Black -> Explodes into Blue Portfolio) -->
+    <!-- 00. Interactive Aegis Shield Entry Gate (Pure Black -> Slow-Mo Supernova -> Page Assembly) -->
     <div id="aegisGate" class="aegis-gate" role="dialog" aria-modal="true"
         aria-label="Interactive security shield entrance">
+        <div id="supernovaFlash" class="supernova-flash" aria-hidden="true"></div>
         <div class="gate-inner">
             <button id="shieldTrigger" class="shield-trigger" type="button"
-                aria-label="Click the security shield to shatter it and enter the portfolio">
+                aria-label="Click the security shield to trigger supernova and enter">
                 <div class="shield-stage" id="entryShieldStage">
-                    <svg class="entry-shield-svg" viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    <svg class="entry-shield-svg" viewBox="0 0 300 320" fill="none" xmlns="http://www.w3.org/2000/svg"
                         aria-hidden="true">
                         <defs>
-                            <linearGradient id="shieldCyan" x1="0" y1="0" x2="260" y2="280"
+                            <linearGradient id="shieldRim" x1="30" y1="20" x2="270" y2="295"
                                 gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#38BDF8" />
-                                <stop offset="100%" stop-color="#00B4D8" />
+                                <stop offset="0%" stop-color="#E0F7FF" />
+                                <stop offset="35%" stop-color="#38BDF8" />
+                                <stop offset="75%" stop-color="#00B4D8" />
+                                <stop offset="100%" stop-color="#0284C7" />
                             </linearGradient>
-                            <linearGradient id="shieldFill" x1="130" y1="20" x2="130" y2="260"
+                            <linearGradient id="armorPlate" x1="150" y1="28" x2="150" y2="288"
                                 gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="rgba(0, 180, 216, 0.2)" />
-                                <stop offset="100%" stop-color="rgba(10, 20, 36, 0.92)" />
+                                <stop offset="0%" stop-color="#16325C" stop-opacity="0.94" />
+                                <stop offset="45%" stop-color="#0C1E3A" stop-opacity="0.97" />
+                                <stop offset="100%" stop-color="#050D1A" stop-opacity="0.98" />
                             </linearGradient>
-                            <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <linearGradient id="armorBevel" x1="40" y1="50" x2="260" y2="260"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="rgba(125, 211, 252, 0.32)" />
+                                <stop offset="50%" stop-color="rgba(0, 180, 216, 0.08)" />
+                                <stop offset="100%" stop-color="rgba(56, 189, 248, 0.24)" />
+                            </linearGradient>
+                            <radialGradient id="coreEnergy" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#FFFFFF" />
+                                <stop offset="35%" stop-color="#38BDF8" />
+                                <stop offset="100%" stop-color="#00B4D8" stop-opacity="0" />
+                            </radialGradient>
+                            <filter id="aegisGlow" x="-35%" y="-35%" width="170%" height="170%">
                                 <feGaussianBlur stdDeviation="5" result="blur" />
                                 <feMerge>
                                     <feMergeNode in="blur" />
@@ -52,42 +67,74 @@
                             </filter>
                         </defs>
 
-                        <!-- Rotating Tactical Outer Ring -->
-                        <circle class="shield-orbit" cx="130" cy="138" r="118" stroke="rgba(0, 180, 216, 0.25)"
-                            stroke-width="1.2" stroke-dasharray="6 10" />
-                        <circle class="shield-orbit-reverse" cx="130" cy="138" r="106"
-                            stroke="rgba(56, 189, 248, 0.14)" stroke-width="1" stroke-dasharray="18 14" />
+                        <!-- Tactical HUD Rings & Degree Ticks -->
+                        <circle class="shield-orbit" cx="150" cy="158" r="138" stroke="rgba(0, 180, 216, 0.22)"
+                            stroke-width="1" stroke-dasharray="3 9" />
+                        <circle class="shield-orbit-reverse" cx="150" cy="158" r="126"
+                            stroke="rgba(56, 189, 248, 0.16)" stroke-width="1.2" stroke-dasharray="24 14 6 14" />
+                        <g stroke="rgba(0, 180, 216, 0.42)" stroke-width="1.4">
+                            <line x1="150" y1="12" x2="150" y2="22" />
+                            <line x1="150" y1="294" x2="150" y2="304" />
+                            <line x1="4" y1="158" x2="14" y2="158" />
+                            <line x1="286" y1="158" x2="296" y2="158" />
+                        </g>
 
-                        <!-- 4 Shatterable Shield Quadrants -->
+                        <!-- 4 Sculpted Armored Shield Quadrants -->
                         <g class="entry-shard shard-tl">
-                            <path d="M126 30 L42 62 L42 134 L126 134 Z" fill="url(#shieldFill)"
-                                stroke="url(#shieldCyan)" stroke-width="2" />
-                            <path d="M58 74 L116 52" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
+                            <path d="M146 30 L50 66 L50 153 L146 153 Z" fill="url(#armorPlate)"
+                                stroke="url(#shieldRim)" stroke-width="2.2" stroke-linejoin="round" />
+                            <path d="M140 40 L60 72 L60 146 L140 146 Z" fill="url(#armorBevel)"
+                                stroke="rgba(125,211,252,0.28)" stroke-width="1" />
+                            <path d="M72 86 L104 74 L120 90 L120 124" stroke="rgba(56,189,248,0.58)"
+                                stroke-width="1.2" stroke-linecap="round" />
+                            <circle cx="72" cy="86" r="2.5" fill="#7DD3FC" />
+                            <circle cx="120" cy="124" r="2.5" fill="#38BDF8" />
+                            <circle cx="62" cy="76" r="1.8" fill="#00B4D8" />
                         </g>
                         <g class="entry-shard shard-tr">
-                            <path d="M134 30 L218 62 L218 134 L134 134 Z" fill="url(#shieldFill)"
-                                stroke="url(#shieldCyan)" stroke-width="2" />
-                            <path d="M202 74 L144 52" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
+                            <path d="M154 30 L250 66 L250 153 L154 153 Z" fill="url(#armorPlate)"
+                                stroke="url(#shieldRim)" stroke-width="2.2" stroke-linejoin="round" />
+                            <path d="M160 40 L240 72 L240 146 L160 146 Z" fill="url(#armorBevel)"
+                                stroke="rgba(125,211,252,0.28)" stroke-width="1" />
+                            <path d="M228 86 L196 74 L180 90 L180 124" stroke="rgba(56,189,248,0.58)"
+                                stroke-width="1.2" stroke-linecap="round" />
+                            <circle cx="228" cy="86" r="2.5" fill="#7DD3FC" />
+                            <circle cx="180" cy="124" r="2.5" fill="#38BDF8" />
+                            <circle cx="238" cy="76" r="1.8" fill="#00B4D8" />
                         </g>
                         <g class="entry-shard shard-bl">
-                            <path d="M42 142 L126 142 L126 250 C84 232 50 194 42 142 Z" fill="url(#shieldFill)"
-                                stroke="url(#shieldCyan)" stroke-width="2" />
-                            <path d="M62 162 C70 192 92 214 116 226" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" />
+                            <path d="M50 161 L146 161 L146 286 C96 266 58 220 50 161 Z" fill="url(#armorPlate)"
+                                stroke="url(#shieldRim)" stroke-width="2.2" stroke-linejoin="round" />
+                            <path d="M60 169 L139 169 L139 273 C98 255 67 216 60 169 Z" fill="url(#armorBevel)"
+                                stroke="rgba(125,211,252,0.24)" stroke-width="1" />
+                            <path d="M74 184 C84 218 106 240 130 254" stroke="rgba(56,189,248,0.45)"
+                                stroke-width="1.2" stroke-linecap="round" />
+                            <path d="M98 184 L120 206 L120 232" stroke="rgba(0,180,216,0.52)" stroke-width="1.2" />
+                            <circle cx="98" cy="184" r="2.3" fill="#38BDF8" />
+                            <circle cx="120" cy="232" r="2.3" fill="#7DD3FC" />
                         </g>
                         <g class="entry-shard shard-br">
-                            <path d="M134 142 L218 142 C210 194 176 232 134 250 Z" fill="url(#shieldFill)"
-                                stroke="url(#shieldCyan)" stroke-width="2" />
-                            <path d="M198 162 C190 192 168 214 144 226" stroke="rgba(56,189,248,0.35)"
-                                stroke-width="1.2" />
+                            <path d="M154 161 L250 161 C242 220 204 266 154 286 Z" fill="url(#armorPlate)"
+                                stroke="url(#shieldRim)" stroke-width="2.2" stroke-linejoin="round" />
+                            <path d="M161 169 L240 169 C233 216 202 255 161 273 Z" fill="url(#armorBevel)"
+                                stroke="rgba(125,211,252,0.24)" stroke-width="1" />
+                            <path d="M226 184 C216 218 194 240 170 254" stroke="rgba(56,189,248,0.45)"
+                                stroke-width="1.2" stroke-linecap="round" />
+                            <path d="M202 184 L180 206 L180 232" stroke="rgba(0,180,216,0.52)" stroke-width="1.2" />
+                            <circle cx="202" cy="184" r="2.3" fill="#38BDF8" />
+                            <circle cx="180" cy="232" r="2.3" fill="#7DD3FC" />
                         </g>
 
-                        <!-- Central Hex Core -->
-                        <g class="entry-shard shard-core" filter="url(#cyanGlow)">
-                            <polygon points="130,108 156,123 156,153 130,168 104,153 104,123"
-                                fill="rgba(4, 10, 20, 0.95)" stroke="#00B4D8" stroke-width="2.2" />
-                            <polygon points="130,119 146,128 146,148 130,157 114,148 114,128"
-                                fill="rgba(0, 180, 216, 0.25)" stroke="#38BDF8" stroke-width="1.2" />
-                            <circle cx="130" cy="138" r="5" fill="#38BDF8" />
+                        <!-- Multi-Layer Supernova Core -->
+                        <g class="entry-shard shard-core" filter="url(#aegisGlow)">
+                            <circle cx="150" cy="157" r="44" fill="url(#coreEnergy)" opacity="0.48" />
+                            <polygon points="150,120 182,138 182,176 150,194 118,176 118,138"
+                                fill="rgba(4, 11, 22, 0.96)" stroke="url(#shieldRim)" stroke-width="2.4" />
+                            <polygon points="150,131 172,144 172,170 150,183 128,170 128,144"
+                                fill="rgba(0, 180, 216, 0.2)" stroke="#38BDF8" stroke-width="1.3" />
+                            <path d="M150 142 L162 148 L162 160 C162 167 156 172 150 174 C144 172 138 167 138 160 L138 148 Z"
+                                fill="rgba(56, 189, 248, 0.35)" stroke="#E0F7FF" stroke-width="1.4" />
+                            <circle cx="150" cy="157" r="3.5" fill="#FFFFFF" />
                         </g>
                     </svg>
                 </div>
@@ -101,7 +148,7 @@
     <canvas id="cloudCanvas" class="cloud-canvas" aria-hidden="true"></canvas>
 
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar hero-nav-enter">
         <div class="container nav-container">
             <div class="logo">
                 <a href="#">Carles Comas Pérez</a>
@@ -140,30 +187,34 @@
         <div class="network-bg"></div>
         <div class="container">
             <div class="intro-content">
-                <div class="intro-image hero-enter hero-enter-1">
+                <div class="intro-image hero-part hero-part-1">
                     <img src="media/profile_image.png" alt="Carles Comas Pérez" class="profile-img">
                 </div>
-                <div class="intro-text hero-enter hero-enter-2">
-                    <h1 class="headline">Carles Comas Pérez</h1>
-                    <h2 class="subheadline accent">Cybersecurity Analyst | SOC / Blue Team &amp; AI Automation</h2>
-                    <p class="hero-tagline">Defending Systems, Automating Detection &amp; Scaling Cloud Security</p>
+                <div class="intro-text">
+                    <h1 class="headline hero-part hero-part-2">Carles Comas Pérez</h1>
+                    <h2 class="subheadline accent hero-part hero-part-3">Cybersecurity Analyst | SOC / Blue Team &amp; AI
+                        Automation</h2>
+                    <p class="hero-tagline hero-part hero-part-3">Defending Systems, Automating Detection &amp; Scaling
+                        Cloud Security</p>
                     <div class="resume-text">
-                        <p>Cybersecurity Analyst focused on defensive operations (<strong>SOC / Blue Team</strong>),
-                            threat analysis, and security workflow automation. Certified in <strong>TryHackMe SOC Level
-                                1 (SAL1 — Top 1% globally)</strong> and <strong>Cisco CCST Cybersecurity</strong>, with
-                            a strong foundation in Systems &amp; Network Administration (<strong>ASIR</strong>).</p>
-                        <p>Experienced in <strong>MDR</strong> and <strong>R&amp;D</strong> environments building
-                            internal threat analysis tools and automating security workflows with AI agent harnesses
-                            (<strong>Hermes</strong>) under <strong>SDD</strong> and <strong>TDD</strong> methodologies.
-                            Hands-on proficiency in SIEM (<strong>Splunk</strong>, <strong>Kibana</strong>), traffic
-                            analysis (<strong>Wireshark</strong>, <strong>Zeek</strong>, <strong>Snort</strong>),
-                            <strong>Python</strong>, and <strong>Bash</strong>.</p>
-                        <p>Completed <strong>Wiz Partner Technical Foundations</strong> and currently completing the
-                            <strong>Wiz Partner Delivery Professional</strong> track (Cloud, Defend &amp; Code — expected
-                            completion Dec 2026). Open to Junior SOC / Blue Team Analyst or hybrid defensive operations
-                            &amp; security automation roles.</p>
+                        <p class="hero-part hero-part-4">Cybersecurity Analyst focused on defensive operations
+                            (<strong>SOC / Blue Team</strong>), threat analysis, and security workflow automation.
+                            Certified in <strong>TryHackMe SOC Level 1 (SAL1 — Top 1% globally)</strong> and
+                            <strong>Cisco CCST Cybersecurity</strong>, with a strong foundation in Systems &amp; Network
+                            Administration (<strong>ASIR</strong>).</p>
+                        <p class="hero-part hero-part-5">Experienced in <strong>MDR</strong> and <strong>R&amp;D</strong>
+                            environments building internal threat analysis tools and automating security workflows with
+                            AI agent harnesses (<strong>Hermes</strong>) under <strong>SDD</strong> and
+                            <strong>TDD</strong> methodologies. Hands-on proficiency in SIEM (<strong>Splunk</strong>,
+                            <strong>Kibana</strong>), traffic analysis (<strong>Wireshark</strong>,
+                            <strong>Zeek</strong>, <strong>Snort</strong>), <strong>Python</strong>, and
+                            <strong>Bash</strong>.</p>
+                        <p class="hero-part hero-part-6">Completed <strong>Wiz Partner Technical Foundations</strong>
+                            and currently completing the <strong>Wiz Partner Delivery Professional</strong> track
+                            (Cloud, Defend &amp; Code — expected completion Dec 2026). Open to Junior SOC / Blue Team
+                            Analyst or hybrid defensive operations &amp; security automation roles.</p>
                     </div>
-                    <div class="intro-buttons">
+                    <div class="intro-buttons hero-part hero-part-7">
                         <a href="#experience" class="btn btn-primary">View My Experience</a>
                         <a href="https://tryhackme.com/p/C.Comas" target="_blank" rel="noopener noreferrer"
                             class="btn btn-primary"><i class="fas fa-cloud"></i> TryHackMe Profile</a>
@@ -176,7 +227,7 @@
             </div>
         </div>
 
-        <div class="scroll-indicator">
+        <div class="scroll-indicator hero-part hero-part-7">
             <a href="#skills" aria-label="Scroll down to Skills">
                 <i class="fas fa-chevron-down arrow-1"></i>
                 <i class="fas fa-chevron-down arrow-2"></i>
@@ -239,56 +290,81 @@
                 <div class="bastion-center" aria-label="Interactive defense shield assembling on scroll">
                     <div class="bastion-sticky">
                         <div class="bastion-shield-wrap" id="bastionShieldWrap">
-                            <svg class="bastion-shield-svg" viewBox="0 0 260 280" fill="none"
+                            <svg class="bastion-shield-svg" viewBox="0 0 300 320" fill="none"
                                 xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <defs>
-                                    <linearGradient id="bastionStroke" x1="0" y1="0" x2="260" y2="280"
+                                    <linearGradient id="bastionStroke" x1="30" y1="20" x2="270" y2="295"
                                         gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#38BDF8" />
+                                        <stop offset="0%" stop-color="#E0F7FF" />
+                                        <stop offset="40%" stop-color="#38BDF8" />
                                         <stop offset="100%" stop-color="#00B4D8" />
                                     </linearGradient>
-                                    <linearGradient id="bastionBody" x1="130" y1="24" x2="130" y2="255"
+                                    <linearGradient id="bastionBody" x1="150" y1="28" x2="150" y2="288"
                                         gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="rgba(0, 180, 216, 0.22)" />
-                                        <stop offset="100%" stop-color="rgba(13, 27, 48, 0.9)" />
+                                        <stop offset="0%" stop-color="#16325C" stop-opacity="0.92" />
+                                        <stop offset="50%" stop-color="#0B1D38" stop-opacity="0.95" />
+                                        <stop offset="100%" stop-color="#050D1A" stop-opacity="0.98" />
+                                    </linearGradient>
+                                    <linearGradient id="bastionBevel" x1="40" y1="50" x2="260" y2="260"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="rgba(125, 211, 252, 0.28)" />
+                                        <stop offset="100%" stop-color="rgba(0, 180, 216, 0.14)" />
                                     </linearGradient>
                                 </defs>
 
-                                <!-- Outer Lock Ring -->
-                                <circle class="bastion-lock-ring" id="bastionLockRing" cx="130" cy="138" r="114"
-                                    stroke="rgba(0, 180, 216, 0.25)" stroke-width="1.5" stroke-dasharray="8 8" />
+                                <!-- Outer Lock Ring & Tactical Ticks -->
+                                <circle class="bastion-lock-ring" id="bastionLockRing" cx="150" cy="158" r="134"
+                                    stroke="rgba(0, 180, 216, 0.25)" stroke-width="1.4" stroke-dasharray="10 8" />
+                                <circle cx="150" cy="158" r="122" stroke="rgba(56, 189, 248, 0.12)"
+                                    stroke-width="1" stroke-dasharray="4 10" />
 
-                                <!-- 4 Scroll-Driven Pieces -->
+                                <!-- 4 Scroll-Driven Sculpted Pieces -->
                                 <g class="bastion-piece" id="pieceTL" data-quadrant="tl">
-                                    <path d="M126 30 L42 62 L42 134 L126 134 Z" fill="url(#bastionBody)"
-                                        stroke="url(#bastionStroke)" stroke-width="2" />
-                                    <text x="84" y="102" fill="#38BDF8" font-family="JetBrains Mono, monospace"
-                                        font-size="10" text-anchor="middle" opacity="0.85">01 SOC</text>
+                                    <path d="M146 30 L50 66 L50 153 L146 153 Z" fill="url(#bastionBody)"
+                                        stroke="url(#bastionStroke)" stroke-width="2.1" stroke-linejoin="round" />
+                                    <path d="M140 40 L60 72 L60 146 L140 146 Z" fill="url(#bastionBevel)"
+                                        stroke="rgba(125,211,252,0.25)" stroke-width="1" />
+                                    <path d="M70 84 L104 72 L118 86" stroke="rgba(56,189,248,0.55)" stroke-width="1.2" />
+                                    <circle cx="70" cy="84" r="2.2" fill="#7DD3FC" />
+                                    <text x="98" y="118" fill="#E0F7FF" font-family="JetBrains Mono, monospace"
+                                        font-size="11" font-weight="600" text-anchor="middle">01 SOC</text>
                                 </g>
                                 <g class="bastion-piece" id="pieceTR" data-quadrant="tr">
-                                    <path d="M134 30 L218 62 L218 134 L134 134 Z" fill="url(#bastionBody)"
-                                        stroke="url(#bastionStroke)" stroke-width="2" />
-                                    <text x="176" y="102" fill="#38BDF8" font-family="JetBrains Mono, monospace"
-                                        font-size="10" text-anchor="middle" opacity="0.85">02 NET</text>
+                                    <path d="M154 30 L250 66 L250 153 L154 153 Z" fill="url(#bastionBody)"
+                                        stroke="url(#bastionStroke)" stroke-width="2.1" stroke-linejoin="round" />
+                                    <path d="M160 40 L240 72 L240 146 L160 146 Z" fill="url(#bastionBevel)"
+                                        stroke="rgba(125,211,252,0.25)" stroke-width="1" />
+                                    <path d="M230 84 L196 72 L182 86" stroke="rgba(56,189,248,0.55)" stroke-width="1.2" />
+                                    <circle cx="230" cy="84" r="2.2" fill="#7DD3FC" />
+                                    <text x="202" y="118" fill="#E0F7FF" font-family="JetBrains Mono, monospace"
+                                        font-size="11" font-weight="600" text-anchor="middle">02 NET</text>
                                 </g>
                                 <g class="bastion-piece" id="pieceBL" data-quadrant="bl">
-                                    <path d="M42 142 L126 142 L126 250 C84 232 50 194 42 142 Z" fill="url(#bastionBody)"
-                                        stroke="url(#bastionStroke)" stroke-width="2" />
-                                    <text x="90" y="180" fill="#38BDF8" font-family="JetBrains Mono, monospace"
-                                        font-size="10" text-anchor="middle" opacity="0.85">03 AI</text>
+                                    <path d="M50 161 L146 161 L146 286 C96 266 58 220 50 161 Z" fill="url(#bastionBody)"
+                                        stroke="url(#bastionStroke)" stroke-width="2.1" stroke-linejoin="round" />
+                                    <path d="M60 169 L139 169 L139 273 C98 255 67 216 60 169 Z" fill="url(#bastionBevel)"
+                                        stroke="rgba(125,211,252,0.22)" stroke-width="1" />
+                                    <path d="M76 218 C90 236 108 248 128 256" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
+                                    <text x="102" y="206" fill="#E0F7FF" font-family="JetBrains Mono, monospace"
+                                        font-size="11" font-weight="600" text-anchor="middle">03 AI</text>
                                 </g>
                                 <g class="bastion-piece" id="pieceBR" data-quadrant="br">
-                                    <path d="M134 142 L218 142 C210 194 176 232 134 250 Z" fill="url(#bastionBody)"
-                                        stroke="url(#bastionStroke)" stroke-width="2" />
-                                    <text x="170" y="180" fill="#38BDF8" font-family="JetBrains Mono, monospace"
-                                        font-size="10" text-anchor="middle" opacity="0.85">04 DEV</text>
+                                    <path d="M154 161 L250 161 C242 220 204 266 154 286 Z" fill="url(#bastionBody)"
+                                        stroke="url(#bastionStroke)" stroke-width="2.1" stroke-linejoin="round" />
+                                    <path d="M161 169 L240 169 C233 216 202 255 161 273 Z" fill="url(#bastionBevel)"
+                                        stroke="rgba(125,211,252,0.22)" stroke-width="1" />
+                                    <path d="M224 218 C210 236 192 248 172 256" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
+                                    <text x="198" y="206" fill="#E0F7FF" font-family="JetBrains Mono, monospace"
+                                        font-size="11" font-weight="600" text-anchor="middle">04 DEV</text>
                                 </g>
 
                                 <!-- Central Locking Core -->
                                 <g class="bastion-core" id="pieceCore">
-                                    <polygon points="130,112 152,125 152,151 130,164 108,151 108,125"
-                                        fill="rgba(6, 14, 27, 0.96)" stroke="#00B4D8" stroke-width="2.2" />
-                                    <circle cx="130" cy="138" r="5" fill="#00B4D8" />
+                                    <polygon points="150,124 178,140 178,174 150,190 122,174 122,140"
+                                        fill="rgba(4, 11, 22, 0.96)" stroke="url(#bastionStroke)" stroke-width="2.3" />
+                                    <polygon points="150,135 169,146 169,168 150,179 131,168 131,146"
+                                        fill="rgba(0, 180, 216, 0.2)" stroke="#38BDF8" stroke-width="1.2" />
+                                    <circle cx="150" cy="157" r="4.5" fill="#E0F7FF" />
                                 </g>
                             </svg>
                         </div>
@@ -478,86 +554,6 @@
     <section id="education" class="section">
         <div class="container">
             <h2 class="section-title text-center reveal">Education &amp; Certifications</h2>
-            <p class="bastion-subtitle reveal">Academic foundations anchoring a growing wall of defensive &amp; cloud
-                certifications</p>
-
-            <!-- Scroll-Constructed Foundation & Fortress Wall -->
-            <div class="wall-stage reveal" id="wallStage"
-                aria-label="Scroll-constructed foundation and certification wall">
-                <div class="wall-header-bar">
-                    <span class="wall-status" id="wallStatus">LAYING FOUNDATIONS...</span>
-                    <span class="wall-pct" id="wallPct">0%</span>
-                </div>
-                <svg class="wall-svg" viewBox="0 0 760 190" fill="none" xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true">
-                    <!-- Ground Horizon Line -->
-                    <line x1="20" y1="176" x2="740" y2="176" stroke="rgba(0, 180, 216, 0.35)" stroke-width="1.5" />
-
-                    <!-- TIER 3 (Top Battlements — In Progress Wiz Delivery Paths) -->
-                    <g class="wall-block wall-block-pending" data-block="wiz-cloud" data-order="6">
-                        <rect x="118" y="18" width="166" height="36" rx="5" fill="rgba(245, 158, 11, 0.1)"
-                            stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 4" />
-                        <text x="201" y="40" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10.5"
-                            text-anchor="middle">WIZ CLOUD · DEC 26</text>
-                    </g>
-                    <g class="wall-block wall-block-pending" data-block="wiz-defend" data-order="7">
-                        <rect x="297" y="18" width="166" height="36" rx="5" fill="rgba(245, 158, 11, 0.1)"
-                            stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 4" />
-                        <text x="380" y="40" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10.5"
-                            text-anchor="middle">WIZ DEFEND · DEC 26</text>
-                    </g>
-                    <g class="wall-block wall-block-pending" data-block="wiz-code" data-order="8">
-                        <rect x="476" y="18" width="166" height="36" rx="5" fill="rgba(245, 158, 11, 0.1)"
-                            stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 4" />
-                        <text x="559" y="40" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10.5"
-                            text-anchor="middle">WIZ CODE · DEC 26</text>
-                    </g>
-
-                    <!-- TIER 2 (Main Armored Wall — Completed & Certified) -->
-                    <g class="wall-block wall-block-cert" data-block="sal1" data-order="2">
-                        <rect x="48" y="66" width="174" height="44" rx="5" fill="rgba(0, 180, 216, 0.2)"
-                            stroke="#38BDF8" stroke-width="1.8" />
-                        <text x="135" y="92" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="11"
-                            font-weight="600" text-anchor="middle">THM SAL1 · TOP 1%</text>
-                    </g>
-                    <g class="wall-block wall-block-cert" data-block="ccst" data-order="3">
-                        <rect x="234" y="66" width="150" height="44" rx="5" fill="rgba(0, 180, 216, 0.15)"
-                            stroke="#00B4D8" stroke-width="1.6" />
-                        <text x="309" y="92" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="11"
-                            text-anchor="middle">CISCO CCST</text>
-                    </g>
-                    <g class="wall-block wall-block-cert" data-block="linux" data-order="4">
-                        <rect x="396" y="66" width="144" height="44" rx="5" fill="rgba(0, 180, 216, 0.15)"
-                            stroke="#00B4D8" stroke-width="1.6" />
-                        <text x="468" y="92" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="11"
-                            text-anchor="middle">LINUX ESSENTIALS</text>
-                    </g>
-                    <g class="wall-block wall-block-cert" data-block="wiz-found" data-order="5">
-                        <rect x="552" y="66" width="160" height="44" rx="5" fill="rgba(0, 180, 216, 0.18)"
-                            stroke="#00B4D8" stroke-width="1.6" />
-                        <text x="632" y="92" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10.5"
-                            text-anchor="middle">WIZ FOUNDATIONS ✓</text>
-                    </g>
-
-                    <!-- TIER 1 (Deep Foundations — Academic Formation) -->
-                    <g class="wall-block wall-block-base" data-block="asir" data-order="0">
-                        <rect x="34" y="122" width="340" height="50" rx="5" fill="rgba(15, 29, 53, 0.92)"
-                            stroke="#00B4D8" stroke-width="2" />
-                        <text x="204" y="144" fill="#00B4D8" font-family="JetBrains Mono, monospace" font-size="9.5"
-                            letter-spacing="1" text-anchor="middle">FOUNDATION // DIGITECH</text>
-                        <text x="204" y="161" fill="#F0F4F8" font-family="Outfit, sans-serif" font-size="13"
-                            font-weight="600" text-anchor="middle">ASIR · Network &amp; Systems Admin</text>
-                    </g>
-                    <g class="wall-block wall-block-base" data-block="audio" data-order="1">
-                        <rect x="386" y="122" width="340" height="50" rx="5" fill="rgba(15, 29, 53, 0.92)"
-                            stroke="#1F3A66" stroke-width="2" />
-                        <text x="556" y="144" fill="#9CB4D4" font-family="JetBrains Mono, monospace" font-size="9.5"
-                            letter-spacing="1" text-anchor="middle">FOUNDATION // MIDDLESEX · SAE</text>
-                        <text x="556" y="161" fill="#F0F4F8" font-family="Outfit, sans-serif" font-size="13"
-                            font-weight="600" text-anchor="middle">BSc Audio Engineering</text>
-                    </g>
-                </svg>
-            </div>
 
             <div class="edu-cert-grid">
                 <!-- Certifications -->

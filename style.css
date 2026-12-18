@@ -1974,3 +1974,134 @@ body.site-entered .hero-enter-2 {
     stroke: #FBBF24;
     stroke-width: 2.4;
 }
+
+
+/* ==========================================================================
+   v3.2 Slow-Motion Supernova & Piece-by-Piece Page Assembly
+   ========================================================================== */
+
+.shield-stage {
+    width: 270px;
+    height: 290px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.shield-orbit,
+.shield-orbit-reverse {
+    transform-origin: 150px 158px;
+}
+
+.bastion-lock-ring {
+    transform-origin: 150px 158px;
+}
+
+/* Phase 1: Supernova Charge / Implosion */
+.aegis-gate.is-charging .shield-stage {
+    transform: scale(0.9);
+    filter: drop-shadow(0 0 42px rgba(125, 211, 252, 0.9));
+}
+
+.aegis-gate.is-charging .shard-core {
+    transform: scale(1.22);
+    filter: brightness(2);
+}
+
+/* Supernova Radial Light Wave */
+.supernova-flash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0;
+    transform: scale(0.15);
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(125, 211, 252, 0.72) 18%,
+        rgba(0, 180, 216, 0.32) 42%,
+        rgba(6, 14, 27, 0) 70%
+    );
+    transition: transform 1.45s cubic-bezier(0.12, 0.9, 0.2, 1), opacity 1.45s ease-out;
+}
+
+.aegis-gate.is-shattering .supernova-flash {
+    opacity: 0;
+    transform: scale(3.4);
+    animation: supernova-bloom 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes supernova-bloom {
+    0% { opacity: 0; transform: scale(0.12); }
+    16% { opacity: 0.92; transform: scale(0.85); }
+    100% { opacity: 0; transform: scale(3.6); }
+}
+
+/* Phase 2: Slow-Motion Shatter of the 4 Sculpted Quadrants */
+.aegis-gate {
+    transition: opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.32s, visibility 1.35s ease 0.32s;
+}
+
+.entry-shard {
+    transition: transform 1.45s cubic-bezier(0.12, 0.92, 0.24, 1), opacity 1.25s ease-out;
+}
+
+.aegis-gate.is-shattering .shard-tl {
+    transform: translate(-240px, -195px) rotate(-38deg) scale(0.82);
+    opacity: 0;
+}
+
+.aegis-gate.is-shattering .shard-tr {
+    transform: translate(240px, -195px) rotate(38deg) scale(0.82);
+    opacity: 0;
+}
+
+.aegis-gate.is-shattering .shard-bl {
+    transform: translate(-215px, 210px) rotate(32deg) scale(0.82);
+    opacity: 0;
+}
+
+.aegis-gate.is-shattering .shard-br {
+    transform: translate(215px, 210px) rotate(-32deg) scale(0.82);
+    opacity: 0;
+}
+
+.aegis-gate.is-shattering .shard-core {
+    transform: scale(3.1) rotate(110deg);
+    opacity: 0;
+}
+
+/* Phase 3: Piece-by-Piece Page Assembly Out of the Supernova */
+.hero-nav-enter {
+    opacity: 0;
+    transform: translateY(-22px);
+    transition: opacity 0.85s ease 0.55s, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s;
+}
+
+body.site-entered .hero-nav-enter {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-part {
+    opacity: 0;
+    transform: translateY(34px) scale(0.95);
+    filter: blur(4px);
+    transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.85s ease;
+}
+
+body.site-entered .hero-part {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+body.site-entered .hero-part-1 { transition-delay: 0.58s; }
+body.site-entered .hero-part-2 { transition-delay: 0.74s; }
+body.site-entered .hero-part-3 { transition-delay: 0.9s; }
+body.site-entered .hero-part-4 { transition-delay: 1.04s; }
+body.site-entered .hero-part-5 { transition-delay: 1.16s; }
+body.site-entered .hero-part-6 { transition-delay: 1.28s; }
+body.site-entered .hero-part-7 { transition-delay: 1.42s; }

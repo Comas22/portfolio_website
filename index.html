@@ -7,23 +7,23 @@
     <meta name="description"
         content="Carles Comas Pérez — Cybersecurity Analyst | SOC / Blue Team & AI Automation. Interactive Aegis Defense Portfolio.">
     <title>Carles Comas Pérez | Cybersecurity Analyst</title>
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Chakra Petch (Display/Headings from V8) + Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=16">
 </head>
 
 <body class="gate-locked">
     <!-- Interactive Shield Explosion Canvas (above gate, fades cleanly after burst) -->
     <canvas id="aegisBurstCanvas" class="aegis-burst-canvas" aria-hidden="true"></canvas>
 
-    <!-- 00. Interactive Aegis Shield Entry Gate (Pure Black -> Slow-Mo Supernova -> Page Assembly) -->
+    <!-- 00. Interactive Aegis Shield Entry Gate (V3 Pure Black -> Slow-Mo Supernova -> Page Assembly) -->
     <div id="aegisGate" class="aegis-gate" role="dialog" aria-modal="true"
         aria-label="Interactive security shield entrance">
         <div id="supernovaFlash" class="supernova-flash" aria-hidden="true"></div>
@@ -37,9 +37,9 @@
                             <linearGradient id="shieldRim" x1="30" y1="20" x2="270" y2="295"
                                 gradientUnits="userSpaceOnUse">
                                 <stop offset="0%" stop-color="#E0F7FF" />
-                                <stop offset="35%" stop-color="#38BDF8" />
-                                <stop offset="75%" stop-color="#00B4D8" />
-                                <stop offset="100%" stop-color="#0284C7" />
+                                <stop offset="40%" stop-color="#38BDF8" />
+                                <stop offset="78%" stop-color="#00B4D8" />
+                                <stop offset="100%" stop-color="#22F3A8" />
                             </linearGradient>
                             <linearGradient id="armorPlate" x1="150" y1="28" x2="150" y2="288"
                                 gradientUnits="userSpaceOnUse">
@@ -51,11 +51,12 @@
                                 gradientUnits="userSpaceOnUse">
                                 <stop offset="0%" stop-color="rgba(125, 211, 252, 0.32)" />
                                 <stop offset="50%" stop-color="rgba(0, 180, 216, 0.08)" />
-                                <stop offset="100%" stop-color="rgba(56, 189, 248, 0.24)" />
+                                <stop offset="100%" stop-color="rgba(34, 243, 168, 0.2)" />
                             </linearGradient>
                             <radialGradient id="coreEnergy" cx="50%" cy="50%" r="50%">
                                 <stop offset="0%" stop-color="#FFFFFF" />
-                                <stop offset="35%" stop-color="#38BDF8" />
+                                <stop offset="38%" stop-color="#38BDF8" />
+                                <stop offset="72%" stop-color="#22F3A8" stop-opacity="0.45" />
                                 <stop offset="100%" stop-color="#00B4D8" stop-opacity="0" />
                             </radialGradient>
                             <filter id="aegisGlow" x="-35%" y="-35%" width="170%" height="170%">
@@ -68,10 +69,10 @@
                         </defs>
 
                         <!-- Tactical HUD Rings & Degree Ticks -->
-                        <circle class="shield-orbit" cx="150" cy="158" r="138" stroke="rgba(0, 180, 216, 0.22)"
+                        <circle class="shield-orbit" cx="150" cy="158" r="138" stroke="rgba(0, 180, 216, 0.24)"
                             stroke-width="1" stroke-dasharray="3 9" />
                         <circle class="shield-orbit-reverse" cx="150" cy="158" r="126"
-                            stroke="rgba(56, 189, 248, 0.16)" stroke-width="1.2" stroke-dasharray="24 14 6 14" />
+                            stroke="rgba(34, 243, 168, 0.18)" stroke-width="1.2" stroke-dasharray="24 14 6 14" />
                         <g stroke="rgba(0, 180, 216, 0.42)" stroke-width="1.4">
                             <line x1="150" y1="12" x2="150" y2="22" />
                             <line x1="150" y1="294" x2="150" y2="304" />
@@ -88,7 +89,7 @@
                             <path d="M72 86 L104 74 L120 90 L120 124" stroke="rgba(56,189,248,0.58)"
                                 stroke-width="1.2" stroke-linecap="round" />
                             <circle cx="72" cy="86" r="2.5" fill="#7DD3FC" />
-                            <circle cx="120" cy="124" r="2.5" fill="#38BDF8" />
+                            <circle cx="120" cy="124" r="2.5" fill="#22F3A8" />
                             <circle cx="62" cy="76" r="1.8" fill="#00B4D8" />
                         </g>
                         <g class="entry-shard shard-tr">
@@ -99,7 +100,7 @@
                             <path d="M228 86 L196 74 L180 90 L180 124" stroke="rgba(56,189,248,0.58)"
                                 stroke-width="1.2" stroke-linecap="round" />
                             <circle cx="228" cy="86" r="2.5" fill="#7DD3FC" />
-                            <circle cx="180" cy="124" r="2.5" fill="#38BDF8" />
+                            <circle cx="180" cy="124" r="2.5" fill="#22F3A8" />
                             <circle cx="238" cy="76" r="1.8" fill="#00B4D8" />
                         </g>
                         <g class="entry-shard shard-bl">
@@ -111,7 +112,7 @@
                                 stroke-width="1.2" stroke-linecap="round" />
                             <path d="M98 184 L120 206 L120 232" stroke="rgba(0,180,216,0.52)" stroke-width="1.2" />
                             <circle cx="98" cy="184" r="2.3" fill="#38BDF8" />
-                            <circle cx="120" cy="232" r="2.3" fill="#7DD3FC" />
+                            <circle cx="120" cy="232" r="2.3" fill="#22F3A8" />
                         </g>
                         <g class="entry-shard shard-br">
                             <path d="M154 161 L250 161 C242 220 204 266 154 286 Z" fill="url(#armorPlate)"
@@ -122,16 +123,16 @@
                                 stroke-width="1.2" stroke-linecap="round" />
                             <path d="M202 184 L180 206 L180 232" stroke="rgba(0,180,216,0.52)" stroke-width="1.2" />
                             <circle cx="202" cy="184" r="2.3" fill="#38BDF8" />
-                            <circle cx="180" cy="232" r="2.3" fill="#7DD3FC" />
+                            <circle cx="180" cy="232" r="2.3" fill="#22F3A8" />
                         </g>
 
                         <!-- Multi-Layer Supernova Core -->
                         <g class="entry-shard shard-core" filter="url(#aegisGlow)">
-                            <circle cx="150" cy="157" r="44" fill="url(#coreEnergy)" opacity="0.48" />
+                            <circle cx="150" cy="157" r="44" fill="url(#coreEnergy)" opacity="0.5" />
                             <polygon points="150,120 182,138 182,176 150,194 118,176 118,138"
                                 fill="rgba(4, 11, 22, 0.96)" stroke="url(#shieldRim)" stroke-width="2.4" />
                             <polygon points="150,131 172,144 172,170 150,183 128,170 128,144"
-                                fill="rgba(0, 180, 216, 0.2)" stroke="#38BDF8" stroke-width="1.3" />
+                                fill="rgba(0, 180, 216, 0.2)" stroke="#22F3A8" stroke-width="1.3" />
                             <path d="M150 142 L162 148 L162 160 C162 167 156 172 150 174 C144 172 138 167 138 160 L138 148 Z"
                                 fill="rgba(56, 189, 248, 0.35)" stroke="#E0F7FF" stroke-width="1.4" />
                             <circle cx="150" cy="157" r="3.5" fill="#FFFFFF" />
@@ -182,14 +183,26 @@
         </div>
     </nav>
 
-    <!-- Single Intro Section combining Hero and About -->
+    <!-- 01. HERO / ABOUT: Dark-Blue Portrait + Under-Portrait 360° Random Threat Radar + V8 Typography -->
     <section id="about" class="section intro-section">
         <div class="network-bg"></div>
         <div class="container">
             <div class="intro-content">
-                <div class="intro-image hero-part hero-part-1">
-                    <img src="media/profile_image.png" alt="Carles Comas Pérez" class="profile-img">
+                <div class="radar-hero-column hero-part hero-part-1">
+                    <div class="radar-gimbal" id="radarGimbal"
+                        title="Click outer radar rings to inject simulated threat anomaly">
+                        <canvas id="radarCanvas" class="radar-canvas" width="360" height="360"></canvas>
+                        <div class="radar-portrait-frame">
+                            <img src="media/profile_image.png" alt="Carles Comas Pérez" class="radar-portrait">
+                        </div>
+                        <div class="radar-ring-outer" aria-hidden="true"></div>
+                    </div>
+                    <div class="radar-caption">
+                        <span class="radar-status"><i class="fas fa-crosshairs"></i> PERIMETER RADAR ACTIVE</span>
+                        <span id="interceptCount" class="radar-counter">Scanning perimeter rings...</span>
+                    </div>
                 </div>
+
                 <div class="intro-text">
                     <h1 class="headline hero-part hero-part-2">Carles Comas Pérez</h1>
                     <h2 class="subheadline accent hero-part hero-part-3">Cybersecurity Analyst | SOC / Blue Team &amp; AI
@@ -236,20 +249,176 @@
         </div>
     </section>
 
-    <!-- Technical Skills + Scroll-Assembled Defense Shield Bastion -->
+    <!-- 02. TECHNICAL SKILLS: Top Slow-Assembling Shield + Bottom V8 Widely-Separated Connecting Skill Rectangles -->
     <section id="skills" class="section section-darker bastion-section">
         <div class="container">
             <h2 class="section-title text-center reveal">Technical Skills</h2>
-            <p class="bastion-subtitle reveal">Scroll to assemble the four pillars of my defensive security architecture
-            </p>
+            <p class="bastion-subtitle reveal">Scroll to lock the four-part defense shield and connect all security &amp;
+                automation subsystems</p>
 
-            <div class="bastion-layout" id="bastionLayout">
-                <!-- Left Column Cards (Q1 + Q3) -->
-                <div class="bastion-col bastion-col-left">
-                    <div class="skill-category reveal delay-100" data-quadrant="tl">
+            <!-- PART A (TOP): Slow-Assembling 4-Piece Defense Shield with Larger Labels & Visible Union Seams -->
+            <div class="bastion-top-stage" id="bastionTopStage"
+                aria-label="Interactive defense shield assembling on scroll">
+                <div class="bastion-shield-wrap" id="bastionShieldWrap">
+                    <svg class="bastion-shield-svg" viewBox="0 0 320 340" fill="none"
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="bastionStroke" x1="30" y1="20" x2="290" y2="310"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#E0F7FF" />
+                                <stop offset="45%" stop-color="#38BDF8" />
+                                <stop offset="100%" stop-color="#22F3A8" />
+                            </linearGradient>
+                            <linearGradient id="bastionBody" x1="160" y1="26" x2="160" y2="306"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#15325C" stop-opacity="0.95" />
+                                <stop offset="52%" stop-color="#0A1D38" stop-opacity="0.97" />
+                                <stop offset="100%" stop-color="#050E1E" stop-opacity="0.99" />
+                            </linearGradient>
+                            <linearGradient id="bastionBevel" x1="40" y1="45" x2="280" y2="285"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="rgba(125, 211, 252, 0.28)" />
+                                <stop offset="100%" stop-color="rgba(34, 243, 168, 0.16)" />
+                            </linearGradient>
+                            <linearGradient id="weldGlowGrad" x1="46" y1="166" x2="274" y2="166"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38BDF8" />
+                                <stop offset="50%" stop-color="#22F3A8" />
+                                <stop offset="100%" stop-color="#38BDF8" />
+                            </linearGradient>
+                            <filter id="seamGlow" x="-40%" y="-40%" width="180%" height="180%">
+                                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <!-- Outer Lock Ring & Tactical Ticks -->
+                        <circle class="bastion-lock-ring" id="bastionLockRing" cx="160" cy="168" r="146"
+                            stroke="rgba(0, 180, 216, 0.26)" stroke-width="1.5" stroke-dasharray="10 8" />
+                        <circle cx="160" cy="168" r="133" stroke="rgba(34, 243, 168, 0.14)" stroke-width="1"
+                            stroke-dasharray="4 10" />
+
+                        <!-- 4 Scroll-Driven Sculpted Shield Quadrants (tight 3px seam gap so union is unmistakable) -->
+                        <g class="bastion-piece" id="pieceTL" data-quadrant="tl">
+                            <path d="M158.5 28 L46 68 L46 164.5 L158.5 164.5 Z" fill="url(#bastionBody)"
+                                stroke="url(#bastionStroke)" stroke-width="2.2" stroke-linejoin="round" />
+                            <path d="M151 39 L57 73 L57 156.5 L151 156.5 Z" fill="url(#bastionBevel)"
+                                stroke="rgba(125,211,252,0.28)" stroke-width="1" />
+                            <!-- Inner joint rail highlight -->
+                            <line x1="158.5" y1="32" x2="158.5" y2="164.5" stroke="#22F3A8" stroke-width="2.2"
+                                class="piece-joint-edge" />
+                            <line x1="48" y1="164.5" x2="158.5" y2="164.5" stroke="#22F3A8" stroke-width="2.2"
+                                class="piece-joint-edge" />
+                            <text x="103" y="106" class="shield-piece-num" text-anchor="middle">01</text>
+                            <text x="103" y="126" class="shield-piece-label" text-anchor="middle">BLUE TEAM</text>
+                        </g>
+
+                        <g class="bastion-piece" id="pieceTR" data-quadrant="tr">
+                            <path d="M161.5 28 L274 68 L274 164.5 L161.5 164.5 Z" fill="url(#bastionBody)"
+                                stroke="url(#bastionStroke)" stroke-width="2.2" stroke-linejoin="round" />
+                            <path d="M169 39 L263 73 L263 156.5 L169 156.5 Z" fill="url(#bastionBevel)"
+                                stroke="rgba(125,211,252,0.28)" stroke-width="1" />
+                            <line x1="161.5" y1="32" x2="161.5" y2="164.5" stroke="#22F3A8" stroke-width="2.2"
+                                class="piece-joint-edge" />
+                            <line x1="161.5" y1="164.5" x2="272" y2="164.5" stroke="#22F3A8" stroke-width="2.2"
+                                class="piece-joint-edge" />
+                            <text x="217" y="106" class="shield-piece-num" text-anchor="middle">02</text>
+                            <text x="217" y="126" class="shield-piece-label" text-anchor="middle">NET &amp; SYS</text>
+                        </g>
+
+                        <g class="bastion-piece" id="pieceBL" data-quadrant="bl">
+                            <path d="M46 167.5 L158.5 167.5 L158.5 306 C100 284 56 234 46 167.5 Z"
+                                fill="url(#bastionBody)" stroke="url(#bastionStroke)" stroke-width="2.2"
+                                stroke-linejoin="round" />
+                            <path d="M57 175.5 L151 175.5 L151 292 C104 272 67 229 57 175.5 Z"
+                                fill="url(#bastionBevel)" stroke="rgba(125,211,252,0.24)" stroke-width="1" />
+                            <line x1="158.5" y1="167.5" x2="158.5" y2="303" stroke="#22F3A8" stroke-width="2.2"
+                                class="piece-joint-edge" />
+                            <line x1="48" y1="167.5" x2="158.5" y2="167.5" stroke="#22F3A8" stroke-width="2.2"
+                                class="piece-joint-edge" />
+                            <text x="108" y="210" class="shield-piece-num" text-anchor="middle">03</text>
+                            <text x="108" y="230" class="shield-piece-label" text-anchor="middle">AI &amp; AUTO</text>
+                        </g>
+
+                        <g class="bastion-piece" id="pieceBR" data-quadrant="br">
+                            <path d="M161.5 167.5 L274 167.5 C264 234 220 284 161.5 306 Z" fill="url(#bastionBody)"
+                                stroke="url(#bastionStroke)" stroke-width="2.2" stroke-linejoin="round" />
+                            <path d="M169 175.5 L263 175.5 C253 229 216 272 169 292 Z" fill="url(#bastionBevel)"
+                                stroke="rgba(125,211,252,0.24)" stroke-width="1" />
+                            <line x1="161.5" y1="167.5" x2="161.5" y2="303" stroke="#22F3A8" stroke-width="2.2"
+                                class="piece-joint-edge" />
+                            <line x1="161.5" y1="167.5" x2="272" y2="167.5" stroke="#22F3A8" stroke-width="2.2"
+                                class="piece-joint-edge" />
+                            <text x="212" y="210" class="shield-piece-num" text-anchor="middle">04</text>
+                            <text x="212" y="230" class="shield-piece-label" text-anchor="middle">SCRIPTING</text>
+                        </g>
+
+                        <!-- Luminous Interlocking Union Seams (ignite visibly as the 4 quadrants lock together) -->
+                        <g id="shieldUnionSeams" class="shield-union-seams" filter="url(#seamGlow)">
+                            <line x1="160" y1="29" x2="160" y2="305" stroke="url(#weldGlowGrad)" stroke-width="3.2"
+                                stroke-linecap="round" />
+                            <line x1="47" y1="166" x2="273" y2="166" stroke="url(#weldGlowGrad)" stroke-width="3.2"
+                                stroke-linecap="round" />
+                            <!-- Interlocking Clamp Pins across the 4 seams -->
+                            <rect x="153" y="84" width="14" height="5" rx="2.5" fill="#22F3A8" />
+                            <rect x="153" y="246" width="14" height="5" rx="2.5" fill="#22F3A8" />
+                            <rect x="86" y="159" width="5" height="14" rx="2.5" fill="#38BDF8" />
+                            <rect x="229" y="159" width="5" height="14" rx="2.5" fill="#38BDF8" />
+                        </g>
+
+                        <!-- Compact Central Locking Core (sized so it never obscures quadrant labels) -->
+                        <g class="bastion-core" id="pieceCore">
+                            <polygon points="160,141 182,154 182,178 160,191 138,178 138,154"
+                                fill="rgba(4, 11, 22, 0.97)" stroke="url(#bastionStroke)" stroke-width="2.4" />
+                            <polygon points="160,149 174,157 174,175 160,183 146,175 146,157"
+                                fill="rgba(34, 243, 168, 0.22)" stroke="#22F3A8" stroke-width="1.3" />
+                            <circle cx="160" cy="166" r="4.5" fill="#FFFFFF" />
+                        </g>
+                    </svg>
+                </div>
+                <div class="bastion-telemetry">
+                    <span class="bastion-status" id="bastionStatus">ASSEMBLING DEFENSE SHIELD</span>
+                    <span class="bastion-pct" id="bastionPct">0%</span>
+                </div>
+            </div>
+
+            <!-- PART B (BOTTOM): V8 Widely-Separated 4 Skill Rectangles Converging via Connectors to Center Circle + Icon + % -->
+            <div class="circuit-board-stage" id="circuitStage">
+                <svg class="circuit-harness-svg" viewBox="0 0 1000 540" fill="none"
+                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Unpowered base tracks -->
+                    <g stroke="rgba(56, 189, 248, 0.14)" stroke-width="2.2">
+                        <path d="M500 270 L375 270 L300 135 L165 135" />
+                        <path d="M500 270 L625 270 L700 135 L835 135" />
+                        <path d="M500 270 L375 270 L300 405 L165 405" />
+                        <path d="M500 270 L625 270 L700 405 L835 405" />
+                    </g>
+                    <!-- Scroll-drawn cyan & celeste-verde connector traces -->
+                    <path id="traceTL" class="live-trace" pathLength="100" d="M500 270 L375 270 L300 135 L165 135"
+                        stroke="#22F3A8" stroke-width="3.2" stroke-linecap="round" />
+                    <path id="traceTR" class="live-trace" pathLength="100" d="M500 270 L625 270 L700 135 L835 135"
+                        stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" />
+                    <path id="traceBL" class="live-trace" pathLength="100" d="M500 270 L375 270 L300 405 L165 405"
+                        stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" />
+                    <path id="traceBR" class="live-trace" pathLength="100" d="M500 270 L625 270 L700 405 L835 405"
+                        stroke="#22F3A8" stroke-width="3.2" stroke-linecap="round" />
+                </svg>
+
+                <!-- Central Circular Node with Icon & Percentage -->
+                <div class="central-hub-chip" id="centralHubChip" aria-hidden="true">
+                    <i class="fas fa-network-wired"></i>
+                    <span id="hubPowerPct" class="hub-pct">0%</span>
+                </div>
+
+                <div class="circuit-sockets-grid">
+                    <!-- Card 1 — Cybersecurity & Blue Team -->
+                    <article class="skill-category socket-card" data-quadrant="tl" data-trace="traceTL">
                         <div class="skill-head-row">
                             <h3><i class="fas fa-shield-alt"></i> Cybersecurity &amp; Blue Team</h3>
-                            <span class="pillar-code">PILLAR 01</span>
+                            <span class="socket-led">01 · BLUE TEAM</span>
                         </div>
                         <div class="tag-cloud">
                             <span class="tag">SIEM (Splunk, Kibana)</span>
@@ -267,120 +436,13 @@
                             <span class="tag">Metasploit</span>
                             <span class="tag">Hydra</span>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="skill-category reveal delay-300" data-quadrant="bl">
-                        <div class="skill-head-row">
-                            <h3><i class="fas fa-robot"></i> AI &amp; Automation</h3>
-                            <span class="pillar-code">PILLAR 03</span>
-                        </div>
-                        <div class="tag-cloud">
-                            <span class="tag">AI Agent Harnesses (Hermes)</span>
-                            <span class="tag">Agent Orchestration</span>
-                            <span class="tag">Prompt Engineering</span>
-                            <span class="tag">AI Workflow Automation</span>
-                            <span class="tag">LangChain</span>
-                            <span class="tag">SDD</span>
-                            <span class="tag">TDD</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Center Scroll-Assembled Defense Shield -->
-                <div class="bastion-center" aria-label="Interactive defense shield assembling on scroll">
-                    <div class="bastion-sticky">
-                        <div class="bastion-shield-wrap" id="bastionShieldWrap">
-                            <svg class="bastion-shield-svg" viewBox="0 0 300 320" fill="none"
-                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <defs>
-                                    <linearGradient id="bastionStroke" x1="30" y1="20" x2="270" y2="295"
-                                        gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#E0F7FF" />
-                                        <stop offset="40%" stop-color="#38BDF8" />
-                                        <stop offset="100%" stop-color="#00B4D8" />
-                                    </linearGradient>
-                                    <linearGradient id="bastionBody" x1="150" y1="28" x2="150" y2="288"
-                                        gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#16325C" stop-opacity="0.92" />
-                                        <stop offset="50%" stop-color="#0B1D38" stop-opacity="0.95" />
-                                        <stop offset="100%" stop-color="#050D1A" stop-opacity="0.98" />
-                                    </linearGradient>
-                                    <linearGradient id="bastionBevel" x1="40" y1="50" x2="260" y2="260"
-                                        gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="rgba(125, 211, 252, 0.28)" />
-                                        <stop offset="100%" stop-color="rgba(0, 180, 216, 0.14)" />
-                                    </linearGradient>
-                                </defs>
-
-                                <!-- Outer Lock Ring & Tactical Ticks -->
-                                <circle class="bastion-lock-ring" id="bastionLockRing" cx="150" cy="158" r="134"
-                                    stroke="rgba(0, 180, 216, 0.25)" stroke-width="1.4" stroke-dasharray="10 8" />
-                                <circle cx="150" cy="158" r="122" stroke="rgba(56, 189, 248, 0.12)"
-                                    stroke-width="1" stroke-dasharray="4 10" />
-
-                                <!-- 4 Scroll-Driven Sculpted Pieces -->
-                                <g class="bastion-piece" id="pieceTL" data-quadrant="tl">
-                                    <path d="M146 30 L50 66 L50 153 L146 153 Z" fill="url(#bastionBody)"
-                                        stroke="url(#bastionStroke)" stroke-width="2.1" stroke-linejoin="round" />
-                                    <path d="M140 40 L60 72 L60 146 L140 146 Z" fill="url(#bastionBevel)"
-                                        stroke="rgba(125,211,252,0.25)" stroke-width="1" />
-                                    <path d="M70 84 L104 72 L118 86" stroke="rgba(56,189,248,0.55)" stroke-width="1.2" />
-                                    <circle cx="70" cy="84" r="2.2" fill="#7DD3FC" />
-                                    <text x="98" y="118" fill="#E0F7FF" font-family="JetBrains Mono, monospace"
-                                        font-size="11" font-weight="600" text-anchor="middle">01 SOC</text>
-                                </g>
-                                <g class="bastion-piece" id="pieceTR" data-quadrant="tr">
-                                    <path d="M154 30 L250 66 L250 153 L154 153 Z" fill="url(#bastionBody)"
-                                        stroke="url(#bastionStroke)" stroke-width="2.1" stroke-linejoin="round" />
-                                    <path d="M160 40 L240 72 L240 146 L160 146 Z" fill="url(#bastionBevel)"
-                                        stroke="rgba(125,211,252,0.25)" stroke-width="1" />
-                                    <path d="M230 84 L196 72 L182 86" stroke="rgba(56,189,248,0.55)" stroke-width="1.2" />
-                                    <circle cx="230" cy="84" r="2.2" fill="#7DD3FC" />
-                                    <text x="202" y="118" fill="#E0F7FF" font-family="JetBrains Mono, monospace"
-                                        font-size="11" font-weight="600" text-anchor="middle">02 NET</text>
-                                </g>
-                                <g class="bastion-piece" id="pieceBL" data-quadrant="bl">
-                                    <path d="M50 161 L146 161 L146 286 C96 266 58 220 50 161 Z" fill="url(#bastionBody)"
-                                        stroke="url(#bastionStroke)" stroke-width="2.1" stroke-linejoin="round" />
-                                    <path d="M60 169 L139 169 L139 273 C98 255 67 216 60 169 Z" fill="url(#bastionBevel)"
-                                        stroke="rgba(125,211,252,0.22)" stroke-width="1" />
-                                    <path d="M76 218 C90 236 108 248 128 256" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
-                                    <text x="102" y="206" fill="#E0F7FF" font-family="JetBrains Mono, monospace"
-                                        font-size="11" font-weight="600" text-anchor="middle">03 AI</text>
-                                </g>
-                                <g class="bastion-piece" id="pieceBR" data-quadrant="br">
-                                    <path d="M154 161 L250 161 C242 220 204 266 154 286 Z" fill="url(#bastionBody)"
-                                        stroke="url(#bastionStroke)" stroke-width="2.1" stroke-linejoin="round" />
-                                    <path d="M161 169 L240 169 C233 216 202 255 161 273 Z" fill="url(#bastionBevel)"
-                                        stroke="rgba(125,211,252,0.22)" stroke-width="1" />
-                                    <path d="M224 218 C210 236 192 248 172 256" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
-                                    <text x="198" y="206" fill="#E0F7FF" font-family="JetBrains Mono, monospace"
-                                        font-size="11" font-weight="600" text-anchor="middle">04 DEV</text>
-                                </g>
-
-                                <!-- Central Locking Core -->
-                                <g class="bastion-core" id="pieceCore">
-                                    <polygon points="150,124 178,140 178,174 150,190 122,174 122,140"
-                                        fill="rgba(4, 11, 22, 0.96)" stroke="url(#bastionStroke)" stroke-width="2.3" />
-                                    <polygon points="150,135 169,146 169,168 150,179 131,168 131,146"
-                                        fill="rgba(0, 180, 216, 0.2)" stroke="#38BDF8" stroke-width="1.2" />
-                                    <circle cx="150" cy="157" r="4.5" fill="#E0F7FF" />
-                                </g>
-                            </svg>
-                        </div>
-                        <div class="bastion-telemetry">
-                            <span class="bastion-status" id="bastionStatus">ASSEMBLING DEFENSE SHIELD</span>
-                            <span class="bastion-pct" id="bastionPct">0%</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column Cards (Q2 + Q4) -->
-                <div class="bastion-col bastion-col-right">
-                    <div class="skill-category reveal delay-200" data-quadrant="tr">
+                    <!-- Card 2 — Networking & Systems -->
+                    <article class="skill-category socket-card" data-quadrant="tr" data-trace="traceTR">
                         <div class="skill-head-row">
                             <h3><i class="fas fa-network-wired"></i> Networking &amp; Systems</h3>
-                            <span class="pillar-code">PILLAR 02</span>
+                            <span class="socket-led">02 · NET &amp; SYS</span>
                         </div>
                         <div class="tag-cloud">
                             <span class="tag">Linux</span>
@@ -400,12 +462,30 @@
                             <span class="tag">VirtualBox</span>
                             <span class="tag">Docker</span>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="skill-category reveal delay-400" data-quadrant="br">
+                    <!-- Card 3 — AI & Automation -->
+                    <article class="skill-category socket-card" data-quadrant="bl" data-trace="traceBL">
+                        <div class="skill-head-row">
+                            <h3><i class="fas fa-robot"></i> AI &amp; Automation</h3>
+                            <span class="socket-led">03 · AI &amp; AUTO</span>
+                        </div>
+                        <div class="tag-cloud">
+                            <span class="tag">AI Agent Harnesses (Hermes)</span>
+                            <span class="tag">Agent Orchestration</span>
+                            <span class="tag">Prompt Engineering</span>
+                            <span class="tag">AI Workflow Automation</span>
+                            <span class="tag">LangChain</span>
+                            <span class="tag">SDD</span>
+                            <span class="tag">TDD</span>
+                        </div>
+                    </article>
+
+                    <!-- Card 4 — Scripting & Management -->
+                    <article class="skill-category socket-card" data-quadrant="br" data-trace="traceBR">
                         <div class="skill-head-row">
                             <h3><i class="fas fa-code"></i> Scripting &amp; Management</h3>
-                            <span class="pillar-code">PILLAR 04</span>
+                            <span class="socket-led">04 · SCRIPTING</span>
                         </div>
                         <div class="tag-cloud">
                             <span class="tag">Python</span>
@@ -417,28 +497,34 @@
                             <span class="tag">Jira</span>
                             <span class="tag">Agile / Scrum</span>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- 03. WORK EXPERIENCE: Left Scroll-Filling Mint-to-Blue Rail (No Emojis) -->
     <section id="experience" class="section">
         <div class="container">
             <h2 class="section-title text-center reveal">Work Experience</h2>
-            <div class="experience-timeline" id="experienceTimeline">
-                <div class="timeline-line-fill" id="timelineLineFill" aria-hidden="true"></div>
 
-                <div class="timeline-item reveal delay-100">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content card">
-                        <div class="card-header">
-                            <h3 class="card-title">Ciberia Tech</h3>
-                            <p class="card-role">R&amp;D &amp; MDR Intern</p>
+            <div class="power-bus-timeline" id="experienceTimeline">
+                <div class="bus-rail" aria-hidden="true">
+                    <div id="timelineLineFill" class="bus-rail-fill"></div>
+                </div>
+
+                <article class="bus-station reveal delay-100">
+                    <div class="solder-pad" aria-hidden="true"></div>
+                    <div class="timeline-content card station-card">
+                        <div class="card-header station-top">
+                            <div>
+                                <h3 class="card-title">Ciberia Tech</h3>
+                                <p class="card-role">R&amp;D &amp; MDR Intern</p>
+                            </div>
                             <span class="card-date"><i class="far fa-calendar-alt"></i> 09/2026 - 12/2026 |
                                 Barcelona</span>
                         </div>
-                        <ul class="card-list">
+                        <ul class="card-list clean-bullets">
                             <li>Developed and evolved an internal large-scale threat analysis and risk profiling tool
                                 for MDR, CTI, VM, offensive security, and GRC operations.</li>
                             <li>Automated technical analysis workflows, built AI-assisted tooling, and created
@@ -449,51 +535,53 @@
                                 (SDD and TDD).</li>
                         </ul>
                     </div>
-                </div>
+                </article>
 
-                <div class="timeline-item reveal delay-200">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content card">
-                        <div class="card-header">
-                            <h3 class="card-title">Blastaway Studios S.L.</h3>
-                            <p class="card-role">Assistant Project Manager, Audio Engineer &amp; Technical Scripting</p>
+                <article class="bus-station reveal delay-200">
+                    <div class="solder-pad" aria-hidden="true"></div>
+                    <div class="timeline-content card station-card">
+                        <div class="card-header station-top">
+                            <div>
+                                <h3 class="card-title">Blastaway Studios S.L.</h3>
+                                <p class="card-role">Assistant Project Manager, Audio Engineer &amp; Technical Scripting
+                                </p>
+                            </div>
                             <span class="card-date"><i class="far fa-calendar-alt"></i> 06/2023 - 01/2025 |
                                 Barcelona</span>
                         </div>
-                        <ul class="card-list">
+                        <ul class="card-list clean-bullets">
                             <li>Built technical scripts in C# for Unity, designed interactive audio systems (Wwise), and
                                 optimized digital workflows.</li>
                             <li>Handled operational and project management tasks, including methodical documentation and
                                 organization of digital records.</li>
                         </ul>
                     </div>
-                </div>
+                </article>
 
-                <div class="timeline-item reveal delay-300">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content card">
-                        <div class="card-header">
-                            <h3 class="card-title">Idea Sonora</h3>
-                            <p class="card-role">IT Infrastructure Administrator &amp; Audio Engineer</p>
+                <article class="bus-station reveal delay-300">
+                    <div class="solder-pad" aria-hidden="true"></div>
+                    <div class="timeline-content card station-card">
+                        <div class="card-header station-top">
+                            <div>
+                                <h3 class="card-title">Idea Sonora</h3>
+                                <p class="card-role">IT Infrastructure Administrator &amp; Audio Engineer</p>
+                            </div>
                             <span class="card-date"><i class="far fa-calendar-alt"></i> 06/2018 - 06/2023 |
                                 Barcelona</span>
                         </div>
-                        <ul class="card-list">
+                        <ul class="card-list clean-bullets">
                             <li>Administered studio IT infrastructure: backup management, hardware/software updates, and
                                 network/systems troubleshooting.</li>
                             <li>Designed and implemented secure remote workflows (VPN and Remote Desktop) for
                                 international projects with clients including Microsoft and Netflix.</li>
                         </ul>
                     </div>
-                </div>
-
+                </article>
             </div>
 
-            <div class="previous-background reveal delay-400"
-                style="margin-top: 5rem; text-align: center; max-width: 800px; margin-left: auto; margin-right: auto; padding: 3rem; background: var(--bg-card); border-radius: 8px; border: 1px dashed var(--border-color);">
-                <h3 style="font-size: 1.6rem; margin-bottom: 1.2rem; color: var(--text-primary);">Previous Professional
-                    Background</h3>
-                <p style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">
+            <div class="previous-background reveal delay-400">
+                <h3>Previous Professional Background</h3>
+                <p>
                     10+ years of experience as a Sound Designer. I managed technical infrastructure and remote workflows
                     for global clients like Microsoft and Netflix. This trajectory provided the technical rigor and
                     analytical mindset I now bring to Cybersecurity.
@@ -501,10 +589,10 @@
                 <a href="https://www.youtube.com/watch?v=zZQOiMLDILw" target="_blank" rel="noopener noreferrer"
                     class="btn btn-primary"><i class="fab fa-youtube"></i> View Creative Portfolio</a>
             </div>
-
         </div>
     </section>
 
+    <!-- 04. PERSONAL PROJECTS: V8 Live Animated Pipeline Flow Schematics (Cyan & Celeste-Verde) -->
     <section id="projects" class="section section-darker">
         <div class="container">
             <h2 class="section-title text-center reveal">Personal Projects</h2>
@@ -514,12 +602,44 @@
             </div>
 
             <div class="projects-grid">
-
-                <div class="card project-card reveal delay-200">
+                <!-- Nova Phish -->
+                <article class="card project-card schematic-project reveal delay-200">
                     <div class="project-header">
                         <i class="fas fa-shield-virus project-icon"></i>
                         <h3 class="card-title">Nova Phish — Automated Phishing Analysis Tool</h3>
                     </div>
+
+                    <!-- Live SVG Pipeline Flow Diagram -->
+                    <div class="schem-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 460 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="52" y1="33" x2="408" y2="33" stroke="rgba(56, 189, 248, 0.3)" stroke-width="2"
+                                stroke-dasharray="5 5" />
+                            <circle r="4.2" cy="33" fill="#22F3A8">
+                                <animate attributeName="cx" values="52;408" dur="2.6s" repeatCount="indefinite" />
+                            </circle>
+                            <circle r="3.4" cy="33" fill="#38BDF8">
+                                <animate attributeName="cx" values="52;408" dur="2.6s" begin="1.3s"
+                                    repeatCount="indefinite" />
+                            </circle>
+                            <rect x="6" y="14" width="90" height="38" rx="6" fill="#071224" stroke="#38BDF8"
+                                stroke-width="1.4" />
+                            <text x="51" y="37" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10"
+                                text-anchor="middle">.eml Header</text>
+                            <rect x="126" y="14" width="94" height="38" rx="6" fill="#071224" stroke="#38BDF8"
+                                stroke-width="1.4" />
+                            <text x="173" y="37" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10"
+                                text-anchor="middle">IoC Extract</text>
+                            <rect x="250" y="14" width="94" height="38" rx="6" fill="#071224" stroke="#38BDF8"
+                                stroke-width="1.4" />
+                            <text x="297" y="37" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10"
+                                text-anchor="middle">Threat APIs</text>
+                            <rect x="372" y="14" width="82" height="38" rx="6" fill="rgba(34, 243, 168, 0.14)"
+                                stroke="#22F3A8" stroke-width="1.7" />
+                            <text x="413" y="37" fill="#22F3A8" font-family="JetBrains Mono, monospace" font-size="10"
+                                font-weight="700" text-anchor="middle">AI Triage</text>
+                        </svg>
+                    </div>
+
                     <div class="project-links">
                         <span class="tag">Python</span>
                         <span class="tag">LangChain</span>
@@ -528,13 +648,46 @@
                     </div>
                     <p class="project-desc">CLI tool for automated .eml header parsing, IoC extraction and validation,
                         and AI-assisted SOC triage workflows.</p>
-                </div>
+                </article>
 
-                <div class="card project-card reveal delay-300">
+                <!-- Enterprise Network & Security Lab -->
+                <article class="card project-card schematic-project reveal delay-300">
                     <div class="project-header">
                         <i class="fas fa-network-wired project-icon"></i>
                         <h3 class="card-title">Enterprise Network &amp; Security Lab</h3>
                     </div>
+
+                    <!-- Live SVG Pipeline Flow Diagram -->
+                    <div class="schem-diagram" aria-hidden="true">
+                        <svg viewBox="0 0 460 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="52" y1="33" x2="408" y2="33" stroke="rgba(34, 243, 168, 0.28)" stroke-width="2"
+                                stroke-dasharray="5 5" />
+                            <circle r="4.2" cy="33" fill="#38BDF8">
+                                <animate attributeName="cx" values="52;408" dur="2.8s" repeatCount="indefinite" />
+                            </circle>
+                            <circle r="3.4" cy="33" fill="#22F3A8">
+                                <animate attributeName="cx" values="52;408" dur="2.8s" begin="1.4s"
+                                    repeatCount="indefinite" />
+                            </circle>
+                            <rect x="6" y="14" width="90" height="38" rx="6" fill="#071224" stroke="#00B4D8"
+                                stroke-width="1.5" />
+                            <text x="51" y="37" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10"
+                                text-anchor="middle">pfSense FW</text>
+                            <rect x="126" y="14" width="94" height="38" rx="6" fill="#071224" stroke="#38BDF8"
+                                stroke-width="1.4" />
+                            <text x="173" y="37" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10"
+                                text-anchor="middle">VLAN Trunk</text>
+                            <rect x="250" y="14" width="94" height="38" rx="6" fill="#071224" stroke="#38BDF8"
+                                stroke-width="1.4" />
+                            <text x="297" y="37" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10"
+                                text-anchor="middle">Active Dir.</text>
+                            <rect x="372" y="14" width="82" height="38" rx="6" fill="rgba(34, 243, 168, 0.14)"
+                                stroke="#22F3A8" stroke-width="1.7" />
+                            <text x="413" y="37" fill="#22F3A8" font-family="JetBrains Mono, monospace" font-size="10"
+                                font-weight="700" text-anchor="middle">ACL Lock</text>
+                        </svg>
+                    </div>
+
                     <div class="project-links">
                         <span class="tag">pfSense</span>
                         <span class="tag">Active Directory</span>
@@ -545,22 +698,111 @@
                     <p class="project-desc">Documented design and deployment of a segmented enterprise network
                         architecture with pfSense firewalls, VLAN segmentation, Active Directory, and access control
                         policies.</p>
-                </div>
-
+                </article>
             </div>
         </div>
     </section>
 
+    <!-- 05. EDUCATION & CERTIFICATIONS: V8 7-Hexagon Honeycomb Vault with Bidirectional Hover Illumination -->
     <section id="education" class="section">
         <div class="container">
             <h2 class="section-title text-center reveal">Education &amp; Certifications</h2>
+            <p class="bastion-subtitle reveal">Scroll to assemble the credential honeycomb — hover any cell or
+                certification to cross-highlight</p>
+
+            <!-- Scroll-Assembled 7-Cell Hexagonal Honeycomb Cluster (Interactive in BOTH directions) -->
+            <div class="hex-vault-stage" id="hexVaultStage"
+                aria-label="Interactive hexagonal certification honeycomb">
+                <svg class="hex-vault-svg" viewBox="0 0 500 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Center Featured Hex: SAL1 Top 1% -->
+                    <g class="hex-cell" id="hexCenter" data-cert="sal1" tabindex="0" role="button"
+                        aria-label="TryHackMe SOC Level 1 (SAL1) — Top 1% Global">
+                        <polygon points="250,85 287,106 287,149 250,170 213,149 213,106"
+                            fill="rgba(34, 243, 168, 0.18)" stroke="#22F3A8" stroke-width="2.4" />
+                        <text x="250" y="124" fill="#22F3A8" font-family="JetBrains Mono, monospace" font-size="11"
+                            font-weight="700" text-anchor="middle">SAL1</text>
+                        <text x="250" y="140" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="8.8"
+                            font-weight="600" text-anchor="middle">TOP 1%</text>
+                    </g>
+
+                    <!-- Top-Left: Cisco CCST -->
+                    <g class="hex-cell" id="hexTL" data-cert="ccst" tabindex="0" role="button"
+                        aria-label="Cisco CCST Cybersecurity">
+                        <polygon points="209,18 246,39 246,82 209,103 172,82 172,39" fill="rgba(0, 180, 216, 0.18)"
+                            stroke="#38BDF8" stroke-width="2.1" />
+                        <text x="209" y="64" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10"
+                            font-weight="700" text-anchor="middle">CCST</text>
+                    </g>
+
+                    <!-- Top-Right: Wiz Technical Foundations (Completed) -->
+                    <g class="hex-cell" id="hexTR" data-cert="wiz-found" tabindex="0" role="button"
+                        aria-label="Wiz Partner Technical Foundations — Completed">
+                        <polygon points="291,18 328,39 328,82 291,103 254,82 254,39" fill="rgba(34, 243, 168, 0.15)"
+                            stroke="#22F3A8" stroke-width="2.1" />
+                        <text x="291" y="57" fill="#22F3A8" font-family="JetBrains Mono, monospace" font-size="9"
+                            font-weight="700" text-anchor="middle">WIZ</text>
+                        <text x="291" y="71" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="8.2"
+                            font-weight="600" text-anchor="middle">FOUND ✓</text>
+                    </g>
+
+                    <!-- Left: Linux Essentials -->
+                    <g class="hex-cell" id="hexL" data-cert="linux" tabindex="0" role="button"
+                        aria-label="Linux Essentials — Completed">
+                        <polygon points="168,85 205,106 205,149 168,170 131,149 131,106" fill="rgba(0, 180, 216, 0.18)"
+                            stroke="#38BDF8" stroke-width="2.1" />
+                        <text x="168" y="131" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10"
+                            font-weight="700" text-anchor="middle">LINUX</text>
+                    </g>
+
+                    <!-- Right: Wiz Cloud (In Progress) -->
+                    <g class="hex-cell" id="hexR" data-cert="wiz-cloud" tabindex="0" role="button"
+                        aria-label="Wiz Cloud Delivery Professional — In Progress Dec 2026">
+                        <polygon points="332,85 369,106 369,149 332,170 295,149 295,106"
+                            fill="rgba(56, 189, 248, 0.09)" stroke="#7DD3FC" stroke-width="1.8"
+                            stroke-dasharray="5 3" />
+                        <text x="332" y="124" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9"
+                            font-weight="600" text-anchor="middle">WIZ</text>
+                        <text x="332" y="138" fill="#E0F7FF" font-family="JetBrains Mono, monospace" font-size="8.2"
+                            text-anchor="middle">CLOUD</text>
+                    </g>
+
+                    <!-- Bottom-Left: Wiz Defend (In Progress) -->
+                    <g class="hex-cell" id="hexBL" data-cert="wiz-defend" tabindex="0" role="button"
+                        aria-label="Wiz Defend Delivery Professional — In Progress Dec 2026">
+                        <polygon points="209,152 246,173 246,216 209,237 172,216 172,173"
+                            fill="rgba(56, 189, 248, 0.09)" stroke="#7DD3FC" stroke-width="1.8"
+                            stroke-dasharray="5 3" />
+                        <text x="209" y="191" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9"
+                            font-weight="600" text-anchor="middle">WIZ</text>
+                        <text x="209" y="205" fill="#E0F7FF" font-family="JetBrains Mono, monospace" font-size="8.2"
+                            text-anchor="middle">DEFEND</text>
+                    </g>
+
+                    <!-- Bottom-Right: Wiz Code (In Progress) -->
+                    <g class="hex-cell" id="hexBR" data-cert="wiz-code" tabindex="0" role="button"
+                        aria-label="Wiz Code Delivery Professional — In Progress Dec 2026">
+                        <polygon points="291,152 328,173 328,216 291,237 254,216 254,173"
+                            fill="rgba(56, 189, 248, 0.09)" stroke="#7DD3FC" stroke-width="1.8"
+                            stroke-dasharray="5 3" />
+                        <text x="291" y="191" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9"
+                            font-weight="600" text-anchor="middle">WIZ</text>
+                        <text x="291" y="205" fill="#E0F7FF" font-family="JetBrains Mono, monospace" font-size="8.2"
+                            text-anchor="middle">CODE</text>
+                    </g>
+                </svg>
+
+                <div class="hex-vault-readout">
+                    <span id="hexVaultStatus">CONVERGING CREDENTIAL CELLS</span>
+                    <strong id="hexVaultPct">0%</strong>
+                </div>
+            </div>
 
             <div class="edu-cert-grid">
                 <!-- Certifications -->
                 <div class="certifications-col reveal delay-100">
                     <h3 class="sub-section-title"><i class="fas fa-certificate"></i> Certifications</h3>
                     <div class="certifications-list">
-                        <div class="cert-item cert-featured" data-wall-block="sal1">
+                        <div class="cert-item cert-featured" data-hex="sal1">
                             <i class="fas fa-check-circle cert-icon completed"></i>
                             <div class="cert-details">
                                 <h4>TryHackMe SOC Level 1 (SAL1)</h4>
@@ -570,7 +812,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="cert-item" data-wall-block="ccst">
+                        <div class="cert-item" data-hex="ccst">
                             <i class="fas fa-check-circle cert-icon completed"></i>
                             <div class="cert-details">
                                 <h4>Cisco CCST Cybersecurity</h4>
@@ -579,7 +821,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="cert-item" data-wall-block="linux">
+                        <div class="cert-item" data-hex="linux">
                             <i class="fas fa-check-circle cert-icon completed"></i>
                             <div class="cert-details">
                                 <h4>Linux Essentials</h4>
@@ -588,7 +830,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="cert-item" data-wall-block="wiz-found">
+                        <div class="cert-item" data-hex="wiz-found">
                             <i class="fas fa-check-circle cert-icon completed"></i>
                             <div class="cert-details">
                                 <h4>Wiz Partner Technical Foundations</h4>
@@ -597,7 +839,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="cert-item" data-wall-block="wiz-cloud">
+                        <div class="cert-item" data-hex="wiz-cloud">
                             <i class="fas fa-spinner fa-spin cert-icon in-progress"></i>
                             <div class="cert-details">
                                 <h4>Wiz Cloud Delivery Professional</h4>
@@ -606,7 +848,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="cert-item" data-wall-block="wiz-defend">
+                        <div class="cert-item" data-hex="wiz-defend">
                             <i class="fas fa-spinner fa-spin cert-icon in-progress"></i>
                             <div class="cert-details">
                                 <h4>Wiz Defend Delivery Professional</h4>
@@ -615,7 +857,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="cert-item" data-wall-block="wiz-code">
+                        <div class="cert-item" data-hex="wiz-code">
                             <i class="fas fa-spinner fa-spin cert-icon in-progress"></i>
                             <div class="cert-details">
                                 <h4>Wiz Code Delivery Professional</h4>
@@ -631,12 +873,12 @@
                 <div class="education-col reveal delay-200">
                     <h3 class="sub-section-title"><i class="fas fa-graduation-cap"></i> Academic Formation</h3>
                     <div class="education-list">
-                        <div class="edu-item" data-wall-block="asir">
+                        <div class="edu-item">
                             <h4>Digitech</h4>
                             <p>Higher Degree in Network and Computer Systems Administration (ASIR)</p>
                             <span class="edu-date"><i class="far fa-calendar-alt"></i> 02/2025 – 12/2026</span>
                         </div>
-                        <div class="edu-item" data-wall-block="audio">
+                        <div class="edu-item">
                             <h4>Middlesex University - SAE Institute</h4>
                             <p>Bachelor's Degree in Audio Engineering</p>
                             <span class="edu-date"><i class="far fa-calendar-alt"></i> 01/2014 – 06/2016</span>
@@ -644,7 +886,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
@@ -700,7 +941,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=8"></script>
+    <script src="app.js?v=15"></script>
 </body>
 
 </html>

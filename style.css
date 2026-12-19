@@ -170,8 +170,8 @@ img { display: block; max-width: 100%; }
 }
 .soc-container { width: 90%; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
 .nav-flex { height: 66px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.soc-brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-weight: 700; font-size: 1.18rem; }
-.brand-led { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+.soc-brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-weight: 700; font-size: 1.18rem; white-space: nowrap; }
+.brand-led { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); flex-shrink: 0; }
 .soc-nav-links { display: flex; gap: 1.75rem; }
 .soc-nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--body); }
 .soc-nav-links a:hover, .soc-nav-links a.active { color: var(--gold); }
@@ -552,4 +552,8 @@ body.core-online .rev-5 { transition-delay: 0.66s; }
     .vault-cert-grid { grid-template-columns: 1fr; }
     .radar-gimbal { width: 260px; height: 260px; }
     .radar-portrait { width: 164px; height: 164px; }
+}
+@media (max-width: 480px) {
+    .soc-brand { font-size: 0.96rem; gap: 0.45rem; }
+    .soc-nav-right { gap: 0.55rem; }
 }

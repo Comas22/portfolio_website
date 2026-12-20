@@ -504,6 +504,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const busStations = document.querySelectorAll('.bus-station');
 
     const hexVaultStage = document.getElementById('hexVaultStage');
+    const hexVaultWrap = document.getElementById('hexVaultWrap');
+    const hexSwordLeft = document.getElementById('hexSwordLeft');
+    const hexSwordRight = document.getElementById('hexSwordRight');
     const hexVaultStatus = document.getElementById('hexVaultStatus');
     const hexVaultPct = document.getElementById('hexVaultPct');
     const hexOffsets = {
@@ -655,7 +658,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // 3. Render 7-Cell Hexagonal Honeycomb Vault
+        // 3. Render 7-Cell Hexagonal Honeycomb Vault + Crossed Swords + Celeste Lock Ring
         if (hexVaultStage) {
             const spread = 1 - hexCurrent;
             Object.entries(hexOffsets).forEach(([id, [ox, oy, rot]]) => {
@@ -665,11 +668,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 el.style.opacity = (0.32 + 0.68 * hexCurrent).toFixed(2);
             });
 
+            // Thrust the two crossed swords diagonally behind the honeycomb as it locks
+            const rawSword = Math.max(0, Math.min(1, (hexCurrent - 0.6) / 0.38));
+            const swordEase = 1 - Math.pow(1 - rawSword, 3);
+            const swordSlide = ((1 - swordEase) * 135).toFixed(1);
+            if (hexSwordLeft) {
+                hexSwordLeft.setAttribute('transform', `translate(0 ${swordSlide})`);
+                hexSwordLeft.style.opacity = swordEase.toFixed(3);
+            }
+            if (hexSwordRight) {
+                hexSwordRight.setAttribute('transform', `translate(0 ${swordSlide})`);
+                hexSwordRight.style.opacity = swordEase.toFixed(3);
+            }
+
             const hPct = Math.round(hexCurrent * 100);
+            const locked = hPct >= 95;
             if (hexVaultPct) hexVaultPct.textContent = `${hPct}%`;
+            if (hexVaultWrap) hexVaultWrap.classList.toggle('honeycomb-locked', locked);
             if (hexVaultStatus) {
-                const locked = hPct >= 96;
-                hexVaultStatus.textContent = locked ? 'CREDENTIAL VAULT LOCKED' : 'CONVERGING CREDENTIAL CELLS';
+                hexVaultStatus.textContent = locked ? 'CREDENTIAL HONEYCOMB ACTIVATED' : 'ASSEMBLING CREDENTIAL HONEYCOMB';
                 hexVaultStatus.style.color = locked ? '#22F3A8' : '';
             }
         }

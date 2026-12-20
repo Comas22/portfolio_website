@@ -2061,6 +2061,22 @@ body.site-entered .hero-part-7 { transition-delay: 1.42s; }
     margin-bottom: 0.4rem;
 }
 
+/* Center all section titles horizontally in the middle of the page */
+.section-title,
+.section-title.text-center {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-title::after,
+.text-center.section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
 .subheadline {
     font-family: 'Chakra Petch', sans-serif;
     font-size: clamp(1.22rem, 2vw, 1.48rem);
@@ -2207,6 +2223,17 @@ body.site-entered .hero-part-7 { transition-delay: 1.42s; }
     stroke: #040B16;
     stroke-width: 3.6px;
     stroke-linejoin: round;
+}
+
+.shield-piece-num-lower {
+    font-size: 9.6px;
+    stroke-width: 2.6px;
+}
+
+.shield-piece-label-lower {
+    font-size: 10.6px;
+    letter-spacing: 0.02em;
+    stroke-width: 2.8px;
 }
 
 .piece-joint-edge {
@@ -2488,7 +2515,7 @@ body.site-entered .hero-part-7 { transition-delay: 1.42s; }
     display: block;
 }
 
-/* 05. Education & Certifications — 7-Hexagon Honeycomb Vault + Bidirectional Illumination */
+/* 05. Education & Certifications — 7-Hexagon Honeycomb Vault + Crossed Swords + Glowing Celeste Ring */
 .hex-vault-stage {
     max-width: 560px;
     margin: -0.8rem auto 3rem;
@@ -2497,11 +2524,74 @@ body.site-entered .hero-part-7 { transition-delay: 1.42s; }
     align-items: center;
 }
 
+.hex-vault-wrap {
+    width: 100%;
+    max-width: 470px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: filter 0.45s ease;
+}
+
+.hex-vault-wrap.honeycomb-locked {
+    filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.52)) drop-shadow(0 0 18px rgba(34, 243, 168, 0.34));
+}
+
 .hex-vault-svg {
     width: 100%;
     max-width: 470px;
     height: auto;
     overflow: visible;
+}
+
+.hex-core-aura {
+    opacity: 0.16;
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+}
+
+.hex-vault-wrap.honeycomb-locked .hex-core-aura {
+    opacity: 1;
+}
+
+.hex-celeste-ring {
+    transition: stroke 0.4s ease, stroke-width 0.4s ease, opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.hex-vault-wrap.honeycomb-locked .hex-celeste-ring {
+    stroke: #38BDF8;
+    stroke-width: 2.6;
+}
+
+.hex-lock-ring {
+    transform-origin: 250px 170px;
+    transition: stroke 0.4s ease, stroke-width 0.4s ease, opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.hex-vault-wrap.honeycomb-locked .hex-lock-ring {
+    stroke: #22F3A8;
+    stroke-width: 2;
+    animation: slow-orbit 18s linear infinite;
+}
+
+.hex-inner-ring {
+    transition: stroke 0.4s ease, opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.hex-vault-wrap.honeycomb-locked .hex-inner-ring {
+    stroke: rgba(125, 211, 252, 0.55);
+}
+
+.hex-swords-layer {
+    pointer-events: none;
+}
+
+.hex-sword {
+    opacity: 0;
+    will-change: transform, opacity;
 }
 
 .hex-cell {
@@ -2514,7 +2604,7 @@ body.site-entered .hero-part-7 { transition-delay: 1.42s; }
     transition: filter 0.25s ease;
 }
 
-.hex-cell polygon {
+.hex-cell polygon.hex-tint {
     transition: stroke 0.22s ease, stroke-width 0.22s ease, fill 0.22s ease;
 }
 
@@ -2524,12 +2614,12 @@ body.site-entered .hero-part-7 { transition-delay: 1.42s; }
     filter: drop-shadow(0 0 16px rgba(34, 243, 168, 0.85));
 }
 
-.hex-cell.hex-active polygon,
-.hex-cell:hover polygon,
-.hex-cell:focus-visible polygon {
+.hex-cell.hex-active polygon.hex-tint,
+.hex-cell:hover polygon.hex-tint,
+.hex-cell:focus-visible polygon.hex-tint {
     stroke: #FFFFFF;
     stroke-width: 3.2;
-    fill: rgba(34, 243, 168, 0.3);
+    fill: rgba(34, 243, 168, 0.32);
 }
 
 .hex-vault-readout {

@@ -16,7 +16,7 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=16">
+    <link rel="stylesheet" href="style.css?v=17">
 </head>
 
 <body class="gate-locked">
@@ -212,7 +212,7 @@
                     <div class="resume-text">
                         <p class="hero-part hero-part-4">Cybersecurity Analyst focused on defensive operations
                             (<strong>SOC / Blue Team</strong>), threat analysis, and security workflow automation.
-                            Certified in <strong>TryHackMe SOC Level 1 (SAL1 — Top 1% globally)</strong> and
+                            Certified in <strong>TryHackMe SOC Level 1 (SAL1, Top 1% globally)</strong> and
                             <strong>Cisco CCST Cybersecurity</strong>, with a strong foundation in Systems &amp; Network
                             Administration (<strong>ASIR</strong>).</p>
                         <p class="hero-part hero-part-5">Experienced in <strong>MDR</strong> and <strong>R&amp;D</strong>
@@ -224,7 +224,7 @@
                             <strong>Bash</strong>.</p>
                         <p class="hero-part hero-part-6">Completed <strong>Wiz Partner Technical Foundations</strong>
                             and currently completing the <strong>Wiz Partner Delivery Professional</strong> track
-                            (Cloud, Defend &amp; Code — expected completion Dec 2026). Open to Junior SOC / Blue Team
+                            (Cloud, Defend &amp; Code, expected completion Dec 2026). Open to Junior SOC / Blue Team
                             Analyst or hybrid defensive operations &amp; security automation roles.</p>
                     </div>
                     <div class="intro-buttons hero-part hero-part-7">
@@ -253,8 +253,7 @@
     <section id="skills" class="section section-darker bastion-section">
         <div class="container">
             <h2 class="section-title text-center reveal">Technical Skills</h2>
-            <p class="bastion-subtitle reveal">Scroll to lock the four-part defense shield and connect all security &amp;
-                automation subsystems</p>
+            <p class="bastion-subtitle reveal">Scroll to lock the four-part defense shield</p>
 
             <!-- PART A (TOP): Slow-Assembling 4-Piece Defense Shield with Larger Labels & Visible Union Seams -->
             <div class="bastion-top-stage" id="bastionTopStage"
@@ -339,8 +338,10 @@
                                 class="piece-joint-edge" />
                             <line x1="48" y1="167.5" x2="158.5" y2="167.5" stroke="#22F3A8" stroke-width="2.2"
                                 class="piece-joint-edge" />
-                            <text x="108" y="210" class="shield-piece-num" text-anchor="middle">03</text>
-                            <text x="108" y="230" class="shield-piece-label" text-anchor="middle">AI &amp; AUTO</text>
+                            <text x="111" y="201" class="shield-piece-num shield-piece-num-lower"
+                                text-anchor="middle">03</text>
+                            <text x="111" y="217" class="shield-piece-label shield-piece-label-lower"
+                                text-anchor="middle">AI &amp; AUTO</text>
                         </g>
 
                         <g class="bastion-piece" id="pieceBR" data-quadrant="br">
@@ -352,8 +353,10 @@
                                 class="piece-joint-edge" />
                             <line x1="161.5" y1="167.5" x2="272" y2="167.5" stroke="#22F3A8" stroke-width="2.2"
                                 class="piece-joint-edge" />
-                            <text x="212" y="210" class="shield-piece-num" text-anchor="middle">04</text>
-                            <text x="212" y="230" class="shield-piece-label" text-anchor="middle">SCRIPTING</text>
+                            <text x="209" y="201" class="shield-piece-num shield-piece-num-lower"
+                                text-anchor="middle">04</text>
+                            <text x="209" y="217" class="shield-piece-label shield-piece-label-lower"
+                                text-anchor="middle">SCRIPTING</text>
                         </g>
 
                         <!-- Luminous Interlocking Union Seams (ignite visibly as the 4 quadrants lock together) -->
@@ -707,89 +710,201 @@
     <section id="education" class="section">
         <div class="container">
             <h2 class="section-title text-center reveal">Education &amp; Certifications</h2>
-            <p class="bastion-subtitle reveal">Scroll to assemble the credential honeycomb — hover any cell or
-                certification to cross-highlight</p>
+            <p class="bastion-subtitle reveal">Scroll to assemble the credential honeycomb</p>
 
-            <!-- Scroll-Assembled 7-Cell Hexagonal Honeycomb Cluster (Interactive in BOTH directions) -->
+            <!-- Scroll-Assembled 7-Cell Hexagonal Honeycomb Cluster + Crossed Swords Behind & Celeste Lock Ring -->
             <div class="hex-vault-stage" id="hexVaultStage"
                 aria-label="Interactive hexagonal certification honeycomb">
-                <svg class="hex-vault-svg" viewBox="0 0 500 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Center Featured Hex: SAL1 Top 1% -->
-                    <g class="hex-cell" id="hexCenter" data-cert="sal1" tabindex="0" role="button"
-                        aria-label="TryHackMe SOC Level 1 (SAL1) — Top 1% Global">
-                        <polygon points="250,85 287,106 287,149 250,170 213,149 213,106"
-                            fill="rgba(34, 243, 168, 0.18)" stroke="#22F3A8" stroke-width="2.4" />
-                        <text x="250" y="124" fill="#22F3A8" font-family="JetBrains Mono, monospace" font-size="11"
-                            font-weight="700" text-anchor="middle">SAL1</text>
-                        <text x="250" y="140" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="8.8"
-                            font-weight="600" text-anchor="middle">TOP 1%</text>
-                    </g>
+                <div class="hex-vault-wrap" id="hexVaultWrap">
+                    <svg class="hex-vault-svg" id="hexVaultSvg" viewBox="0 0 500 340" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="hexCelesteAura" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="rgba(56, 189, 248, 0.34)" />
+                                <stop offset="58%" stop-color="rgba(0, 180, 216, 0.14)" />
+                                <stop offset="100%" stop-color="rgba(6, 14, 27, 0)" />
+                            </radialGradient>
+                            <linearGradient id="hexArmorBase" x1="250" y1="60" x2="250" y2="280"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#112746" stop-opacity="1" />
+                                <stop offset="100%" stop-color="#061122" stop-opacity="1" />
+                            </linearGradient>
+                            <linearGradient id="swordBladeLight" x1="241" y1="-34" x2="250" y2="302"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF" />
+                                <stop offset="35%" stop-color="#E0F7FF" />
+                                <stop offset="100%" stop-color="#38BDF8" />
+                            </linearGradient>
+                            <linearGradient id="swordBladeShadow" x1="250" y1="-34" x2="259" y2="302"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#7DD3FC" />
+                                <stop offset="52%" stop-color="#0284C7" />
+                                <stop offset="100%" stop-color="#0C2544" />
+                            </linearGradient>
+                            <filter id="swordGlowFilter" x="-35%" y="-35%" width="170%" height="170%">
+                                <feGaussianBlur stdDeviation="3.4" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
 
-                    <!-- Top-Left: Cisco CCST -->
-                    <g class="hex-cell" id="hexTL" data-cert="ccst" tabindex="0" role="button"
-                        aria-label="Cisco CCST Cybersecurity">
-                        <polygon points="209,18 246,39 246,82 209,103 172,82 172,39" fill="rgba(0, 180, 216, 0.18)"
-                            stroke="#38BDF8" stroke-width="2.1" />
-                        <text x="209" y="64" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10"
-                            font-weight="700" text-anchor="middle">CCST</text>
-                    </g>
+                        <!-- Celeste Energy Aura & Tactical Lock Rings (matching Technical Skills Shield) -->
+                        <circle class="hex-core-aura" cx="250" cy="170" r="148" fill="url(#hexCelesteAura)" />
+                        <circle class="hex-celeste-ring" id="hexCelesteRing" cx="250" cy="170" r="136"
+                            stroke="rgba(56, 189, 248, 0.2)" stroke-width="1.8" />
+                        <circle class="hex-lock-ring" id="hexLockRing" cx="250" cy="170" r="148"
+                            stroke="rgba(0, 180, 216, 0.28)" stroke-width="1.6" stroke-dasharray="10 8" />
+                        <circle class="hex-inner-ring" cx="250" cy="170" r="127"
+                            stroke="rgba(56, 189, 248, 0.16)" stroke-width="1.1" stroke-dasharray="4 10" />
 
-                    <!-- Top-Right: Wiz Technical Foundations (Completed) -->
-                    <g class="hex-cell" id="hexTR" data-cert="wiz-found" tabindex="0" role="button"
-                        aria-label="Wiz Partner Technical Foundations — Completed">
-                        <polygon points="291,18 328,39 328,82 291,103 254,82 254,39" fill="rgba(34, 243, 168, 0.15)"
-                            stroke="#22F3A8" stroke-width="2.1" />
-                        <text x="291" y="57" fill="#22F3A8" font-family="JetBrains Mono, monospace" font-size="9"
-                            font-weight="700" text-anchor="middle">WIZ</text>
-                        <text x="291" y="71" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="8.2"
-                            font-weight="600" text-anchor="middle">FOUND ✓</text>
-                    </g>
+                        <!-- TWO CROSSED SWORDS BEHIND THE HONEYCOMB (thrust & lock into place as honeycomb completes) -->
+                        <g class="hex-swords-layer" filter="url(#swordGlowFilter)" aria-hidden="true">
+                            <!-- Sword 1: Hilt Bottom-Left -> Blade Tip Top-Right (+50deg around 250,170) -->
+                            <g transform="rotate(50 250 170)">
+                                <g id="hexSwordLeft" class="hex-sword">
+                                    <!-- Double-edged beveled blade -->
+                                    <path d="M250 -34 L241.5 4 L241 302 L250 302 Z" fill="url(#swordBladeLight)" />
+                                    <path d="M250 -34 L258.5 4 L259 302 L250 302 Z" fill="url(#swordBladeShadow)" />
+                                    <path d="M250 -34 L258.5 4 L259 302 L241 302 L241.5 4 Z"
+                                        stroke="#E0F7FF" stroke-width="1.35" stroke-linejoin="round" />
+                                    <!-- Luminous celeste fuller line -->
+                                    <line x1="250" y1="2" x2="250" y2="298" stroke="#38BDF8" stroke-width="1.8"
+                                        stroke-linecap="round" />
+                                    <!-- Sculpted Winged Crossguard (Quillons) -->
+                                    <path d="M250 298 L285 292 L278 305 L258 313 L242 313 L222 305 L215 292 Z"
+                                        fill="#0D2240" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round" />
+                                    <polygon points="250,300 256,306 250,312 244,306" fill="#22F3A8" />
+                                    <!-- Armored Ribbed Hilt / Grip -->
+                                    <rect x="245" y="313" width="10" height="37" rx="2" fill="#08162B"
+                                        stroke="#38BDF8" stroke-width="1.5" />
+                                    <line x1="245.5" y1="322" x2="254.5" y2="322" stroke="#7DD3FC" stroke-width="1.15" />
+                                    <line x1="245.5" y1="331" x2="254.5" y2="331" stroke="#7DD3FC" stroke-width="1.15" />
+                                    <line x1="245.5" y1="340" x2="254.5" y2="340" stroke="#7DD3FC" stroke-width="1.15" />
+                                    <!-- Diamond Pommel -->
+                                    <polygon points="250,349 260,360 250,371 240,360" fill="#0E2544"
+                                        stroke="#38BDF8" stroke-width="1.8" />
+                                    <circle cx="250" cy="360" r="2.8" fill="#E0F7FF" />
+                                </g>
+                            </g>
 
-                    <!-- Left: Linux Essentials -->
-                    <g class="hex-cell" id="hexL" data-cert="linux" tabindex="0" role="button"
-                        aria-label="Linux Essentials — Completed">
-                        <polygon points="168,85 205,106 205,149 168,170 131,149 131,106" fill="rgba(0, 180, 216, 0.18)"
-                            stroke="#38BDF8" stroke-width="2.1" />
-                        <text x="168" y="131" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10"
-                            font-weight="700" text-anchor="middle">LINUX</text>
-                    </g>
+                            <!-- Sword 2: Hilt Bottom-Right -> Blade Tip Top-Left (-50deg around 250,170) -->
+                            <g transform="rotate(-50 250 170)">
+                                <g id="hexSwordRight" class="hex-sword">
+                                    <path d="M250 -34 L241.5 4 L241 302 L250 302 Z" fill="url(#swordBladeLight)" />
+                                    <path d="M250 -34 L258.5 4 L259 302 L250 302 Z" fill="url(#swordBladeShadow)" />
+                                    <path d="M250 -34 L258.5 4 L259 302 L241 302 L241.5 4 Z"
+                                        stroke="#E0F7FF" stroke-width="1.35" stroke-linejoin="round" />
+                                    <line x1="250" y1="2" x2="250" y2="298" stroke="#38BDF8" stroke-width="1.8"
+                                        stroke-linecap="round" />
+                                    <path d="M250 298 L285 292 L278 305 L258 313 L242 313 L222 305 L215 292 Z"
+                                        fill="#0D2240" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round" />
+                                    <polygon points="250,300 256,306 250,312 244,306" fill="#22F3A8" />
+                                    <rect x="245" y="313" width="10" height="37" rx="2" fill="#08162B"
+                                        stroke="#38BDF8" stroke-width="1.5" />
+                                    <line x1="245.5" y1="322" x2="254.5" y2="322" stroke="#7DD3FC" stroke-width="1.15" />
+                                    <line x1="245.5" y1="331" x2="254.5" y2="331" stroke="#7DD3FC" stroke-width="1.15" />
+                                    <line x1="245.5" y1="340" x2="254.5" y2="340" stroke="#7DD3FC" stroke-width="1.15" />
+                                    <polygon points="250,349 260,360 250,371 240,360" fill="#0E2544"
+                                        stroke="#38BDF8" stroke-width="1.8" />
+                                    <circle cx="250" cy="360" r="2.8" fill="#E0F7FF" />
+                                </g>
+                            </g>
+                        </g>
 
-                    <!-- Right: Wiz Cloud (In Progress) -->
-                    <g class="hex-cell" id="hexR" data-cert="wiz-cloud" tabindex="0" role="button"
-                        aria-label="Wiz Cloud Delivery Professional — In Progress Dec 2026">
-                        <polygon points="332,85 369,106 369,149 332,170 295,149 295,106"
-                            fill="rgba(56, 189, 248, 0.09)" stroke="#7DD3FC" stroke-width="1.8"
-                            stroke-dasharray="5 3" />
-                        <text x="332" y="124" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9"
-                            font-weight="600" text-anchor="middle">WIZ</text>
-                        <text x="332" y="138" fill="#E0F7FF" font-family="JetBrains Mono, monospace" font-size="8.2"
-                            text-anchor="middle">CLOUD</text>
-                    </g>
+                        <!-- 7 Solid Armor Honeycomb Cells (occlude swords cleanly behind them!) -->
+                        <!-- Center Featured Hex: SAL1 Top 1% -->
+                        <g class="hex-cell" id="hexCenter" data-cert="sal1" tabindex="0" role="button"
+                            aria-label="TryHackMe SOC Level 1 (SAL1), Top 1% Global">
+                            <polygon class="hex-armor-bg" points="250,127 287,148 287,191 250,212 213,191 213,148"
+                                fill="url(#hexArmorBase)" />
+                            <polygon class="hex-tint" points="250,127 287,148 287,191 250,212 213,191 213,148"
+                                fill="rgba(34, 243, 168, 0.2)" stroke="#22F3A8" stroke-width="2.4" />
+                            <text x="250" y="166" fill="#22F3A8" font-family="JetBrains Mono, monospace" font-size="11"
+                                font-weight="700" text-anchor="middle">SAL1</text>
+                            <text x="250" y="182" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="8.8"
+                                font-weight="600" text-anchor="middle">TOP 1%</text>
+                        </g>
 
-                    <!-- Bottom-Left: Wiz Defend (In Progress) -->
-                    <g class="hex-cell" id="hexBL" data-cert="wiz-defend" tabindex="0" role="button"
-                        aria-label="Wiz Defend Delivery Professional — In Progress Dec 2026">
-                        <polygon points="209,152 246,173 246,216 209,237 172,216 172,173"
-                            fill="rgba(56, 189, 248, 0.09)" stroke="#7DD3FC" stroke-width="1.8"
-                            stroke-dasharray="5 3" />
-                        <text x="209" y="191" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9"
-                            font-weight="600" text-anchor="middle">WIZ</text>
-                        <text x="209" y="205" fill="#E0F7FF" font-family="JetBrains Mono, monospace" font-size="8.2"
-                            text-anchor="middle">DEFEND</text>
-                    </g>
+                        <!-- Top-Left: Cisco CCST -->
+                        <g class="hex-cell" id="hexTL" data-cert="ccst" tabindex="0" role="button"
+                            aria-label="Cisco CCST Cybersecurity">
+                            <polygon class="hex-armor-bg" points="209,60 246,81 246,124 209,145 172,124 172,81"
+                                fill="url(#hexArmorBase)" />
+                            <polygon class="hex-tint" points="209,60 246,81 246,124 209,145 172,124 172,81"
+                                fill="rgba(0, 180, 216, 0.2)" stroke="#38BDF8" stroke-width="2.1" />
+                            <text x="209" y="106" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10"
+                                font-weight="700" text-anchor="middle">CCST</text>
+                        </g>
 
-                    <!-- Bottom-Right: Wiz Code (In Progress) -->
-                    <g class="hex-cell" id="hexBR" data-cert="wiz-code" tabindex="0" role="button"
-                        aria-label="Wiz Code Delivery Professional — In Progress Dec 2026">
-                        <polygon points="291,152 328,173 328,216 291,237 254,216 254,173"
-                            fill="rgba(56, 189, 248, 0.09)" stroke="#7DD3FC" stroke-width="1.8"
-                            stroke-dasharray="5 3" />
-                        <text x="291" y="191" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9"
-                            font-weight="600" text-anchor="middle">WIZ</text>
-                        <text x="291" y="205" fill="#E0F7FF" font-family="JetBrains Mono, monospace" font-size="8.2"
-                            text-anchor="middle">CODE</text>
-                    </g>
-                </svg>
+                        <!-- Top-Right: Wiz Technical Foundations (Completed) -->
+                        <g class="hex-cell" id="hexTR" data-cert="wiz-found" tabindex="0" role="button"
+                            aria-label="Wiz Partner Technical Foundations, Completed">
+                            <polygon class="hex-armor-bg" points="291,60 328,81 328,124 291,145 254,124 254,81"
+                                fill="url(#hexArmorBase)" />
+                            <polygon class="hex-tint" points="291,60 328,81 328,124 291,145 254,124 254,81"
+                                fill="rgba(34, 243, 168, 0.17)" stroke="#22F3A8" stroke-width="2.1" />
+                            <text x="291" y="99" fill="#22F3A8" font-family="JetBrains Mono, monospace" font-size="9"
+                                font-weight="700" text-anchor="middle">WIZ</text>
+                            <text x="291" y="113" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="8.2"
+                                font-weight="600" text-anchor="middle">FOUND ✓</text>
+                        </g>
+
+                        <!-- Left: Linux Essentials -->
+                        <g class="hex-cell" id="hexL" data-cert="linux" tabindex="0" role="button"
+                            aria-label="Linux Essentials, Completed">
+                            <polygon class="hex-armor-bg" points="168,127 205,148 205,191 168,212 131,191 131,148"
+                                fill="url(#hexArmorBase)" />
+                            <polygon class="hex-tint" points="168,127 205,148 205,191 168,212 131,191 131,148"
+                                fill="rgba(0, 180, 216, 0.2)" stroke="#38BDF8" stroke-width="2.1" />
+                            <text x="168" y="173" fill="#F0F4F8" font-family="JetBrains Mono, monospace" font-size="10"
+                                font-weight="700" text-anchor="middle">LINUX</text>
+                        </g>
+
+                        <!-- Right: Wiz Cloud (In Progress) -->
+                        <g class="hex-cell" id="hexR" data-cert="wiz-cloud" tabindex="0" role="button"
+                            aria-label="Wiz Cloud Delivery Professional, In Progress Dec 2026">
+                            <polygon class="hex-armor-bg" points="332,127 369,148 369,191 332,212 295,191 295,148"
+                                fill="url(#hexArmorBase)" />
+                            <polygon class="hex-tint" points="332,127 369,148 369,191 332,212 295,191 295,148"
+                                fill="rgba(56, 189, 248, 0.11)" stroke="#7DD3FC" stroke-width="1.8"
+                                stroke-dasharray="5 3" />
+                            <text x="332" y="166" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9"
+                                font-weight="600" text-anchor="middle">WIZ</text>
+                            <text x="332" y="180" fill="#E0F7FF" font-family="JetBrains Mono, monospace" font-size="8.2"
+                                text-anchor="middle">CLOUD</text>
+                        </g>
+
+                        <!-- Bottom-Left: Wiz Defend (In Progress) -->
+                        <g class="hex-cell" id="hexBL" data-cert="wiz-defend" tabindex="0" role="button"
+                            aria-label="Wiz Defend Delivery Professional, In Progress Dec 2026">
+                            <polygon class="hex-armor-bg" points="209,194 246,215 246,258 209,279 172,258 172,215"
+                                fill="url(#hexArmorBase)" />
+                            <polygon class="hex-tint" points="209,194 246,215 246,258 209,279 172,258 172,215"
+                                fill="rgba(56, 189, 248, 0.11)" stroke="#7DD3FC" stroke-width="1.8"
+                                stroke-dasharray="5 3" />
+                            <text x="209" y="233" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9"
+                                font-weight="600" text-anchor="middle">WIZ</text>
+                            <text x="209" y="247" fill="#E0F7FF" font-family="JetBrains Mono, monospace" font-size="8.2"
+                                text-anchor="middle">DEFEND</text>
+                        </g>
+
+                        <!-- Bottom-Right: Wiz Code (In Progress) -->
+                        <g class="hex-cell" id="hexBR" data-cert="wiz-code" tabindex="0" role="button"
+                            aria-label="Wiz Code Delivery Professional, In Progress Dec 2026">
+                            <polygon class="hex-armor-bg" points="291,194 328,215 328,258 291,279 254,258 254,215"
+                                fill="url(#hexArmorBase)" />
+                            <polygon class="hex-tint" points="291,194 328,215 328,258 291,279 254,258 254,215"
+                                fill="rgba(56, 189, 248, 0.11)" stroke="#7DD3FC" stroke-width="1.8"
+                                stroke-dasharray="5 3" />
+                            <text x="291" y="233" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9"
+                                font-weight="600" text-anchor="middle">WIZ</text>
+                            <text x="291" y="247" fill="#E0F7FF" font-family="JetBrains Mono, monospace" font-size="8.2"
+                                text-anchor="middle">CODE</text>
+                        </g>
+                    </svg>
+                </div>
 
                 <div class="hex-vault-readout">
                     <span id="hexVaultStatus">CONVERGING CREDENTIAL CELLS</span>
@@ -941,7 +1056,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=15"></script>
+    <script src="app.js?v=17"></script>
 </body>
 
 </html>
